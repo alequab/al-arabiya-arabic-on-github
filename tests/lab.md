@@ -9,7 +9,7 @@ simulation. Tests about looks (fonts, styles) are judged by eye in the
 guide. Open this page on github.com and in the GitHub phone app and compare (the app keeps an old copy for a
 while: pull down to refresh).
 
-[T1](#t1) · [T2](#t2) · [T3](#t3) · [T4](#t4) · [T5](#t5) · [T6](#t6) · [T7](#t7) · [T8](#t8) · [T9](#t9) · [T10](#t10) · [T11](#t11) · [T12](#t12) · [T13](#t13) · [T14](#t14) · [T15](#t15) · [T16](#t16) · [T17](#t17) · [T18](#t18) · [T19](#t19) · [T20](#t20) · [T21](#t21) · [T22](#t22) · [T23](#t23) · [T24](#t24) · [T25](#t25) · [T26](#t26) · [T27](#t27) · [T28](#t28) · [T29](#t29) · [T30](#t30) · [T31](#t31) · [T32](#t32) · [T33](#t33) · [T34](#t34) · [T35](#t35) · [T36](#t36) · [T37](#t37) · [T38](#t38) · [T39](#t39) · [T40](#t40) · [T41](#t41) · [T42](#t42) · [T43](#t43) · [T44](#t44) · [T45](#t45) · [T46](#t46)
+[T1](#t1) · [T2](#t2) · [T3](#t3) · [T4](#t4) · [T5](#t5) · [T6](#t6) · [T7](#t7) · [T8](#t8) · [T9](#t9) · [T10](#t10) · [T11](#t11) · [T12](#t12) · [T13](#t13) · [T14](#t14) · [T15](#t15) · [T16](#t16) · [T17](#t17) · [T18](#t18) · [T19](#t19) · [T20](#t20) · [T21](#t21) · [T22](#t22) · [T23](#t23) · [T24](#t24) · [T25](#t25) · [T26](#t26) · [T27](#t27) · [T28](#t28) · [T29](#t29) · [T30](#t30) · [T31](#t31) · [T32](#t32) · [T33](#t33) · [T34](#t34) · [T35](#t35) · [T36](#t36) · [T37](#t37) · [T38](#t38) · [T39](#t39) · [T40](#t40) · [T41](#t41) · [T42](#t42) · [T43](#t43) · [T44](#t44) · [T45](#t45) · [T46](#t46) · [T47](#t47)
 
 ---
 
@@ -982,3 +982,24 @@ checked.
 
 Discussion #13 was retitled the whole-wrapped way and closed as a duplicate of #12 on 2026-12-01; the ⚠ row above
 was seen before that.
+
+---
+
+### T47
+
+The bar of tabs above the README (2026-12-01): which files fill it, and whether it takes Arabic. `SECURITY.md` and
+`CODE_OF_CONDUCT.md` were added in both languages (Arabic first in the RTL div, `---`, then English), next to the
+`CONTRIBUTING.md` and `LICENSE` already there.
+
+| What | Result |
+|---|---|
+| Tabs | README · Code of conduct · Contributing · MIT license · Security, from `README.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `LICENSE`, `SECURITY.md` (the same five on microsoft/vscode) |
+| Tab names | ✘ always GitHub's English words; the license tab is named from the license GitHub recognises. No way to make them Arabic |
+| Tab content | ✔ drawn like the README: the RTL div, `&rlm;` and lists work. `page_audit.js` on both new files: 0 findings, web and phone |
+| Sidebar | ✔ "Code of conduct" and "Security policy" links appear under "Readme" |
+| Security tab | ✔ Security and quality → Security policy shows `SECURITY.md`, right to left as in the file |
+| Outline (☰ next to the tabs) | ✔ lists Arabic headings; ✔ the filter finds an Arabic word (`الأدوات`); ⚠ the list is aligned left, Arabic headings too |
+| Community profile | ✔ 100% (was 71%); a code of conduct of our own counts, named "Other" by the API |
+
+Keep `LICENSE` in English only, so GitHub keeps recognising it (an Arabic text in it not tested). Phone app: not
+checked on a real phone.
