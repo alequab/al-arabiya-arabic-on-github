@@ -19,7 +19,7 @@ Marks: ✔ works · ⚠ works with a flaw · ✘ doesn't work
 | Chapter headings | ✔ ⚠ | المقدمة, الباب الأول, فصل, الخاتمة. A symbol at the start of a heading is dropped from its link and leaves a hyphen: `#-الفاتحة` |
 | Benefit / caution notes | ✔ | Native alerts with the Arabic name in bold inside `<p dir="rtl">`. The English alert title stays |
 | Abjad numbering | ✔ | Markdown lists always number 1. 2. 3. Write أ. ب. ج. by hand, one line each, joined with `<br>`. Abjad order: أ ب ج د هـ و ز ح ط ي, then ك (20) ل (30) م (40) ن (50) |
-| Quran verses | ✔ ⚠ | Ornate brackets around the verse, as in «﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾» (their look depends on the reader's font; Windows draws them close to plain brackets): type U+FD3F first, then the verse, then U+FD3E. Check the text against a mushaf |
+| Quran verses | ✔ ⚠ | Ornate brackets around the verse, as in «﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾» (their look depends on the reader's font; Windows draws them close to plain brackets): type U+FD3F first, then the verse, then U+FD3E. Check the text against a mushaf. Put the surah name and verse number after it, and a hadith or quotation in «» marks. Vowel marks show right on the website, but search finds a vowelled word only with its marks (test T40) |
 | Verse (poetry) | ✔ ⚠ | Both halves on one centered `<p dir="rtl">` line with `&emsp;` between; on narrow screens the second half wraps under the first |
 | Margin notes | ✔ | Not `[^1]` (that adds an English "Footnotes" section on the left): `<sup>(١)</sup>` after the word and a «الحواشي» section at the end |
 | Heritage fonts | ⚠ text, ✔ picture | Text uses the reader's font. `code/typing_svg.py` builds the Google font into the picture and writes from the right: Amiri, Scheherazade New (Naskh), Reem Kufi, Kufam (Kufic), Aref Ruqaa (Ruqʿa), Noto Nastaliq Urdu (Nastaʿlīq), Rakkas (for headings). readme-typing-svg types Arabic from the left |
@@ -114,14 +114,15 @@ Margin note:
 <sup>(١)</sup> نص الحاشية.
 ```
 
-Heritage font title (picture made by `code/typing_svg.py`; `--once` types it once and keeps it):
+Heritage font title (picture made by `code/typing_svg.py`; `--once` types it once and keeps it). Change `--font` to
+the font's name on Google Fonts, in quotation marks if it has a space:
 
 ```sh
-python code/typing_svg.py --line "دليل" --font "Aref Ruqaa" --size 44 --color "#C9A24D" --width 520 --height 90 --once --out docs/assets/title.svg
+python code/typing_svg.py --line "دليل الكتابة العربية" --font Amiri --size 44 --color "#C9A24D" --width 520 --height 90 --once --out docs/assets/title.svg
 ```
 
 ```html
-<img src="docs/assets/title.svg" alt="دليل">
+<img src="docs/assets/title.svg" alt="دليل الكتابة العربية">
 ```
 
 Geometric band (picture, from your own repo):

@@ -10,21 +10,22 @@
 
 ## كيف تتعامل الأدوات مع الشبكة وبياناتك
 
-- &rlm;`code/arabic_cards.py`&lrm;: لرسم بطاقة الإحصاءات يقرأ رمز GitHub من المتغير &lrm;`GITHUB_TOKEN`&lrm; أو من الأمر &lrm;`gh auth token`&lrm;، ويرسله إلى &lrm;`api.github.com`&lrm; وحده. لا يحفظه ولا يطبعه.
+- &rlm;`code/arabic_cards.py`&lrm;: ينزّل خطه من Google Fonts ويرسل إليها حروف نص الصورة، إلا إن أعطيته &lrm;`--font ''`&lrm;. ولرسم بطاقة الإحصاءات يقرأ رمز GitHub من المتغير &lrm;`GITHUB_TOKEN`&lrm; أو من الأمر &lrm;`gh auth token`&lrm;، ويرسله إلى &lrm;`api.github.com`&lrm; وحده. لا يحفظه ولا يطبعه.
 - &rlm;`code/typing_svg.py`&lrm;: ينزّل الخط الذي تختاره من Google Fonts، ويرسل إلى Google Fonts حروف النص الذي تكتبه في الصورة.
-- &rlm;`code/page_audit.js`&lrm;: يقرأ الصفحة المفتوحة ولا يغيّرها، ولا يرسل منها شيئًا إلى أي مكان.
+- &rlm;`code/ornaments.py`&lrm;: مع الخيار &lrm;`--title`&lrm; ينزّل الخط Amiri من Google Fonts، ويرسل إليها حروف العنوان.
+- &rlm;`code/page_audit.js`&lrm;: في وضع &lrm;`web`&lrm; يقرأ الصفحة المفتوحة ولا يغيّرها. وفي وضع &lrm;`phone`&lrm; يغيّر الصفحة المفتوحة في متصفحك ليحاكي تطبيق الهاتف، حتى تعيد تحميلها، ولا يحفظ شيئًا. وفي الوضعين لا يرسل من الصفحة شيئًا إلى أي مكان.
 - بقية الأدوات لا تتصل بالشبكة.
 
 ## ما نعدّه ثغرة أمنية
 
 - أداة ترسل بياناتك أو رمزك إلى غير المكان المذكور أعلاه، أو تحفظه أو تطبعه.
 - أداة تكتب ملفًا أو تحذفه في غير المكان الذي طلبته، أو تشغّل أمرًا من نص تقرؤه.
-- &rlm;`page_audit.js`&lrm; يغيّر الصفحة أو يرسل منها شيئًا.
+- &rlm;`page_audit.js`&lrm; يرسل من الصفحة شيئًا، أو يغيّرها في وضع &lrm;`web`&lrm;، أو يبقى ما غيّره في وضع &lrm;`phone`&lrm; بعد إعادة تحميلها.
 - مثال في الدليل أو في قالب يعلّم طريقة غير آمنة، كأمر ينزّل برنامجًا من مصدر غير موثوق ثم يشغّله.
 
 ## الإبلاغ عن ثغرة أمنية
 
-افتح مشكلة يبدأ عنوانها بكلمة «الأمان» (أو Security)، واذكر الملف والسطر وما يحدث وكيف نكرره. فإن كان في التفاصيل ما يضر نشره قبل الإصلاح، فاكتب في المشكلة اسم الملف فقط، وأن فيه ثغرة أمنية، ولا تذكر التفاصيل. عندها يفتح القائم على المشروع صفحة خاصة على GitHub ويضيفك إليها لتكملا الحديث بعيدًا عن العامة.
+افتح مشكلة يبدأ عنوانها بكلمة «الأمان» (أو Security)، واذكر الملف والسطر وما يحدث وخطوات تكراره. فإن كان في التفاصيل ما يضر نشره قبل الإصلاح، فاكتب في المشكلة اسم الملف فقط، وأن فيه ثغرة أمنية، ولا تذكر التفاصيل. عندها يفتح القائم على المشروع صفحة خاصة على GitHub ويضيفك إليها لتكملا الحديث بعيدًا عن العامة.
 
 نذكر اسمك في ملاحظات الإصدار الذي فيه الإصلاح، إلا إن طلبت غير ذلك.
 
@@ -48,18 +49,24 @@ Only the latest version on the default branch, `main`, is fixed, so always take 
 
 ## How the tools use the network and your data
 
-- `code/arabic_cards.py`: to draw the stats card it reads a GitHub token from the `GITHUB_TOKEN` variable or from the
+- `code/arabic_cards.py`: downloads its font from Google Fonts and sends it the letters of the picture's text,
+  unless you give it `--font ''`. To draw the stats card it reads a GitHub token from the `GITHUB_TOKEN` variable or from the
   `gh auth token` command, and sends it only to `api.github.com`. It does not save or print it.
 - `code/typing_svg.py`: downloads the font you choose from Google Fonts, and sends it the letters of the text you put
   in the picture.
-- `code/page_audit.js`: reads the open page and does not change it, and sends nothing from it anywhere.
+- `code/ornaments.py`: with `--title`, downloads the Amiri font from Google Fonts and sends it the letters of the
+  title.
+- `code/page_audit.js`: in `web` mode it reads the open page and does not change it. In `phone` mode it changes the
+  open page in your browser to copy the phone app, until you reload it, and saves nothing. In both modes it sends
+  nothing from the page anywhere.
 - The other tools do not use the network.
 
 ## What counts as a vulnerability
 
 - A tool that sends your data or token anywhere other than the place named above, or saves or prints it.
 - A tool that writes or deletes a file anywhere other than where you asked, or runs a command taken from text it reads.
-- `page_audit.js` changing the page or sending anything from it.
+- `page_audit.js` sending anything from the page, changing it in `web` mode, or leaving a `phone`-mode change after
+  a reload.
 - An example in the guide or a template that teaches an unsafe way, such as a command that downloads a program from an
   untrusted source and then runs it.
 

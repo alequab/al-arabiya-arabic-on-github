@@ -305,7 +305,7 @@ python code/typing_svg.py --line "دليل الكتابة العربية" --font
 
 <div dir="rtl" align="justify">
 
-غيّر &lrm;`--font`&lrm; إلى اسم الخط في Google Fonts، وضعه بين علامتي تنصيص إن كان فيه مسافة.
+غيّر &lrm;`--font`&lrm; إلى اسم الخط في Google Fonts، وضعه بين علامتي تنصيص إن كان فيه مسافة. والخيار &lrm;`--once`&lrm; يكتب النص مرة واحدة ثم يبقيه ثابتًا.
 
 ## ۞ زخرفة هندسية (صورة)
 

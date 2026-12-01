@@ -855,7 +855,7 @@ Search (2026-11-27).
   marks), searching `المفتاح` or `المصباح` finds nothing; only the same spelling finds it. Code search the same:
   `الرّحمن` (with shadda) finds nothing where `الرحمن` is written. So keep tatweel and vowel marks out of titles and
   words people will search for.
-- ✔ Commit search finds an Arabic word in a commit title on the default branch (`جت`), also when the title is wrapped in RLI…PDI (`النقاشات`, found a few minutes after the push); it covers only
+- ✔ Commit search finds an Arabic word in a commit title on the default branch (`جت`), also when the title is wrapped in RLI…PDI (`النقاشات`, 2026-12-01, found a few minutes after the push); it covers only
   that branch.
 
 ---
@@ -920,7 +920,7 @@ Ideas from two community plugins ([Dualkit](https://github.com/dualkit/dualkit),
 part in an isolate (`&#x2066;` … `&#x2069;`). Measured on github.com (2026-11-27):
 ✘ A phone number shows «4567 123 050» and the time range «11:00 - 10:30»; ✔ both right in B. ✔ `(React 18)` at
 the end of a line and `Gregorian:` read right without marks (the chat-app advice to avoid them does not apply here).
-✘ `<small>` is removed; ⚠ `<sub>` makes Arabic 12px.
+✘ `<small>` is removed; ⚠ `<sub>` and `<sup>` make Arabic 12px, against 16px around them (`<sup>` measured on T22, 2026-12-01).
 
 <div dir="rtl">
 

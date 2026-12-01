@@ -28,7 +28,7 @@
 - [code/typing_svg.py](code/typing_svg.py): typing-text picture that writes Arabic from the right, Google font built in (`--still`: lines shown at once, no animation).
 - [code/arabic_cards.py](code/arabic_cards.py): right-to-left badge, GitHub stats card and quote card pictures.
 - [code/ornaments.py](code/ornaments.py): manuscript ornament pictures (shamsa, cartouche, interlace, arabesque, arcade).
-- [code/test_tools.py](code/test_tools.py): tests for all the tools.
+- [code/test_tools.py](code/test_tools.py): tests for the Python tools.
 - [code/make-font-samples.ps1](code/make-font-samples.ps1): draws Arabic text in Windows fonts as pictures.
 
 ## Project
@@ -36,3 +36,5 @@
 - [README.md](README.md): what the repo is, in Arabic and English.
 - [templates/README.ar-en.md](templates/README.ar-en.md): a README template in Arabic and English that follows the rules.
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to report a problem or add a test.
+- [SECURITY.md](SECURITY.md): what the tools send over the network, and how to report a security problem.
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): the code of conduct, in Arabic and English.

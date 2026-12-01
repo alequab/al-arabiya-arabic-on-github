@@ -15,13 +15,13 @@
 
 ### المصادر
 
-- **و**: [ويكيبيديا العربية](https://ar.wikipedia.org)، عنوان المقالة المقابلة للمقالة الإنجليزية (2026-11-28).
+- **و**: [Wikipedia العربية](https://ar.wikipedia.org)، عنوان المقالة المقابلة للمقالة الإنجليزية (2026-11-28).
 - **ف**: [واجهة Forgejo العربية](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/options/locale/locale_ar.ini)، وهو برنامج منصة مثل GitHub، وواجهته مترجمة إلى العربية.
 - **د**: [صفحة Git في ويكي Debian العربية](https://wiki.debian.org/ar/git).
 - **ش**: كتب التراث في المكتبة الشاملة.
 - **ح**: [دروس Git في أكاديمية حسوب](https://academy.hsoub.com/programming/workflow/git/)، أكبر موقع عربي لتعليم البرمجة.
 - **ت**: [بحث مصطلحات Microsoft](https://learn.microsoft.com/globalization/reference/microsoft-terminology)، المسرد الرسمي لمنتجات Microsoft ومنها GitHub.
-- **ر**: [مسرد ووردبريس العربي](https://translate.wordpress.org/locale/ar/default/glossary/)، وترجمة LibreOffice العربية.
+- **ر**: [مسرد WordPress العربي](https://translate.wordpress.org/locale/ar/default/glossary/)، وترجمة LibreOffice العربية.
 - **م**: هذا المستودع، وعدد مرات الاستعمال فيه يوم كُتب المسرد (×).
 
 ## 1. مصطلحات GitHub وGit
@@ -38,7 +38,7 @@
 | clone | الاستنساخ | نسخ المستودع كله إلى جهازك | | ف، ح، د | ✔ |
 | issue | المشكلة | صفحة يُبلَّغ فيها عن خطأ أو يُقترح فيها شيء. وما تجده أداة الفحص يُسمى «الأخطاء» حتى لا يُخلط بها | البلاغ (م ×15)، المسألة (ف)، القضية (ح) | ح | ✎ |
 | release | الإصدار | نسخة منشورة من المشروع بملاحظاتها وملفاتها | | و، ف، د، ح، ر | ✔ |
-| version | رقم الإصدار | الرقم الذي يميز كل إصدار، مثل 1.2.0 | رقم النسخة (م ×3؛ وووردبريس يقول «نسخة») | و، د، ف | ✎ |
+| version | رقم الإصدار | الرقم الذي يميز كل إصدار، مثل 1.2.0 | رقم النسخة (م ×3؛ وWordPress يقول «نسخة») | و، د، ف | ✎ |
 | release notes | ملاحظات الإصدار | ما تغيّر في الإصدار، تحت عنوانه | | م | ○ |
 | tag | وسم الإصدار | اسم ثابت يُعلَّق على إيداع بعينه، مثل v1.2.0. وتُذكر كلمة «الإصدار» معه دائمًا حتى لا يُخلط بوسم HTML | | ف، د، ر | ✔ |
 | label | التصنيف | كلمة ملونة تُعلَّق على المشكلة أو طلب السحب | | ف | ✔ |
@@ -159,7 +159,8 @@ other words in its row are not used · ؟ needs a choice: your opinion helps her
 Sources: و Arabic Wikipedia (the title of the article linked to the English one, 2026-11-28) · ف the
 [Forgejo Arabic interface](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/options/locale/locale_ar.ini) (a
 GitHub-like forge) · د the [Arabic Debian wiki page on Git](https://wiki.debian.org/ar/git) · ش classical books in the
-Shamela library · ح [Hsoub Academy's Git lessons](https://academy.hsoub.com/programming/workflow/git/) · ت
+Shamela library · ح [Hsoub Academy's Git lessons](https://academy.hsoub.com/programming/workflow/git/) (the largest Arabic site for
+learning programming) · ت
 [Microsoft Terminology Search](https://learn.microsoft.com/globalization/reference/microsoft-terminology) (official,
 covers GitHub) · ر the [WordPress Arabic glossary](https://translate.wordpress.org/locale/ar/default/glossary/) and
 LibreOffice's Arabic translation · م this repo, with the number of uses when the glossary was written (×).

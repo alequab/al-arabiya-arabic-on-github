@@ -16,4 +16,4 @@ jobs:
       - name: Tool tests
         run: python code/test_tools.py
       - name: Check the guide pages and the styles test page (tests/lab.md is broken on purpose and is not checked)
-        run: python code/check_arabic_md.py --no-info README.md AGENTS.md CONTRIBUTING.md docs templates tests/styles.md
+        run: python code/check_arabic_md.py --no-info README.md AGENTS.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md docs templates tests/styles.md

@@ -162,7 +162,7 @@ def check_text(path: str, lines: list[str]):
                         break
                 if letter and ARABIC_LETTER.match(letter):
                     add(n, "WARN", "code-starts-arabic", "this code block's first letter is Arabic, so it shows "
-                        "right to left: start it with a Latin line (an English comment) or use ```text")
+                        "right to left: start it with a Latin line (an English comment), or outside the RTL div use ```text")
                 elif in_rtl and lang != "mermaid":
                     add(n, "WARN", "code-in-rtl-div-phone", "the phone app has no dir=\"auto\", so this code block "
                         "shows right to left there: close the div before it")

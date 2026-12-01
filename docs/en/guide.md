@@ -2,7 +2,7 @@
 
 [العربية](../ar/guide.md) · [Test page (evidence)](../../tests/lab.md) · [Rules for AI tools](../../AGENTS.md) · [README styles](styles.md) · [Heritage style](heritage.md)
 
-Every rule here was tested on github.com (November 2026). Phone-app (Android) results come from real screenshots
+Every rule here was tested on github.com (November and December 2026). Phone-app (Android) results come from real screenshots
 where the test says so, otherwise from `code/page_audit.js`, which copies the app. Most rules link to their test
 (`T1`…`T47`) on the [test page](../../tests/lab.md). GitHub can change; if a rule stops working, open an issue.
 
@@ -267,7 +267,7 @@ Labels and milestones take Arabic.
 
 GitHub shows commit titles and bodies left to right, left-aligned, as plain text (the body in a code font): no
 Markdown, no automatic direction, and `&rlm;` or an RLM at the start of a line does nothing. An Arabic-only line reads
-right. A line with a Latin word, a number or a full stop gets scrambled: wrap each such line in RLI…PDI, and a
+right, but one with a Latin word, a number or a full stop gets scrambled. So wrap every Arabic line in RLI…PDI, and a
 bilingual title whole, as above, so the commit list shows the Arabic on the right.
 ([T37](../../tests/lab.md#t37))
 

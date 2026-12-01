@@ -252,10 +252,10 @@ class TextTool(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=base) as d:
             src, out = os.path.join(d, "m.txt"), os.path.join(d, "o.txt")
             with open(src, "w", encoding="utf-8-sig") as f:                    # a BOM, as PowerShell 5.1 writes
-                f.write("عنوان الالتزام.\n")
+                f.write("عنوان الإيداع.\n")
             self.assertEqual(arabic_text.main(["commit", src, "--out", out]), 0)
             with open(out, encoding="utf-8") as f:
-                self.assertEqual(f.read(), "\u2067عنوان الالتزام.\u2069\n")
+                self.assertEqual(f.read(), "\u2067عنوان الإيداع.\u2069\n")
             with contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(arabic_text.main(["commit", os.path.join(d, "missing.txt")]), 2)
         _, notes = arabic_text.about("guide", "دليل")

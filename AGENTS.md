@@ -2,7 +2,7 @@
 
 Use these rules whenever you write Arabic (or any right-to-left text) for GitHub: README and other Markdown files,
 issues, pull requests, comments, release notes, the repo About text, titles, labels and names. Each rule was tested on
-github.com (2026-11); phone-app (Android) results come from real screenshots where the lab says so, otherwise
+github.com (2026-11 and 2026-12); phone-app (Android) results come from real screenshots where the lab says so, otherwise
 from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests T1–T47). Full guide:
 `docs/en/guide.md` (English), `docs/ar/guide.md` (Arabic).
 
@@ -25,8 +25,8 @@ from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests
    closing tag. The GitHub phone app shows Arabic left to right without it (and ignores `&rlm;`); tables and release
    notes need it on the website too.
 5. Close the div before every GitHub alert (`> [!NOTE]` etc.) and every code block, and reopen it after: alerts
-   inside the div are not rendered, and code blocks without a language turn right to left in it.
-   A code block with a language name takes its direction from its first letter (the div does not matter): if that
+   inside the div are not rendered, and code blocks without a language (or with `text`) turn right to left in it.
+   A code block with any other language name takes its direction from its first letter (the div does not matter): if that
    letter is Arabic it shows right to left, so start it with a Latin line (an English comment). That is the website
    only: the phone app has no dir="auto", so there every code block inside the div shows right to left. So close the
    div around every code block, with or without a language.
@@ -87,7 +87,7 @@ the Latin word lands on the wrong side (test S13). Details: `docs/en/styles.md`.
     ` · ` + English + LRM + PDI, so lists show the Arabic on the right, read first (T37, T46).
     `code/arabic_text.py title` does both.
     - **15a.** Commit messages: plain left-to-right text, no Markdown, no auto direction, RLM does nothing. Wrap every line that
-      has Arabic plus a Latin word, number or full stop in RLI…PDI; a bilingual title is wrapped whole, as in rule
+      has Arabic in RLI…PDI (one with a Latin word, number or full stop scrambles without it); a bilingual title is wrapped whole, as in rule
       15 (`code/arabic_text.py commit`). CSV files show as left-to-right tables; notebook Markdown cells ignore
       `dir="rtl"` (tests T37–T39).
     - **15b.** Discussion titles, category names, poll questions and options, Gist descriptions: left-to-right fields, wrap
