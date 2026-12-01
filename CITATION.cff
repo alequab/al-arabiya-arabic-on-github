@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "⁧إن استعملت هذا الدليل فاذكره هكذا‏ · If you use this guide, please cite it as below.‎⁩"
+title: "⁧العربية على GitHub‏ · Arabic on GitHub‎⁩"
+abstract: >-
+  A tested guide to writing Arabic (right-to-left) text on GitHub: README and docs, issues, pull requests,
+  release notes, the repo About text, titles and names, with tools and rules for AI.
+type: software
+authors:
+  - alias: alequab
+repository-code: "https://github.com/alequab/al-arabiya-arabic-on-github"
+url: "https://github.com/alequab/al-arabiya-arabic-on-github"
+license: MIT
+keywords:
+  - arabic
+  - rtl
+  - right-to-left
+  - github
+  - readme
+  - markdown

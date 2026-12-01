@@ -8,6 +8,9 @@ where the test says so, otherwise from `code/page_audit.js`, which copies the ap
 
 ## Contents
 
+<details>
+<summary>Show the ten sections</summary>
+
 1. [How GitHub decides the direction](#1-how-github-decides-the-direction)
 2. [Invisible marks you will need](#2-invisible-marks-you-will-need)
 3. [Paragraphs, lists and mixed words](#3-paragraphs-lists-and-mixed-words)
@@ -18,6 +21,8 @@ where the test says so, otherwise from `code/page_audit.js`, which copies the ap
 8. [Names: repo, topics, branches, tags, files](#8-names-repo-topics-branches-tags-files)
 9. [The GitHub phone app](#9-the-github-phone-app)
 10. [Checking your page](#10-checking-your-page)
+
+</details>
 
 ## 1. How GitHub decides the direction
 
@@ -379,3 +384,7 @@ of a page for a while: pull down to refresh before judging a change.
    to right, every list with its bullets on the left, and every picture, math, diagram or alert that won't show; the
    phone mode copies the GitHub Android app (it matched real phone screenshots).
 4. Look at it in the GitHub phone app once by eye (pull down to refresh first).
+
+---
+
+Next: [README styles](styles.md)

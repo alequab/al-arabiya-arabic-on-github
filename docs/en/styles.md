@@ -162,3 +162,7 @@ python code/arabic_cards.py quote --text "من جدّ وجد، ومن زرع ح�
 - shields.io badges with Arabic text: the letters are pulled apart and reversed.
 - github-profile-trophy: the public service is down (HTTP 402).
 - Named fonts in capsule-render pictures: shown only if the reader has that font.
+
+---
+
+Previous: [Guide](guide.md) · Next: [Heritage style](heritage.md)

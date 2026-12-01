@@ -140,6 +140,8 @@
 
 لم نتحقق بعد من دليل الأسلوب العربي من Microsoft، ولا من المعاجم الموحدة لمجامع اللغة العربية (لا نص لها على الشبكة). ولم نجد مصدرًا يذكر لماذا اختار كلمته. فإن كان لديك أحدها، فاذكر ما فيه في مشكلة.
 
+السابق: [الطراز التراثي](ar/heritage.md) · [الدليل](ar/guide.md)
+
 </div>
 
 ---
@@ -167,3 +169,5 @@ LibreOffice's Arabic translation · م this repo, with the number of uses when t
 
 Not checked yet: Microsoft's Arabic style guide and the unified dictionaries of the Arabic language academies (no
 text online). No source we found says why it chose its word. If you have one of them, say what it gives in an issue.
+
+Previous: [Heritage style](en/heritage.md) · [Guide](en/guide.md)

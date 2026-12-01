@@ -292,3 +292,11 @@ python code/arabic_cards.py quote --text "من جدّ وجد، ومن زرع ح�
 - ✘ الخطوط المسماة في صور capsule-render: لا تظهر إلا إن كان الخط عند القارئ.
 
 </div>
+
+<div dir="rtl">
+
+---
+
+السابق: [الدليل](guide.md) · التالي: [الطراز التراثي](heritage.md)
+
+</div>

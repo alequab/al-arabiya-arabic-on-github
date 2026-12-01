@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="docs/assets/opening-kufic.svg" width="560" alt="بسم الله الرحمن الرحيم، والصلاة والسلام على رسول الله">
+<img src="docs/assets/opening-kufic.svg" width="560" alt="بسم الله الرحمن الرحيم، والصلاة والسلام على رسول الله"><a name="top"></a>
 
 <h4 dir="rtl">العربية على GitHub&rlm; · Arabic on GitHub</h4>
+
+<a href="https://github.com/alequab/al-arabiya-arabic-on-github/actions/workflows/check.yml"><img src="https://github.com/alequab/al-arabiya-arabic-on-github/actions/workflows/check.yml/badge.svg" alt="حالة الفحص الآلي · Automatic check status"></a>
 
 <div dir="rtl">
 
@@ -82,6 +84,8 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 
 <div dir="rtl">
 
+[↑ إلى الأعلى](#top)
+
 ### الخلاصة
 
 1. السطر العربي يقف على اليمين وحده، لأن GitHub يأخذ اتجاه كل فقرة من أول حرف فيها.
@@ -94,6 +98,8 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 8. اكتب النص كاملًا في الوصف البديل لكل صورة، وانظر إلى صفحتك في تطبيق الهاتف أيضًا.
 
 التفاصيل والأمثلة في [الدليل الكامل](docs/ar/guide.md)، وأشهر أنماط تزيين الملف التمهيدي مجرَّبةً بالعربية في [صفحة الأنماط](docs/ar/styles.md): اللافتات والنص الذي يُكتب أمامك والشارات والبطاقات. وفي [الطراز التراثي](docs/ar/heritage.md) طراز مأخوذ من الكتاب العربي القديم: الفواتح والفواصل والأبواب والفوائد والعدّ بأبجد والشعر والحواشي والخطوط.
+
+[↑ إلى الأعلى](#top)
 
 ### الأدوات
 
@@ -128,13 +134,19 @@ gh api -X PATCH repos/OWNER/REPO -F description=@about.txt
 
 الإصدارات ووسومها والفروع والمشكلات والنقاشات في هذا المستودع مواد اختبار، تربط إليها صفحة الاختبارات شواهدَ.
 
+[↑ إلى الأعلى](#top)
+
 ### للذكاء الاصطناعي
 
 الملف [`AGENTS.md`](AGENTS.md) فيه القواعد مرقمة مختصرة لأدوات الذكاء الاصطناعي، والملف [`llms.txt`](llms.txt) فهرس للمستودع. أعطِ أداتك رابط المستودع أو انسخ لها ملف القواعد.
 
+[↑ إلى الأعلى](#top)
+
 ### الترخيص
 
 المستودع كله بترخيص [MIT](LICENSE): انسخه وعدّله واستعمله كما تشاء، مع إبقاء إشعار الترخيص.
+
+[↑ إلى الأعلى](#top)
 
 </div>
 
@@ -204,6 +216,8 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 ⁧إضافة دليل التثبيت‏ · Add the install guide‎⁩
 ```
 
+[↑ Back to top](#top)
+
 ### Summary
 
 1. An Arabic line sits on the right by itself: GitHub takes each paragraph's direction from its first letter.
@@ -219,6 +233,8 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 Details and examples: [full guide](docs/en/guide.md). Popular README styles (banners, typing text, badges, cards)
 tested with Arabic: [styles](docs/en/styles.md). A style taken from the classical Arabic book (openings, dividers,
 chapters, notes, abjad numbering, verse, margin notes, fonts): [heritage style](docs/en/heritage.md).
+
+[↑ Back to top](#top)
 
 ### Tools
 
@@ -240,12 +256,18 @@ chapters, notes, abjad numbering, verse, margin notes, fonts): [heritage style](
 The releases, tags, branches, issues and discussions in this repo are test fixtures: the test page links to them as
 evidence.
 
+[↑ Back to top](#top)
+
 ### For AI tools
 
 [`AGENTS.md`](AGENTS.md) has the short, numbered rules for AI tools; [`llms.txt`](llms.txt) is an index of the repo.
 Give your tool the repo link, or paste it the rules file.
 
+[↑ Back to top](#top)
+
 ### License
 
 The whole repo is under the [MIT license](LICENSE): copy it, change it and use it as you like; keep the
 license notice.
+
+[↑ Back to top](#top)

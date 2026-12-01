@@ -164,3 +164,7 @@ Closing:
 ```
 
 All Arabic body text still goes inside `<div dir="rtl">` with blank lines, as the [guide](guide.md) says.
+
+---
+
+Previous: [README styles](styles.md) · Next: [Glossary](../glossary.md#glossary)

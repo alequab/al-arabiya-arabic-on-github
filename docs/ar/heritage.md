@@ -406,3 +406,11 @@ python code/ornaments.py --out-dir docs/assets/ornaments --title "دليل ال�
 <sup>(١)</sup> هذه حاشية للمثال.
 
 </div>
+
+<div dir="rtl">
+
+---
+
+السابق: [أنماط الملف التمهيدي](styles.md) · التالي: [مسرد المصطلحات](../glossary.md)
+
+</div>
