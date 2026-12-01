@@ -872,6 +872,9 @@ Discussions (enabled for this test; #5–#9).
 - Polls (#8, #9): question and options are left to right, radio buttons on the left. ✘ Options with a Latin word or
   a bracket scramble (`علامة RLM في أول السطر`, `وسم الاتجاه (div)`); ✔ each wrapped in RLI…PDI (#9).
 - The new-discussion editor: the body box turns right to left by itself; the title box does not.
+- Cleaned up 2026-12-01, so the live discussions show only the right way: #5 and #6 rewritten inside the RTL div
+  and #6 retitled in RLI…PDI; the category renamed `⁧أسئلة عن GitHub⁩`; #7 (duplicate of #6) and #8 (scrambled
+  poll, replaced by #9) closed. The ✘ results above were seen before that.
 
 ---
 
@@ -976,3 +979,6 @@ Gist descriptions (2026-11-27). Issue #10: the whole title in RLI…PDI
 
 Fix: `python code/arabic_text.py title "..." --out title.txt`. Commit lists behave the same (T37). Phone app not
 checked.
+
+Discussion #13 was retitled the whole-wrapped way and closed as a duplicate of #12 on 2026-12-01; the ⚠ row above
+was seen before that.
