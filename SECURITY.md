@@ -1,0 +1,78 @@
+<div dir="rtl">
+
+# سياسة الأمان
+
+هذا المستودع دليل مكتوب بلغة Markdown، ومعه أدوات صغيرة تعمل على جهازك: برامج Python في مجلد &lrm;`code/`&lrm;، والبرنامج النصي &lrm;`page_audit.js`&lrm; الذي تلصقه في وحدة التحكم في المتصفح. لا خادم له، ولا يجمع بيانات أحد.
+
+## النسخة التي نصلحها
+
+نصلح آخر نسخة على الفرع الافتراضي &lrm;`main`&lrm; وحدها، فخذ الأدوات منه دائمًا.
+
+## كيف تتعامل الأدوات مع الشبكة وبياناتك
+
+- &rlm;`code/arabic_cards.py`&lrm;: لرسم بطاقة الإحصاءات يقرأ رمز GitHub من المتغير &lrm;`GITHUB_TOKEN`&lrm; أو من الأمر &lrm;`gh auth token`&lrm;، ويرسله إلى &lrm;`api.github.com`&lrm; وحده. لا يحفظه ولا يطبعه.
+- &rlm;`code/typing_svg.py`&lrm;: ينزّل الخط الذي تختاره من Google Fonts، ويرسل إلى Google Fonts حروف النص الذي تكتبه في الصورة.
+- &rlm;`code/page_audit.js`&lrm;: يقرأ الصفحة المفتوحة ولا يغيّرها، ولا يرسل منها شيئًا إلى أي مكان.
+- بقية الأدوات لا تتصل بالشبكة.
+
+## ما نعدّه ثغرة أمنية
+
+- أداة ترسل بياناتك أو رمزك إلى غير المكان المذكور أعلاه، أو تحفظه أو تطبعه.
+- أداة تكتب ملفًا أو تحذفه في غير المكان الذي طلبته، أو تشغّل أمرًا من نص تقرؤه.
+- &rlm;`page_audit.js`&lrm; يغيّر الصفحة أو يرسل منها شيئًا.
+- مثال في الدليل أو في قالب يعلّم طريقة غير آمنة، كأمر ينزّل برنامجًا من مصدر غير موثوق ثم يشغّله.
+
+## الإبلاغ عن ثغرة أمنية
+
+افتح مشكلة يبدأ عنوانها بكلمة «الأمان» (أو Security)، واذكر الملف والسطر وما يحدث وكيف نكرره. فإن كان في التفاصيل ما يضر نشره قبل الإصلاح، فاكتب في المشكلة اسم الملف فقط، وأن فيه ثغرة أمنية، ولا تذكر التفاصيل. عندها يفتح القائم على المشروع صفحة خاصة على GitHub ويضيفك إليها لتكملا الحديث بعيدًا عن العامة.
+
+نذكر اسمك في ملاحظات الإصدار الذي فيه الإصلاح، إلا إن طلبت غير ذلك.
+
+## قبل أن تلصق برنامجًا نصيًّا في المتصفح
+
+خذ &lrm;`page_audit.js`&lrm; من هذا المستودع وحده، واقرأه قبل لصقه. لا تلصق في وحدة التحكم في المتصفح برنامجًا نصيًّا أرسله إليك أحد باسم هذا الدليل، فما يُلصق هناك يعمل بحسابك الذي سجّلت به الدخول في تلك الصفحة.
+
+</div>
+
+---
+
+# Security policy
+
+This repo is a guide written in Markdown, with small tools that run on your own computer: Python programs in the
+`code/` folder, and the `page_audit.js` script that you paste into the browser console. It has no server and collects
+no one's data.
+
+## Supported versions
+
+Only the latest version on the default branch, `main`, is fixed, so always take the tools from there.
+
+## How the tools use the network and your data
+
+- `code/arabic_cards.py`: to draw the stats card it reads a GitHub token from the `GITHUB_TOKEN` variable or from the
+  `gh auth token` command, and sends it only to `api.github.com`. It does not save or print it.
+- `code/typing_svg.py`: downloads the font you choose from Google Fonts, and sends it the letters of the text you put
+  in the picture.
+- `code/page_audit.js`: reads the open page and does not change it, and sends nothing from it anywhere.
+- The other tools do not use the network.
+
+## What counts as a vulnerability
+
+- A tool that sends your data or token anywhere other than the place named above, or saves or prints it.
+- A tool that writes or deletes a file anywhere other than where you asked, or runs a command taken from text it reads.
+- `page_audit.js` changing the page or sending anything from it.
+- An example in the guide or a template that teaches an unsafe way, such as a command that downloads a program from an
+  untrusted source and then runs it.
+
+## Reporting a vulnerability
+
+Open an issue whose title starts with "Security" (or «الأمان»), and give the file, the line, what happens and how to repeat it. If
+the details could do harm if published before the fix, write only the file name in the issue and that it has a
+vulnerability, without the details. The maintainer then opens a private page on GitHub and adds you to it, so you can
+continue the conversation away from the public.
+
+We credit you by name in the notes of the release that has the fix, unless you ask us not to.
+
+## Before you paste a script into the browser
+
+Take `page_audit.js` only from this repo, and read it before you paste it. Do not paste into the browser console a
+script that someone sent you in this guide's name: what you paste there runs as your account signed in on that page.
