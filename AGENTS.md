@@ -3,7 +3,7 @@
 Use these rules whenever you write Arabic (or any right-to-left text) for GitHub: README and other Markdown files,
 issues, pull requests, comments, release notes, the repo About text, titles, labels and names. Each rule was tested on
 github.com (2026-11 and 2026-12); phone-app (Android) results come from real screenshots where the lab says so, otherwise
-from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests T1–T47). Full guide:
+from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests T1–T48). Full guide:
 `docs/en/guide.md` (English), `docs/ar/guide.md` (Arabic).
 
 ## Characters
@@ -34,6 +34,10 @@ from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests
    italic (`*x*`, `<i>`, `<em>`), `<u>`, `<font>`, `<span style>`, `<bdi>`, `<bdo>` (stripped), task lists `- [ ]`
    (broken in the phone app).
    - **6a.** Keep Arabic lists tight (no blank lines between items): a loose list turns left to right, bullets on the left.
+   - **6b.** Discussions and pull requests (bodies and comments) indent list items on the left only, so an Arabic
+     list's bullets hang at the right edge of the box. Wrap the list in `<dd>` … `</dd>` with a blank line after the
+     opening and before the closing tag (T48). Not in files, issues or release notes: they indent the right side
+     already, and `<dd>` doubles it.
 7. Footnotes: by hand. `جملة.<sup>[١](#حاشية-١)</sup>` and, at the end of the section,
    `<a name="حاشية-١"></a>١. نص الحاشية.`
    - **7a.** Numbers in groups inside Arabic text (`050 123 4567`, `10:30 - 11:00`) reverse their groups: put `&#x2066;`

@@ -5,7 +5,7 @@
 شكرًا لاهتمامك. هذا الدليل يقوم على الاختبار، فكل قاعدة فيه جُرّبت على موقع GitHub، ونتائج تطبيق الهاتف من لقطات حقيقية أو من أداة تحاكيه.
 
 - **وجدت عرضًا خاطئًا؟** افتح مشكلة بالنموذج «عرض خاطئ»، واذكر الصفحة والمكان (الموقع أو التطبيق)، وأرفق لقطة شاشة إن استطعت.
-- **هل لديك طريقة أفضل؟** اكتب الحالة اختبارًا جديدًا في آخر &lrm;`tests/lab.md`&lrm; بالرقم التالي (مثل T48)، فيه الطريقة المعتادة والحل، ثم اربط القاعدة به في الدليلين.
+- **هل لديك طريقة أفضل؟** اكتب الحالة اختبارًا جديدًا في آخر &lrm;`tests/lab.md`&lrm; بالرقم التالي (مثل T49)، فيه الطريقة المعتادة والحل، ثم اربط القاعدة به في الدليلين.
 - **هل لديك كلمة عربية أصح لمصطلح؟** انظر [مسرد المصطلحات](docs/glossary.md)، ثم افتح مشكلة بالنموذج «مصطلح» واذكر الكلمة ومصدرها.
 - **غيّرت قاعدة؟** غيّرها في الدليل العربي والإنجليزي معًا، وفي &lrm;`AGENTS.md`&lrm;، حتى لا تختلف النسخ.
 - **قبل الإرسال:** شغّل أداة الفحص والاختبارات، ثم افتح صفحتك على GitHub وشغّل &lrm;`page_audit.js`&lrm; كما في القسم 10 من الدليل.
@@ -35,7 +35,7 @@ come from real screenshots or from a tool that copies the app.
 
 - **Found something that renders wrong?** Open an issue with the "Wrong rendering" form: the page, where you saw it
   (website or app), and a screenshot if you can.
-- **Know a better way?** Add it as a new test at the end of `tests/lab.md` with the next number (T48, ...), showing the
+- **Know a better way?** Add it as a new test at the end of `tests/lab.md` with the next number (T49, ...), showing the
   usual way and the fix, then link the rule to it in both guides.
 - **Know a better Arabic word for a term?** See the [glossary](docs/glossary.md#glossary), then open an issue with
   the "Term" form: the word and its source.

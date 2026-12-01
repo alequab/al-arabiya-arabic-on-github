@@ -4,7 +4,7 @@
 
 Every rule here was tested on github.com (November and December 2026). Phone-app (Android) results come from real screenshots
 where the test says so, otherwise from `code/page_audit.js`, which copies the app. Most rules link to their test
-(`T1`…`T47`) on the [test page](../../tests/lab.md). GitHub can change; if a rule stops working, open an issue.
+(`T1`…`T48`) on the [test page](../../tests/lab.md). GitHub can change; if a rule stops working, open an issue.
 
 ## Contents
 
@@ -86,6 +86,10 @@ Fields like the About text and titles take no HTML entities: the real characters
   [T5](../../tests/lab.md#t5))
 - Keep Arabic lists **tight**: no blank lines between items. With blank lines GitHub wraps each item in its own
   paragraph, and the list turns left to right: bullets on the left, text on the right. ([T34](../../tests/lab.md#t34))
+- In discussions and pull requests (bodies and comments) GitHub indents list items on the left only, so Arabic
+  bullets hang at the right edge of the box. Wrap the list in `<dd>` … `</dd>`, with a blank line after the
+  opening and before the closing tag. Files, issues and release notes indent the right side already: leave them.
+  ([T48](../../tests/lab.md#t48))
 - `<bdi>` and `<bdo>` (the HTML answer to mixed text) are removed by GitHub. ([T11](../../tests/lab.md#t11))
 - `<p dir="rtl">` sets one paragraph right to left, also in the phone app. `align="right"` does not: it only moves
   the text, and the phone app scrambles its order. ([T33](../../tests/lab.md#t33))

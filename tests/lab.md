@@ -9,7 +9,7 @@ simulation. Tests about looks (fonts, styles) are judged by eye in the
 guide. Open this page on github.com and in the GitHub phone app and compare (the app keeps an old copy for a
 while: pull down to refresh).
 
-[T1](#t1) · [T2](#t2) · [T3](#t3) · [T4](#t4) · [T5](#t5) · [T6](#t6) · [T7](#t7) · [T8](#t8) · [T9](#t9) · [T10](#t10) · [T11](#t11) · [T12](#t12) · [T13](#t13) · [T14](#t14) · [T15](#t15) · [T16](#t16) · [T17](#t17) · [T18](#t18) · [T19](#t19) · [T20](#t20) · [T21](#t21) · [T22](#t22) · [T23](#t23) · [T24](#t24) · [T25](#t25) · [T26](#t26) · [T27](#t27) · [T28](#t28) · [T29](#t29) · [T30](#t30) · [T31](#t31) · [T32](#t32) · [T33](#t33) · [T34](#t34) · [T35](#t35) · [T36](#t36) · [T37](#t37) · [T38](#t38) · [T39](#t39) · [T40](#t40) · [T41](#t41) · [T42](#t42) · [T43](#t43) · [T44](#t44) · [T45](#t45) · [T46](#t46) · [T47](#t47)
+[T1](#t1) · [T2](#t2) · [T3](#t3) · [T4](#t4) · [T5](#t5) · [T6](#t6) · [T7](#t7) · [T8](#t8) · [T9](#t9) · [T10](#t10) · [T11](#t11) · [T12](#t12) · [T13](#t13) · [T14](#t14) · [T15](#t15) · [T16](#t16) · [T17](#t17) · [T18](#t18) · [T19](#t19) · [T20](#t20) · [T21](#t21) · [T22](#t22) · [T23](#t23) · [T24](#t24) · [T25](#t25) · [T26](#t26) · [T27](#t27) · [T28](#t28) · [T29](#t29) · [T30](#t30) · [T31](#t31) · [T32](#t32) · [T33](#t33) · [T34](#t34) · [T35](#t35) · [T36](#t36) · [T37](#t37) · [T38](#t38) · [T39](#t39) · [T40](#t40) · [T41](#t41) · [T42](#t42) · [T43](#t43) · [T44](#t44) · [T45](#t45) · [T46](#t46) · [T47](#t47) · [T48](#t48)
 
 ---
 
@@ -1003,3 +1003,23 @@ The bar of tabs above the README (2026-12-01): which files fill it, and whether 
 
 Keep `LICENSE` in English only, so GitHub keeps recognising it (an Arabic text in it not tested). Phone app: not
 checked on a real phone.
+
+---
+
+### T48
+
+Navigation and repo extras (2026-12-01), measured on github.com with a script in the page.
+
+| What | Result |
+|---|---|
+| Arabic list in a discussion or pull request body or comment | ✘ items get `margin-left: 24px` only: in Arabic the bullet hangs in the box's 16px edge (text 16px from the right edge; English text 40px from the left) |
+| The same list wrapped in `<dd>` … `</dd>` (blank lines inside) | ✔ text 56px from the right edge, bullets inside the box (discussion #14, #5) |
+| Arabic list in a file, an issue or a release | ✔ already indented on the right (40px); `<dd>` would make it 80px |
+| `[↑ إلى الأعلى](#top)` with `<a name="top"></a>` after the opening picture | ✔ GitHub keeps the anchor (`user-content-top`); clicking scrolls up to it |
+| GitHub's own workflow badge (`actions/workflows/check.yml/badge.svg`) in a plain `<img>` | ✔ loads; Latin text only |
+| `<details>` around the guide's contents list, inside the RTL div | ✔ arrow and summary on the right, the numbered list opens right to left |
+| `CITATION.cff` with a bilingual title in RLI…PDI | ✔ "Cite this repository" appears; APA shows the Arabic to the right of the English, as in lists |
+| Social preview picture with Arabic (1280×640 PNG, uploaded in Settings) | ✔ shown in Settings; the Arabic is drawn into the picture |
+| Pinned discussion «ابدأ من هنا · Start here» (title in RLI…PDI) | ✔ the pin card shows the Arabic on the right, read first |
+
+Phone app: see the note below once checked on the emulator.
