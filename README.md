@@ -101,7 +101,7 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 
 **5. قائمة يبدأ بندها الأول بكلمة لاتينية** ([T49](tests/lab.md#t49))
 
-✘ القائمة كلها تتبع بندها الأول، فتقف على اليسار وعلاماتها على اليسار:
+✘ القائمة كلها تتبع بندها الأول، فتقف على الموقع على اليسار وعلاماتها على اليسار (وفي تطبيق الهاتف يصلحها وسم الاتجاه):
 
 <!-- check-arabic: off -->
 
@@ -183,7 +183,7 @@ gh api -X PATCH repos/OWNER/REPO -F description=@about.txt
 
 </div>
 
-<div align="center">
+<div align="center" dir="rtl">
 
 ـــــــــ ۞ ـــــــــ
 
@@ -274,7 +274,8 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 
 **5. A list whose first item starts with a Latin word** ([T49](tests/lab.md#t49))
 
-✘ The whole list follows its first item: it sits on the left, bullets on the left.
+✘ The whole list follows its first item: on the website it sits on the left, bullets on the left (in the phone app the
+RTL div puts it right).
 
 <div dir="rtl">
 
