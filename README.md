@@ -126,7 +126,7 @@ gh api -X PATCH repos/OWNER/REPO -F description=@about.txt
 
 - أداة تفحص صفحة على github.com كما يعرضها الموقع وكما يعرضها تطبيق الهاتف: [`code/page_audit.js`](code/page_audit.js)، تُلصق في وحدة التحكم في المتصفح، ثم يُشغَّل &lrm;`auditArabic("web")`&lrm; ثم &lrm;`auditArabic("phone")`&lrm;.
 - أداة ترسم نصًا عربيًا بخطوط Windows على هيئة صور تُقرأ في الوضعين الداكن والفاتح (تختار أنت النص والخطوط واللون): [`code/make-font-samples.ps1`](code/make-font-samples.ps1).
-- أدوات تصنع صورًا من اليمين إلى اليسار في مستودعك: نصًّا يُكتب أمامك بخط عربي، أو ثابتًا بالخيار &lrm;`--still`&lrm; ([`code/typing_svg.py`](code/typing_svg.py))، وشارة وبطاقة إحصاءات وبطاقة اقتباس ([`code/arabic_cards.py`](code/arabic_cards.py))، وزخارف المخطوطات ([`code/ornaments.py`](code/ornaments.py)).
+- أدوات تصنع صورًا من اليمين إلى اليسار في مستودعك: نصًّا يُكتب أمامك بخط عربي، أو ثابتًا بالخيار &lrm;`--still`&lrm; ([`code/typing_svg.py`](code/typing_svg.py))، وشارة وبطاقة إحصاءات ورسم نشاط وبطاقة اقتباس ورأس تنبيه بعنوان عربي ([`code/arabic_cards.py`](code/arabic_cards.py))، وزخارف المخطوطات ([`code/ornaments.py`](code/ornaments.py)).
 - قالب جاهز لملف تمهيدي بالعربية والإنجليزية: [`templates/README.ar-en.md`](templates/README.ar-en.md).
 - اختبارات الأدوات: &lrm;`python code/test_tools.py`&lrm;.
 
@@ -248,8 +248,8 @@ chapters, notes, abjad numbering, verse, margin notes, fonts): [heritage style](
 - [`code/page_audit.js`](code/page_audit.js): paste into the browser console on a github.com page, run
   `auditArabic("web")` and `auditArabic("phone")`; lists what reads wrong on the website and in the phone app.
 - Right-to-left pictures made in your repo: typing text in an Arabic font, or still text with `--still`
-  ([`code/typing_svg.py`](code/typing_svg.py)), badge, stats card and quote card
-  ([`code/arabic_cards.py`](code/arabic_cards.py)), manuscript ornaments ([`code/ornaments.py`](code/ornaments.py)).
+  ([`code/typing_svg.py`](code/typing_svg.py)), badge, stats card, activity graph, quote card and an
+  alert head with an Arabic title ([`code/arabic_cards.py`](code/arabic_cards.py)), manuscript ornaments ([`code/ornaments.py`](code/ornaments.py)).
 - A ready README template in Arabic and English: [`templates/README.ar-en.md`](templates/README.ar-en.md).
 - Tests: `python code/test_tools.py`. Python 3.10 or newer, no extra packages.
 

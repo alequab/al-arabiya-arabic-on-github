@@ -324,6 +324,26 @@ class Pictures(unittest.TestCase):
         xs = self.num(svg, r"<text x='([0-9.]+)'")
         self.assertGreater(xs[0], xs[1])                                    # label right of the value
 
+    def test_alert_head_on_the_right(self):
+        svg = arabic_cards.alert("note", "فائدة", width=400)
+        bar = self.num(svg, r"<rect x='([0-9.]+)'")[0]
+        icon = self.num(svg, r"translate\(([0-9.]+) ")[0]
+        title = self.num(svg, r"<text x='([0-9.]+)'")[0]
+        self.assertTrue(bar > icon > title)                                # bar, then icon, then title, right to left
+        self.assertIn(">فائدة<", svg)
+        self.assertIn("direction='rtl'", svg)
+        self.assertEqual(set(arabic_cards.ALERTS), {"note", "tip", "important", "warning", "caution"})
+
+    def test_activity_from_the_right(self):
+        svg = arabic_cards.activity([("1", 2), ("2", 0), ("3", 9)], "نشاطي", width=400)
+        days = re.findall(r"<text x='([0-9.]+)' y='[0-9.]+' font-size='11' text-anchor='middle'>(\d+)<", svg)
+        x = {label: float(v) for v, label in days}
+        self.assertTrue(x["1"] > x["2"] > x["3"])                         # oldest day on the right
+        nums = self.num(svg, r"<text x='([0-9.]+)' y='[0-9.]+' font-size='11' dominant-baseline")
+        self.assertTrue(all(v > x["1"] for v in nums))                     # number axis right of the plot
+        self.assertIn(">الأيام<", svg)
+        self.assertIn(">المساهمات<", svg)
+
     def test_quote_and_stats(self):
         q = arabic_cards.quote("من جدّ وجد", "مثل عربي")
         self.assertIn("«من جدّ وجد»", q)

@@ -81,9 +81,16 @@ C ↓
 
 ### S6
 
-Activity graph with an Arabic title. `custom_title`.
+Activity graph with an Arabic title. A: github-readme-activity-graph `custom_title`. B: `code/arabic_cards.py
+activity` (still picture of this repo owner's last 31 days, 2026-12-02).
+
+A ↓
 
 <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=denvercoder1&custom_title=%E2%81%A7%D9%86%D8%B4%D8%A7%D8%B7%D9%8A%20%D8%B9%D9%84%D9%89%20GitHub%E2%81%A9&hide_border=true" alt="نشاطي على GitHub">
+
+B ↓
+
+<img src="../docs/assets/styles/activity.svg" alt="نشاطي على GitHub: المساهمات في آخر 31 يومًا">
 
 ---
 

@@ -217,12 +217,17 @@ Wrap the text in `<p dir="rtl">` (or a `<div dir="rtl">` inside the alert); the 
 ```
 
 GitHub always writes the title in English ("Note"). For an Arabic title the only way is a picture that looks like the
-alert. Make it **one picture that reads on dark and light** (its own background, or a colour like GitHub blue), shown
-with a plain `<img>`: the phone app does not load `<picture>` or the `#gh-dark-mode-only` trick
-([T32](../../tests/lab.md#t32)).
+head of the alert. Make it **one picture that reads on dark and light** (its own background, or a colour like GitHub
+blue), shown with a plain `<img>`: the phone app does not load `<picture>` or the `#gh-dark-mode-only` trick
+([T32](../../tests/lab.md#t32)). Put the text under it as real text in the RTL div, so it can be copied and searched. `code/arabic_cards.py alert` makes
+it, with the bar, icon and title on the right ([heritage style](heritage.md#copy-paste-parts)):
+
+```sh
+python code/arabic_cards.py alert --kind note --title "ملاحظة" --out docs/assets/alerts/note.svg
+```
 
 ```html
-<img src="docs/alert-note.svg" alt="ملاحظة: النص كاملًا هنا">
+<img src="docs/assets/alerts/note.svg" alt="ملاحظة">
 ```
 
 ## 6. Styles, sizes, colour and fonts

@@ -64,7 +64,8 @@ from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests
       (`العربية على GitHub&rlm; · Arabic on GitHub`), or the word joins the English.
     - **12c.** Justified Arabic paragraphs (both edges straight, like Word's Justify): `<div dir="rtl" align="justify">`
       (test T36). The browser widens spaces (no kashida); best for long paragraphs. Phone app not verified.
-13. A chosen Arabic font or an Arabic alert title is only possible as a picture (rule 12), text in `alt`.
+13. A chosen Arabic font or an Arabic alert title is only possible as a picture (rule 12), text in `alt`. An
+    Arabic alert title: `code/arabic_cards.py alert` (bar, icon and title on the right), the text under it as real text.
     `code/typing_svg.py --font <Google font>` makes such a picture, written from the right (rule 13a); `--still` draws
     the lines at once with no animation (for a fixed heading such as the opening).
 
@@ -72,7 +73,7 @@ from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests
 
 **13a.** Most services draw their pictures left to right. For right-to-left pictures, make them in the repo:
 `code/typing_svg.py` (typing text, written from the right, Google font built in), `code/arabic_cards.py` (badge with
-the label on the right, stats card, quote card) and `code/ornaments.py` (manuscript ornaments) (tests S3–S5, S7,
+the label on the right, stats card, quote card, alert head, activity graph) and `code/ornaments.py` (manuscript ornaments) (tests S3–S5, S7,
 S14). Badges: never shields.io (it pulls Arabic letters apart and reverses them); badgen.net and the komarev counter
 draw the letters right but put the label on the left. capsule-render banners take Arabic. Stats cards:
 streak-stats `locale=ar` is fully RTL. Ornament characters typed as text (S15): `ღ ꕥ ꧁ ꧂ ࿐` are letters of other

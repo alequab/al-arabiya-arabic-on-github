@@ -10,7 +10,7 @@
 
 ## كيف تتعامل الأدوات مع الشبكة وبياناتك
 
-- &rlm;`code/arabic_cards.py`&lrm;: ينزّل خطه من Google Fonts ويرسل إليها حروف نص الصورة، إلا إن أعطيته &lrm;`--font ''`&lrm;. ولرسم بطاقة الإحصاءات يقرأ رمز GitHub من المتغير &lrm;`GITHUB_TOKEN`&lrm; أو من الأمر &lrm;`gh auth token`&lrm;، ويرسله إلى &lrm;`api.github.com`&lrm; وحده. لا يحفظه ولا يطبعه.
+- &rlm;`code/arabic_cards.py`&lrm;: ينزّل خطه من Google Fonts ويرسل إليها حروف نص الصورة، إلا إن أعطيته &lrm;`--font ''`&lrm;. ولرسم بطاقة الإحصاءات ورسم النشاط يقرأ رمز GitHub من المتغير &lrm;`GITHUB_TOKEN`&lrm; أو من الأمر &lrm;`gh auth token`&lrm;، ويرسله إلى &lrm;`api.github.com`&lrm; وحده. لا يحفظه ولا يطبعه.
 - &rlm;`code/typing_svg.py`&lrm;: ينزّل الخط الذي تختاره من Google Fonts، ويرسل إلى Google Fonts حروف النص الذي تكتبه في الصورة.
 - &rlm;`code/ornaments.py`&lrm;: مع الخيار &lrm;`--title`&lrm; ينزّل الخط Amiri من Google Fonts، ويرسل إليها حروف العنوان.
 - &rlm;`code/page_audit.js`&lrm;: في وضع &lrm;`web`&lrm; يقرأ الصفحة المفتوحة ولا يغيّرها. وفي وضع &lrm;`phone`&lrm; يغيّر الصفحة المفتوحة في متصفحك ليحاكي تطبيق الهاتف، حتى تعيد تحميلها، ولا يحفظ شيئًا. وفي الوضعين لا يرسل من الصفحة شيئًا إلى أي مكان.
@@ -50,7 +50,7 @@ Only the latest version on the default branch, `main`, is fixed, so always take 
 ## How the tools use the network and your data
 
 - `code/arabic_cards.py`: downloads its font from Google Fonts and sends it the letters of the picture's text,
-  unless you give it `--font ''`. To draw the stats card it reads a GitHub token from the `GITHUB_TOKEN` variable or from the
+  unless you give it `--font ''`. To draw the stats card or the activity graph it reads a GitHub token from the `GITHUB_TOKEN` variable or from the
   `gh auth token` command, and sends it only to `api.github.com`. It does not save or print it.
 - `code/typing_svg.py`: downloads the font you choose from Google Fonts, and sends it the letters of the text you put
   in the picture.
