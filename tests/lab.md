@@ -9,7 +9,7 @@ simulation. Tests about looks (fonts, styles) are judged by eye in the
 guide. Open this page on github.com and in the GitHub phone app and compare (the app keeps an old copy for a
 while: pull down to refresh).
 
-[T1](#t1) · [T2](#t2) · [T3](#t3) · [T4](#t4) · [T5](#t5) · [T6](#t6) · [T7](#t7) · [T8](#t8) · [T9](#t9) · [T10](#t10) · [T11](#t11) · [T12](#t12) · [T13](#t13) · [T14](#t14) · [T15](#t15) · [T16](#t16) · [T17](#t17) · [T18](#t18) · [T19](#t19) · [T20](#t20) · [T21](#t21) · [T22](#t22) · [T23](#t23) · [T24](#t24) · [T25](#t25) · [T26](#t26) · [T27](#t27) · [T28](#t28) · [T29](#t29) · [T30](#t30) · [T31](#t31) · [T32](#t32) · [T33](#t33) · [T34](#t34) · [T35](#t35) · [T36](#t36) · [T37](#t37) · [T38](#t38) · [T39](#t39) · [T40](#t40) · [T41](#t41) · [T42](#t42) · [T43](#t43) · [T44](#t44) · [T45](#t45) · [T46](#t46) · [T47](#t47) · [T48](#t48)
+[T1](#t1) · [T2](#t2) · [T3](#t3) · [T4](#t4) · [T5](#t5) · [T6](#t6) · [T7](#t7) · [T8](#t8) · [T9](#t9) · [T10](#t10) · [T11](#t11) · [T12](#t12) · [T13](#t13) · [T14](#t14) · [T15](#t15) · [T16](#t16) · [T17](#t17) · [T18](#t18) · [T19](#t19) · [T20](#t20) · [T21](#t21) · [T22](#t22) · [T23](#t23) · [T24](#t24) · [T25](#t25) · [T26](#t26) · [T27](#t27) · [T28](#t28) · [T29](#t29) · [T30](#t30) · [T31](#t31) · [T32](#t32) · [T33](#t33) · [T34](#t34) · [T35](#t35) · [T36](#t36) · [T37](#t37) · [T38](#t38) · [T39](#t39) · [T40](#t40) · [T41](#t41) · [T42](#t42) · [T43](#t43) · [T44](#t44) · [T45](#t45) · [T46](#t46) · [T47](#t47) · [T48](#t48) · [T49](#t49)
 
 ---
 
@@ -1023,3 +1023,56 @@ Navigation and repo extras (2026-12-01), measured on github.com with a script in
 | Pinned discussion «ابدأ من هنا · Start here» (title in RLI…PDI) | ✔ the pin card shows the Arabic on the right, read first |
 
 Phone app: see the note below once checked on the emulator.
+
+---
+
+### T49
+
+Patterns found in real Arabic READMEs on GitHub (2026-12-02), written again here with our own words. The rendering API
+(`gh api markdown`) keeps all of them; what each looks like is measured on github.com below.
+
+<!-- check-arabic: off -->
+<div dir="rtl">
+
+A ↓ word order reversed by hand so a list item reads right in a left-to-right line (seen in a 578★ list), next to
+the normal order, and the normal order starting with a Latin word, without and with `&rlm;`
+
+- Fork بعد عمل Pull request أرسل
+- أرسل Pull request بعد عمل Fork
+- Fork المستودع أولًا، ثم أرسل Pull request
+- &rlm;Fork المستودع أولًا، ثم أرسل Pull request
+
+B ↓ an English description in `<span dir=ltr>` under each item of an Arabic list (seen in a 347★ list); GitHub keeps
+`dir` on the span
+
+- https://github.com/example/list
+
+  <span dir=ltr>A short English description of the list, with a link: https://example.com.</span>
+
+- https://github.com/example/list
+
+  A short English description of the list, with no span.
+
+- https://github.com/example/list
+
+  <span dir=rtl>وصف عربي قصير للقائمة فيه كلمة GitHub.</span>
+
+</div>
+
+C ↓ `<div dir="rtl">` with the text on the same line (no blank line), and a div inside a heading (seen in a 38★
+list)
+
+<div dir="rtl"> نص عربي بعد الوسم في السطر نفسه، فيه **كلمة عريضة** و[رابط](#t49).</div>
+
+<div dir="rtl">
+
+نص عربي بعد سطر فارغ، فيه **كلمة عريضة** و[رابط](#t49).
+
+</div>
+
+#### <div dir="rtl">عنوان داخل وسم div:</div>
+
+#### عنوان عادي بلا وسم:
+<!-- check-arabic: on -->
+
+Results: not measured on github.com yet.
