@@ -106,6 +106,27 @@ These don't change how GitHub draws the page; they make the Arabic read well (ad
 - Names of products and tools stay in Latin letters (GitHub, React, npm); translate common words (ملف, مجلد, تثبيت).
   Each English term has one Arabic word: see the [glossary](../glossary.md#glossary).
 
+From [Microsoft's Arabic style guide](https://download.microsoft.com/download/5/6/d/56d1774f-ac3f-4ad9-80af-a6dfd5df419d/ara-sau-StyleGuide.pdf),
+[Arabic Wikipedia's style guide](https://ar.wikipedia.org/wiki/ويكيبيديا:دليل_الأسلوب/اللغة) and the
+[Aosus guide to translating open-source projects](https://discourse.aosus.org/t/topic/2912):
+- Zero, one and two as words, not digits: «لا توجد مشكلات», «مشكلة واحدة», «مشكلتان». Digits from three up.
+- A punctuation mark sticks to the word before it and has a space after it: «في العادة، يكون», not «في العادة ،يكون».
+  An opening bracket has a space before it and none after; a closing one the other way round.
+- No space in a percentage: `50%`, not `% 50`.
+- An English word in a possessive goes after the Arabic: «الجداول البيانية لبرنامج Excel», not «جداول Excel البيانية».
+- Don't share one possessed noun between two verbs: «إنشاء التقارير وإرسالها», not «إنشاء وإرسال التقارير».
+- Write the verb itself rather than قام with a verbal noun: «فتحتُ الملف», not «قمتُ بفتح الملف».
+- The passive rather than تم + verbal noun, unless it means "was completed": «فُتح الملف», not «تم فتح الملف».
+- Possessive pronouns only where needed: «ملفاتي», not «الملفات الخاصة بي»; not every "your" is translated.
+- Vowel marks only where a word could be misread («قَبْل» and «قِبَل»), and none in titles: they break search.
+
+We differ from these guides on purpose in three places:
+- Quotation marks «» rather than "…" (Microsoft's choice): Arabic has them and their direction never gets confused.
+- No tatweel «ـ» in place of a dash (Microsoft suggests it): search does not find a word that contains tatweel.
+  ([T40](../../tests/lab.md#t40))
+- Product names in Latin letters, where Wikipedia spells them in Arabic by sound («أيزو»): readers on GitHub search
+  for them and type them in Latin letters.
+
 ## 4. The RTL div: when it helps and when it hurts
 
 On the website `<div dir="rtl">` does not change paragraphs (they keep their own direction). Put it around every
