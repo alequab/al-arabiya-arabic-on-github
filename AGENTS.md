@@ -3,7 +3,7 @@
 Use these rules whenever you write Arabic (or any right-to-left text) for GitHub: README and other Markdown files,
 issues, pull requests, comments, release notes, the repo About text, titles, labels and names. Each rule was tested on
 github.com (2026-11 and 2026-12); phone-app (Android) results come from real screenshots where the lab says so, otherwise
-from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests T1–T48). Full guide:
+from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests T1–T49). Full guide:
 `docs/en/guide.md` (English), `docs/ar/guide.md` (Arabic).
 
 ## Characters
