@@ -16,7 +16,8 @@ from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests
 
 ## Markdown (README, docs, issue and PR bodies, comments)
 
-1. GitHub sets `dir="auto"` on every paragraph, heading and list item: direction comes from the first strong letter.
+1. GitHub sets `dir="auto"` on every paragraph, heading and list (on the `<ul>`/`<ol>`, not on each item): direction
+   comes from the first strong letter.
    Arabic lines need nothing.
 2. If an Arabic line starts with a Latin word (plain, in inline code or in link text), start it with `&rlm;`.
    Numbers and emoji at the start do not matter.
@@ -34,6 +35,8 @@ from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests
    italic (`*x*`, `<i>`, `<em>`), `<u>`, `<font>`, `<span style>`, `<bdi>`, `<bdo>` (stripped), task lists `- [ ]`
    (broken in the phone app).
    - **6a.** Keep Arabic lists tight (no blank lines between items): a loose list turns left to right, bullets on the left.
+   - **6c.** A list takes its direction from its first item: never start the first item of an Arabic list with a Latin
+     word or a link, or the whole list turns left to right (T49). Never reverse the words by hand to work around it.
    - **6b.** Discussions and pull requests (bodies and comments) indent list items on the left only, so an Arabic
      list's bullets hang at the right edge of the box. Wrap the list in `<dd>` … `</dd>` with a blank line after the
      opening and before the closing tag (T48). Not in files, issues or release notes: they indent the right side

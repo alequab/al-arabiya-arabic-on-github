@@ -1075,4 +1075,18 @@ list)
 #### عنوان عادي بلا وسم:
 <!-- check-arabic: on -->
 
-Results: not measured on github.com yet.
+Results on github.com (2026-12-02, measured in the page; phone = `page_audit.js` phone mode, which drops `dir="auto"`):
+
+| What | Website | Phone |
+|---|---|---|
+| A, the whole list | ✘ GitHub puts `dir="auto"` on the `<ul>`, not on each item, so the **first item** decides: it starts with «Fork», so all four items run left to right with the bullets on the left, even the one that starts with Arabic and the one with `&rlm;` | ✔ right to left (the RTL div counts) |
+| A, item 1 (order reversed by hand) | ⚠ reads right only because the line is left to right; copy, search and screen readers get the words backwards | ✘ backwards (the line is right to left there) |
+| B, list whose first item is a link | ✘ the whole list left to right (first item `https://…`); a loose list as well (blank lines) | ✔ right to left |
+| B, `<span dir=ltr>` / `<span dir=rtl>` | ✔ GitHub keeps `dir` on a span, but it sets only the direction of its own words: the paragraph stays left to right, so the Arabic description sits on the left | — |
+| C, `<div dir="rtl">` with text on the same line | ✘ Markdown inside is not read: `**كلمة عريضة**` and `[رابط](#t49)` show as raw text (the div's direction works) | ✘ the same |
+| C, `<div>` inside a heading | ⚠ the heading itself is left to right (`dir="auto"` skips a child with its own `dir`), the div inside puts the words on the right; the anchor works (`#عنوان-داخل-وسم-div`) | ⚠ the same |
+
+So: an Arabic list must not start with a Latin word or a link. Start its first item with Arabic; `&rlm;` at the start
+of the first item should do the same (the list takes its first strong letter), not measured here. Never reverse words
+by hand. Keep a blank line after `<div dir="rtl">`. A heading needs no div:
+`dir="auto"` already puts an Arabic heading on the right.

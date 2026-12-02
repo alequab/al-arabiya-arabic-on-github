@@ -86,6 +86,9 @@ Fields like the About text and titles take no HTML entities: the real characters
   [T5](../../tests/lab.md#t5))
 - Keep Arabic lists **tight**: no blank lines between items. With blank lines GitHub wraps each item in its own
   paragraph, and the list turns left to right: bullets on the left, text on the right. ([T34](../../tests/lab.md#t34))
+- A list takes its direction from its **first item** (GitHub sets `dir="auto"` on the whole list): if that item
+  starts with a Latin word or a link, every item runs left to right. Start it with Arabic, and never reverse the
+  words by hand to work around it. ([T49](../../tests/lab.md#t49))
 - In discussions and pull requests (bodies and comments) GitHub indents list items on the left only, so Arabic
   bullets hang at the right edge of the box. Wrap the list in `<dd>` … `</dd>`, with a blank line after the
   opening and before the closing tag. Files, issues and release notes indent the right side already: leave them.

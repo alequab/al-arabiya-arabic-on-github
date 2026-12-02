@@ -4,15 +4,13 @@
 
 <h4 dir="rtl">العربية على GitHub&rlm; · Arabic on GitHub</h4>
 
-<a href="https://github.com/alequab/al-arabiya-arabic-on-github/actions/workflows/check.yml"><img src="https://github.com/alequab/al-arabiya-arabic-on-github/actions/workflows/check.yml/badge.svg" alt="حالة الفحص الآلي · Automatic check status"></a>
+<a href="https://github.com/alequab/al-arabiya-arabic-on-github/actions/workflows/check.yml"><img src="https://github.com/alequab/al-arabiya-arabic-on-github/actions/workflows/check.yml/badge.svg" alt="حالة الفحص الآلي · Automatic check status"></a> <a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="الترخيص: MIT · License: MIT"></a> <a href="tests/lab.md"><img src="docs/assets/badges/tests.svg" alt="الاختبارات: 49 · Tests: 49"></a>
 
 <div dir="rtl">
 
-[قبل وبعد](#قبل-القاعدة-وبعدها) · [الخلاصة](#الخلاصة) · [الدليل الكامل](docs/ar/guide.md) · [الأنماط](docs/ar/styles.md) · [الطراز التراثي](docs/ar/heritage.md) · [الأدوات](#الأدوات) · [للذكاء الاصطناعي](#للذكاء-الاصطناعي) · [صفحة الاختبارات](tests/lab.md) · [مسرد المصطلحات](docs/glossary.md) · [المساهمة](CONTRIBUTING.md) · [الترخيص](#الترخيص)
+[قبل وبعد](#قبل-القاعدة-وبعدها) · [الخلاصة](#الخلاصة) · [الدليل الكامل](docs/ar/guide.md) · [الأنماط](docs/ar/styles.md) · [الطراز التراثي](docs/ar/heritage.md) · [الأدوات](#الأدوات) · [للذكاء الاصطناعي](#للذكاء-الاصطناعي) · [صفحة الاختبارات](tests/lab.md) · [مسرد المصطلحات](docs/glossary.md) · [المساهمة](CONTRIBUTING.md) · [الترخيص](#الترخيص) · [English](#english)
 
 </div>
-
-[Before and after](#before-and-after) · [Summary](#summary) · [Full guide](docs/en/guide.md) · [Styles](docs/en/styles.md) · [Heritage style](docs/en/heritage.md) · [Tools](#tools) · [For AI tools](#for-ai-tools) · [Test page](tests/lab.md) · [Glossary](docs/glossary.md#glossary) · [Contributing](CONTRIBUTING.md) · [License](#license)
 
 </div>
 
@@ -84,6 +82,39 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 
 <div dir="rtl">
 
+**4. تنبيه بعنوان عربي** ([T35](tests/lab.md#t35)، [الطراز التراثي](docs/ar/heritage.md#-الفوائد-والتنبيهات))
+
+✘ تنبيه GitHub نفسه: عنوانه إنجليزي على اليسار، ولا سبيل إلى تغييره:
+
+</div>
+
+> [!TIP]
+> <p dir="rtl">اترك سطرًا فارغًا بعد وسم الاتجاه وقبل إغلاقه.</p>
+
+<div dir="rtl">
+
+✔ صورة للعنوان من الأداة &lrm;`code/arabic_cards.py`&lrm;: الشريط والأيقونة والعنوان على اليمين، والنص تحتها نص حقيقي:
+
+<img src="docs/assets/alerts/tip.svg" alt="لطيفة">
+
+اترك سطرًا فارغًا بعد وسم الاتجاه وقبل إغلاقه.
+
+**5. قائمة يبدأ بندها الأول بكلمة لاتينية** ([T49](tests/lab.md#t49))
+
+✘ القائمة كلها تتبع بندها الأول، فتقف على اليسار وعلاماتها على اليسار:
+
+<!-- check-arabic: off -->
+
+- GitHub يأخذ اتجاه القائمة من أول بند فيها.
+- وهذا البند يتبعه وإن بدأ بالعربية.
+
+<!-- check-arabic: on -->
+
+✔ البند الأول يبدأ بالعربية:
+
+- يأخذ GitHub اتجاه القائمة من أول بند فيها.
+- وهذا البند يتبعه.
+
 [↑ إلى الأعلى](#top)
 
 ### الخلاصة
@@ -96,6 +127,8 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 6. وصف المستودع والعناوين حقول من اليسار إلى اليمين، فضعها بين علامتي RLI وPDI، والعنوان ذو اللغتين يوضع كله بينهما كالوصف، فيظهر العربي على اليمين (الأداة &lrm;`code/arabic_text.py`&lrm; تفعل ذلك).
 7. أسماء المستودعات والمواضيع بالإنجليزية، ووسم الإصدار (tag) العربي كلمة عربية مع أرقام غربية.
 8. اكتب النص كاملًا في الوصف البديل لكل صورة، وانظر إلى صفحتك في تطبيق الهاتف أيضًا.
+9. القائمة تأخذ اتجاهها من بندها الأول، فابدأه بالعربية.
+10. عنوان التنبيه العربي لا يكون إلا صورة، والنص تحتها نص حقيقي.
 
 التفاصيل والأمثلة في [الدليل الكامل](docs/ar/guide.md)، وأشهر أنماط تزيين الملف التمهيدي مجرَّبةً بالعربية في [صفحة الأنماط](docs/ar/styles.md): اللافتات والنص الذي يُكتب أمامك والشارات والبطاقات. وفي [الطراز التراثي](docs/ar/heritage.md) طراز مأخوذ من الكتاب العربي القديم: الفواتح والفواصل والأبواب والفوائد والعدّ بأبجد والشعر والحواشي والخطوط.
 
@@ -150,7 +183,13 @@ gh api -X PATCH repos/OWNER/REPO -F description=@about.txt
 
 </div>
 
----
+<div align="center">
+
+ـــــــــ ۞ ـــــــــ
+
+</div>
+
+<a name="english"></a>
 
 A tested guide to writing Arabic (right-to-left) text on GitHub: README and docs, issues, pull requests, release
 notes, the repo About text, titles and names. Every rule was checked on github.com, and most have a live test on the [test page](tests/lab.md). Phone-app
@@ -216,6 +255,47 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 ⁧إضافة دليل التثبيت‏ · Add the install guide‎⁩
 ```
 
+**4. An alert with an Arabic title** ([T35](tests/lab.md#t35), [heritage style](docs/en/heritage.md#copy-paste-parts))
+
+✘ GitHub's own alert: its title is English, on the left, and can't be changed.
+
+> [!TIP]
+> <p dir="rtl">اترك سطرًا فارغًا بعد وسم الاتجاه وقبل إغلاقه.</p>
+
+✔ A title picture from `code/arabic_cards.py`: bar, icon and title on the right; the text under it is real text.
+
+<div dir="rtl">
+
+<img src="docs/assets/alerts/tip.svg" alt="لطيفة">
+
+اترك سطرًا فارغًا بعد وسم الاتجاه وقبل إغلاقه.
+
+</div>
+
+**5. A list whose first item starts with a Latin word** ([T49](tests/lab.md#t49))
+
+✘ The whole list follows its first item: it sits on the left, bullets on the left.
+
+<div dir="rtl">
+
+<!-- check-arabic: off -->
+
+- GitHub يأخذ اتجاه القائمة من أول بند فيها.
+- وهذا البند يتبعه وإن بدأ بالعربية.
+
+<!-- check-arabic: on -->
+
+</div>
+
+✔ The first item starts with Arabic:
+
+<div dir="rtl">
+
+- يأخذ GitHub اتجاه القائمة من أول بند فيها.
+- وهذا البند يتبعه.
+
+</div>
+
 [↑ Back to top](#top)
 
 ### Summary
@@ -229,6 +309,8 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 6. The About text and titles are left-to-right fields: wrap them in RLI…PDI (a bilingual title whole, like the About text, so the Arabic shows on the right) (`code/arabic_text.py` does it).
 7. Repo names and topics in English; an Arabic tag is an Arabic word with Western digits.
 8. Put the full text in every picture's alt text, and look at your page in the phone app too.
+9. A list takes its direction from its first item: start it with Arabic.
+10. An Arabic alert title is only possible as a picture; the text under it stays real text.
 
 Details and examples: [full guide](docs/en/guide.md). Popular README styles (banners, typing text, badges, cards)
 tested with Arabic: [styles](docs/en/styles.md). A style taken from the classical Arabic book (openings, dividers,
