@@ -123,6 +123,18 @@ From [Microsoft's Arabic style guide](https://download.microsoft.com/download/5/
 - Possessive pronouns only where needed: «ملفاتي», not «الملفات الخاصة بي»; not every "your" is translated.
 - Vowel marks only where a word could be misread («قَبْل» and «قِبَل»), and none in titles: they break search.
 
+From the [language tips in the Arabic translation of Pro Git](https://www.noureddin.dev/progit2/terms_general_tips.html),
+in our own words and with our own examples:
+- The noun comes first in "the same file": «الملف نفسه», not «نفس الملف».
+- Don't start a result clause with «مما» ("which makes…"). To say "add the tag so the text shows correctly", write
+  «أضف الوسم ليظهر النص صحيحًا», with a verb of purpose, and not a second clause with «مما».
+- Prefer «يستعمل» for using tools and files, and «يستخدم» for something that gives a service, such as GitHub, though many
+  writers treat the two as the same.
+- To say "replace the old with the new", write «أبدل القديم بالجديد», not «استبدل القديم بالجديد»: after «استبدل» the ب
+  marks the thing given up, so the meaning is reversed.
+- For "still", write «ما زال» or «لا يزال», not «لا زال», which is for prayers (wishing that something lasts).
+- A feature is «ميزة» (what the program does); an advantage is «مزيّة» (what makes it better than another).
+
 We differ from these guides on purpose in three places:
 - Quotation marks «» rather than "…" (Microsoft's choice): Arabic has them and their direction never gets confused.
 - No tatweel «ـ» in place of a dash (Microsoft suggests it): search does not find a word that contains tatweel.
