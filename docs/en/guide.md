@@ -107,7 +107,8 @@ These don't change how GitHub draws the page; they make the Arabic read well (ad
 - One digit system per page: Western (`2026`) or Arabic-Indic (`٢٠٢٦`), not both. The heritage style keeps
   Arabic-Indic for verse numbers, footnote marks and the Hijri date only.
 - Names of products and tools stay in Latin letters (GitHub, React, npm); translate common words (ملف, مجلد, تثبيت).
-  Each English term has one Arabic word: see the [glossary](../glossary.md#glossary).
+  Each English term has one Arabic word: see the [glossary](../glossary.md#glossary) and the
+  [hardware and AI glossary](../glossary-hardware.md#hardware-and-ai-glossary).
 
 From [Microsoft's Arabic style guide](https://download.microsoft.com/download/5/6/d/56d1774f-ac3f-4ad9-80af-a6dfd5df419d/ara-sau-StyleGuide.pdf),
 [Arabic Wikipedia's style guide](https://ar.wikipedia.org/wiki/ويكيبيديا:دليل_الأسلوب/اللغة) and the

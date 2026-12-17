@@ -4,7 +4,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        <p dir="rtl">انظر <a href="https://github.com/alequab/al-arabiya-arabic-on-github/blob/main/docs/glossary.md">المسرد</a> أولًا. اكتب بالعربية أو بالإنجليزية. · See the <a href="https://github.com/alequab/al-arabiya-arabic-on-github/blob/main/docs/glossary.md">glossary</a> first. Write in Arabic or English.</p>
+        <p dir="rtl">انظر <a href="https://github.com/alequab/al-arabiya-arabic-on-github/blob/main/docs/glossary.md">المسرد</a> و<a href="https://github.com/alequab/al-arabiya-arabic-on-github/blob/main/docs/glossary-hardware.md">مسرد العتاد والذكاء الاصطناعي</a> أولًا. اكتب بالعربية أو بالإنجليزية. · See the <a href="https://github.com/alequab/al-arabiya-arabic-on-github/blob/main/docs/glossary.md">glossary</a> and the <a href="https://github.com/alequab/al-arabiya-arabic-on-github/blob/main/docs/glossary-hardware.md">hardware and AI glossary</a> first. Write in Arabic or English.</p>
   - type: input
     id: term
     attributes:

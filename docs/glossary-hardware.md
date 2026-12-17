@@ -4,7 +4,7 @@
 
 &rlm;[English](#hardware-and-ai-glossary) · [مسرد المصطلحات](glossary.md) · [المساهمة](../CONTRIBUTING.md)
 
-هذا المسرد لمن يكتب بالعربية عن معالج الرسوميات وما يعمل عليه: النوى، والذاكرة، وصيغ الأعداد، وتشغيل نماذج الذكاء الاصطناعي. وهو على طريقة [مسرد المصطلحات](glossary.md): لكل مصطلح إنجليزي كلمة عربية واحدة، ومعها معناها، والكلمات الأخرى التي رأيناها، ومصادرها، وحالها. وقد بحثنا عن كل مصطلح في كل مصادر المسرد الأول التي تتناول الحاسوب، وفي أربعة معاجم أخرى. فإن عرفت كلمة أصح أو مصدرًا أوثق، [فافتح مشكلة «مصطلح»](https://github.com/alequab/al-arabiya-arabic-on-github/issues/new?template=term.yml).
+هذا المسرد لمن يكتب بالعربية عن معالج الرسوميات وما يعمل عليه: النوى، والذاكرة، وصيغ الأعداد، وتشغيل نماذج الذكاء الاصطناعي، والرموز والوكلاء والتخزين المؤقت فيها. وهو على طريقة [مسرد المصطلحات](glossary.md): لكل مصطلح إنجليزي كلمة عربية واحدة، ومعها معناها، والكلمات الأخرى التي رأيناها، ومصادرها، وحالها. وقد بحثنا عن كل مصطلح في كل مصادر المسرد الأول التي تتناول الحاسوب، وفي أربعة معاجم أخرى. فإن عرفت كلمة أصح أو مصدرًا أوثق، [فافتح مشكلة «مصطلح»](https://github.com/alequab/al-arabiya-arabic-on-github/issues/new?template=term.yml).
 
 ### الحال
 
@@ -14,7 +14,7 @@
 
 ### المصادر
 
-رموز المصادر التي في المسرد الأول بمعناها هناك: **و** Wikipedia العربية، و**ت** مصطلحات Microsoft، و**ر** ترجمة LibreOffice وWordPress العربية، و**ي** معجم يسمو، و**ش** كتب التراث في المكتبة الشاملة، و**ص** معاجم منصة سِوار. وزدنا هنا:
+رموز المصادر التي في المسرد الأول بمعناها هناك: **و** Wikipedia العربية، و**ت** مصطلحات Microsoft، و**ر** ترجمة LibreOffice وWordPress العربية، و**ي** معجم يسمو، و**ف** واجهة Forgejo، و**ج** ترجمة Pro Git، و**ش** كتب التراث في المكتبة الشاملة، و**ص** معاجم منصة سِوار. وزدنا هنا:
 
 - **ع**: [المعجم الموحد للمصطلحات](https://siwar.ksaa.gov.sa) من مجامع اللغة العربية، بحثنا فيه بواجهة سِوار البرمجية (2026-12-17). أكثر ما فيه من علوم غير الحاسوب، فنذكر العلم بين قوسين حين يكون غيره.
 - **غ**: [مسرد مصطلحات تعلّم الآلة](https://developers.google.com/machine-learning/glossary?hl=ar) من Google بالعربية.
@@ -23,7 +23,7 @@
 - **ك**: [موسوعة المعرفة](https://www.marefa.org)، عناوين المقالات.
 - **ب**: [قاموس مصطلحات المستقبل](https://arabicglossary.dubaifuture.ae/ar/words/caching/) من مؤسسة دبي للمستقبل.
 
-أما مصادر المسرد الأول الأخرى فليس فيها شيء من هذه المصطلحات: واجهة Forgejo، وويكي Debian، ودروس Git في حسوب، وترجمة Pro Git.
+أما ويكي Debian ودروس Git في حسوب، وهما من مصادر المسرد الأول، فليس فيهما شيء من هذه المصطلحات.
 
 ## 1. الرقاقة وما فيها
 
@@ -90,9 +90,42 @@
 | parameter (model) | المَعلَمة (ج: المَعلَمات) | كل عدد يتعلمه النموذج في التدريب | الوسيط (ي، و، ر)، المُعامل (ر)، الموسط (ن) | غ، ت، ع (في الفيزياء) | ✎ |
 | weights | الأوزان | أكثر مَعلَمات النموذج: أعداد تُضرب في المدخلات | | غ | ✔ |
 | training | التدريب | تعليم النموذج من أمثلة كثيرة | | غ، ت، ع | ✔ |
-| inference | الاستنتاج | تشغيل النموذج بعد تدريبه ليجيب | الاستدلال (و، ع، في الرياضيات والفلسفة) | غ | ✎ |
+| inference | الاستنتاج | تشغيل النموذج بعد تدريبه ليجيب | الاستدلال (و، ع، في الإحصاء والرياضيات والفلسفة) | غ | ✎ |
 | batch | الدفعة | طلبات كثيرة تُحسب معًا | الوجبة (ع، في الكيمياء) | غ، ع | ✔ |
 | quantization | التكميم | تحويل الأوزان إلى صيغة أصغر | التكمية (و، ع، في الإشارة والفيزياء)، الاستكمام (ن) | غ | ✎ |
+
+## 5. نماذج اللغة والوكلاء
+
+| الإنجليزي | المقترح | المعنى | كلمات أخرى | المصدر | الحال |
+|---|---|---|---|---|---|
+| model | النموذج | | | غ، ع | ✔ |
+| large language model (LLM) | النموذج اللغوي الكبير | نموذج ذكاء اصطناعي يقرأ النص ويكتبه | نموذج اللغات الكبير (ت) | و، غ | ✔ |
+| token | الرمز (ج: الرموز) | قطعة صغيرة من النص يقرؤها النموذج ويكتبها | الرمز المميز (غ)، التوكن، الأمارة (ع، في اللسانيات) | غ | ✎ |
+| input / output tokens | رموز الإدخال / رموز الإخراج | رموز ما يُرسل إلى النموذج / رموز ما يكتبه | | | ○ |
+| prompt | الطلب | النص الذي يُرسل إلى النموذج ليجيب عنه | التلقين (و، غ، في «هندسة التلقين»)، مستقبِل الأوامر (ج، لسطر الأوامر) | غ، ت | ✔ |
+| system prompt | تعليمات النظام | التعليمات التي تُرسل في أول كل محادثة | | | ○ |
+| context window | نافذة السياق | أقصى ما يقرؤه النموذج في المرة الواحدة، بالرموز | قدرة الاستيعاب (غ) | ي (النافذة، السياق) | ✎ |
+| conversation | المحادثة | الرسائل كلها من أولها، وتُرسل إلى النموذج كاملة في كل مرة | | | ○ |
+| session | الجلسة | مدة عمل متصل مع البرنامج | الحصة (ع، في التربية) | و، ن | ✔ |
+| thinking | التفكير | ما يكتبه النموذج لنفسه قبل أن يجيب | الاستدلال (و، في «نموذج الاستدلال») | | ○ |
+| effort level | مستوى الجهد | كم يفكر النموذج قبل أن يجيب | | | ○ |
+| hallucination | الهلوسة | معلومة غير صحيحة يخترعها النموذج | | و، غ | ✔ |
+| summary | الملخّص | | الخلاصة، الموجز (ع) | غ، ع | ✔ |
+| compaction | ضغط المحادثة | تلخيص المحادثة حين تقترب من حد نافذة السياق | | ي، ن، ج (الضغط) | ✔ |
+| agent | الوكيل | نموذج يستعمل الأدوات بنفسه حتى يُتمّ مهمة | العامل (ت، لبرنامج مراقبة) | غ، و، ن | ✔ |
+| subagent | الوكيل الفرعي | وكيل يبدأ بمحادثة خاصة به، ويعود بتقرير قصير | المساعد | غ | ✔ |
+| tool | الأداة | برنامج يستدعيه النموذج، مثل المتصفح | | | ○ |
+| tool result | نتيجة الأداة | ما ترجعه الأداة، ويبقى في المحادثة | | | ○ |
+| Model Context Protocol (MCP) | MCP | معيار لربط الأدوات بالنموذج، واسمه بالعربية بروتوكول سياق النموذج | | و | ✔ |
+| skill | المهارة | تعليمات جاهزة لعمل معيّن يحمّلها النموذج حين يحتاجها | | ت، ع (في التربية) | ✔ |
+| fork (a conversation) | نسخة المحادثة | محادثة جديدة تبدأ بنسخة من محادثة قائمة بكل ما فيها | الاشتقاق (ف، ج، للمستودع)، نسخة المستودع (ت)، التفرع (و) | | ✎ |
+| server | الخادم (ج: الخوادم) | حاسوب أو برنامج يقدّم خدمة لغيره | الخادوم (ي، و، ج) | ي | ✎ |
+| log | سجل التشغيل | ما يكتبه برنامج عن عمله سطرًا بعد سطر | السجل (ج)، القيد (ن) | | ✎ |
+| background task | المهمة الخلفية | عمل يجري دون أن ينتظره المستخدم | تطبيق في الخلفية (ت) | ن | ✔ |
+| screenshot | لقطة الشاشة | صورة لما على الشاشة | | و، ت، ن | ✔ |
+| prompt caching | التخزين المؤقت للطلب | حفظ ما حسبه النموذج من أول الطلب لإعادة استعماله | الكاش | | ○ |
+| prefix match | المطابقة من البداية | مقارنة الطلب الجديد بالمحفوظ من أوله حتى أول اختلاف | | | ○ |
+| cache lifetime | مدة الحفظ | كم يبقى المحفوظ بعد آخر استعمال | | | ○ |
 
 ## لماذا هذه الكلمات
 
@@ -111,6 +144,11 @@
 - **المَعلَمة**: «المُعامل» في الرياضيات مقابل coefficient، و«الوسيط» عند يسمو لوسيط الدالة في البرمجة.
 - **الاستنتاج**: كلمة Google في تعلّم الآلة. و«الاستدلال» في Wikipedia والمعجم الموحد للإحصاء والرياضيات والفلسفة.
 - **التكميم**: كلمة Google في تعلّم الآلة. و«التكمية» في الفيزياء والإشارة، والمعنى قريب.
+- **الرمز**: هي «الرمز المميز» عند Google مختصرةً، فالصفة لا تزيد المعنى في هذا السياق. و«التوكن» لفظ إنجليزي.
+- **نافذة السياق**: ترجمة context window بكلمتي يسمو للنافذة والسياق. و«قدرة الاستيعاب» عند Google تصف الحجم ولا تسمّي الشيء.
+- **نسخة المحادثة**: «الاشتقاق» في المسرد الأول لنسخة المستودع على GitHub. أما هنا فمحادثة جديدة تكمل من محادثة قائمة.
+- **الخادم**: الأشهر، والقارئ يعرفها. ويسمو يقبلها، وإن كان يفضّل «الخادوم».
+- **سجل التشغيل**: «السجل» وحدها في هذا المسرد لـ register، فنزيد «التشغيل» حتى لا تختلط الكلمتان.
 
 لم نجد مصدرًا عربيًا لكلمات الحال ○. ونسختا الألكسو والمعجم السوري على archive.org نصوص ممسوحة ضوئيًا فيها أخطاء كثيرة، فما لم نجده فيهما قد يكون فيهما. وفي المعجم الموحد كلمات الحاسوب قليلة، فأكثر ما نقلناه منه من علوم أخرى. ومصطلحات Microsoft من [صفحة البحث](https://learn.microsoft.com/globalization/reference/microsoft-terminology)، بالعربية المستعملة في السعودية (2026-12-17).
 
@@ -125,7 +163,7 @@
 [العربية](#مسرد-العتاد-والذكاء-الاصطناعي) · [Glossary](glossary.md#glossary) · [Contributing](../CONTRIBUTING.md)
 
 The Arabic words for writing about graphics processors and what runs on them: cores, memory, number formats and
-running AI models. It works like the [main glossary](glossary.md#glossary): one Arabic word per English term, with its
+running AI models, with their tokens, agents and caching. It works like the [main glossary](glossary.md#glossary): one Arabic word per English term, with its
 meaning (in Arabic), other words seen, sources and a status. Each term was looked up in every source of the main
 glossary that covers computing, and in four more dictionaries. If you know a better word or a stronger source,
 [open a "Term" issue](https://github.com/alequab/al-arabiya-arabic-on-github/issues/new?template=term.yml).
@@ -134,14 +172,14 @@ Status: ✔ agreed (at least one source) · ○ in use, no source found yet · �
 in its row are not used, and the reason is under «لماذا هذه الكلمات» (Why these words).
 
 Sources: the letters of the main glossary keep their meaning (و Arabic Wikipedia, ت Microsoft Terminology, ر
-LibreOffice and WordPress Arabic, ي Ysmu, ش Shamela, ص Siwar). New here: ع the unified term dictionary of the Arabic
+LibreOffice and WordPress Arabic, ي Ysmu, ف Forgejo, ج the Arabic Pro Git, ش Shamela, ص Siwar). New here: ع the unified term dictionary of the Arabic
 language academies, searched through the [Siwar](https://siwar.ksaa.gov.sa) API (2026-12-17; mostly other sciences, so the field is named in
 brackets) · غ Google's [machine learning glossary](https://developers.google.com/machine-learning/glossary?hl=ar) in
 Arabic · ل the ALECSO [unified IT dictionary](https://archive.org/details/ALECSO2011AREN) (2011) · ن the Syrian
 Computer Society's [informatics dictionary](https://archive.org/details/SOI2000ENAR) (2000) · ك
 [Marefa](https://www.marefa.org) article titles · ب the Dubai Future Foundation's
-[future terms glossary](https://arabicglossary.dubaifuture.ae/ar/words/caching/). The main glossary's other sources
-(Forgejo, the Debian wiki, Hsoub's Git lessons, the Arabic Pro Git) have none of these terms.
+[future terms glossary](https://arabicglossary.dubaifuture.ae/ar/words/caching/). The main glossary's other two sources
+(the Debian wiki and Hsoub's Git lessons) have none of these terms.
 
 The ALECSO and Syrian dictionaries are scanned text with many errors, so a word not found there may still be there.
 Microsoft terms come from its [search page](https://learn.microsoft.com/globalization/reference/microsoft-terminology),

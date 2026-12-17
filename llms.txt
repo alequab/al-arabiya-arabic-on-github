@@ -14,7 +14,7 @@
 - [Heritage style (English)](docs/en/heritage.md): a README style from the classical Arabic book, with copy-paste parts.
 - [Heritage style (Arabic)](docs/ar/heritage.md): the same, shown live.
 - [Glossary](docs/glossary.md): the one Arabic word for each English term, with meaning, other words seen, sources and status.
-- [Hardware and AI glossary](docs/glossary-hardware.md): the same for graphics processors, memory, number formats and AI models.
+- [Hardware and AI glossary](docs/glossary-hardware.md): the same for graphics processors, memory, number formats, AI models, tokens, agents and caching.
 
 ## Evidence
 

@@ -8,7 +8,7 @@
 
 <div dir="rtl">
 
-[قبل وبعد](#قبل-القاعدة-وبعدها) · [الخلاصة](#الخلاصة) · [الدليل الكامل](docs/ar/guide.md) · [الأنماط](docs/ar/styles.md) · [الطراز التراثي](docs/ar/heritage.md) · [الأدوات](#الأدوات) · [للذكاء الاصطناعي](#للذكاء-الاصطناعي) · [صفحة الاختبارات](tests/lab.md) · [مسرد المصطلحات](docs/glossary.md) · [المساهمة](CONTRIBUTING.md) · [الترخيص](#الترخيص) · [English](#english)
+[قبل وبعد](#قبل-القاعدة-وبعدها) · [الخلاصة](#الخلاصة) · [الدليل الكامل](docs/ar/guide.md) · [الأنماط](docs/ar/styles.md) · [الطراز التراثي](docs/ar/heritage.md) · [الأدوات](#الأدوات) · [للذكاء الاصطناعي](#للذكاء-الاصطناعي) · [صفحة الاختبارات](tests/lab.md) · [مسرد المصطلحات](docs/glossary.md) · [مسرد العتاد والذكاء الاصطناعي](docs/glossary-hardware.md) · [المساهمة](CONTRIBUTING.md) · [الترخيص](#الترخيص) · [English](#english)
 
 </div>
 
@@ -171,7 +171,7 @@ gh api -X PATCH repos/OWNER/REPO -F description=@about.txt
 
 ### للذكاء الاصطناعي
 
-الملف [`AGENTS.md`](AGENTS.md) فيه القواعد مرقمة مختصرة لأدوات الذكاء الاصطناعي، والملف [`llms.txt`](llms.txt) فهرس للمستودع. أعطِ أداتك رابط المستودع أو انسخ لها ملف القواعد.
+الملف [`AGENTS.md`](AGENTS.md) فيه القواعد مرقمة مختصرة لأدوات الذكاء الاصطناعي، والملف [`llms.txt`](llms.txt) فهرس للمستودع. أعطِ أداتك رابط المستودع أو انسخ لها ملف القواعد. وفي [مسرد المصطلحات](docs/glossary.md) و[مسرد العتاد والذكاء الاصطناعي](docs/glossary-hardware.md) الكلمة العربية لكل مصطلح.
 
 [↑ إلى الأعلى](#top)
 
@@ -344,7 +344,8 @@ evidence.
 ### For AI tools
 
 [`AGENTS.md`](AGENTS.md) has the short, numbered rules for AI tools; [`llms.txt`](llms.txt) is an index of the repo.
-Give your tool the repo link, or paste it the rules file.
+Give your tool the repo link, or paste it the rules file. The [glossary](docs/glossary.md#glossary) and the
+[hardware and AI glossary](docs/glossary-hardware.md#hardware-and-ai-glossary) give the Arabic word for each term.
 
 [↑ Back to top](#top)
 
