@@ -144,6 +144,8 @@
 
 لم نتحقق بعد من المعاجم الموحدة لمجامع اللغة العربية: لها [منصة](https://terms.ksaa.gov.sa) منذ 2026-11، لكن البحث فيها يحتاج إلى حساب. ومعجم يسمو وحده يذكر سبب اختيار كل كلمة، وترجمة Pro Git تذكر سبب بعضها. أما دليل Microsoft للأسلوب العربي فقواعده الآن في [الكتابة نفسها](ar/guide.md#الكتابة-نفسها). فإن كان لديك مصدر آخر، فافتح مشكلة واذكر فيها ما يقدّمه.
 
+ولمصطلحات معالج الرسوميات والذاكرة والذكاء الاصطناعي: [مسرد العتاد والذكاء الاصطناعي](glossary-hardware.md).
+
 السابق: [الطراز التراثي](ar/heritage.md) · [الدليل](ar/guide.md)
 
 </div>
@@ -183,5 +185,7 @@ Not checked yet: the unified dictionaries of the Arabic language academies. They
 [platform](https://terms.ksaa.gov.sa) since 2026-11, but searching it needs an account. Only Ysmu says why it chose
 each word; the Pro Git translation does so for some. Microsoft's Arabic style guide is now in [The writing itself](en/guide.md#the-writing-itself). If you have
 another source, say what it gives in an issue.
+
+For graphics processor, memory and AI terms, see the [hardware and AI glossary](glossary-hardware.md#hardware-and-ai-glossary).
 
 Previous: [Heritage style](en/heritage.md) · [Guide](en/guide.md)
