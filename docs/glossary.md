@@ -142,7 +142,7 @@
 | arabesque | الرقش | غصن ملتف بأوراقه | الزخرفة العربية (و)، الأرابيسك (ص) | ص | ؟ |
 | arcade | القناطر | صف من العقود المدببة | | | ○ |
 
-لم نتحقق بعد من المعاجم الموحدة لمجامع اللغة العربية: لها [منصة](https://terms.ksaa.gov.sa) منذ 2026-11، لكن البحث فيها يحتاج إلى حساب. ومعجم يسمو وحده يذكر سبب اختيار كل كلمة، وترجمة Pro Git تذكر سبب بعضها. أما دليل Microsoft للأسلوب العربي فقواعده الآن في [الكتابة نفسها](ar/guide.md#الكتابة-نفسها). فإن كان لديك مصدر آخر، فافتح مشكلة واذكر فيها ما يقدّمه.
+لم نتحقق بعد من كلمات هذا المسرد في المعجم الموحد لمجامع اللغة العربية. البحث في [منصته](https://terms.ksaa.gov.sa) يحتاج إلى حساب، لكن واجهة [سِوار](https://siwar.ksaa.gov.sa) البرمجية تبحث فيه، وبها بحثنا عن كلمات [مسرد العتاد والذكاء الاصطناعي](glossary-hardware.md) (2026-12-17). وأكثر ما فيه من علوم غير الحاسوب. ومعجم يسمو وحده يذكر سبب اختيار كل كلمة، وترجمة Pro Git تذكر سبب بعضها. أما دليل Microsoft للأسلوب العربي فقواعده الآن في [الكتابة نفسها](ar/guide.md#الكتابة-نفسها). فإن كان لديك مصدر آخر، فافتح مشكلة واذكر فيها ما يقدّمه.
 
 ولمصطلحات معالج الرسوميات والذاكرة والذكاء الاصطناعي ونماذج اللغة: [مسرد العتاد والذكاء الاصطناعي](glossary-hardware.md).
 
@@ -181,8 +181,10 @@ Wikipedia's [style guide](https://ar.wikipedia.org/wiki/ويكيبيديا:دل�
 [appendix](https://www.noureddin.dev/progit2/E-arabic-reference.html) gives the reason for some words; it writes Git and GitHub
 in Arabic letters, we keep them in Latin · م this repo, with the number of uses when the glossary was written (×).
 
-Not checked yet: the unified dictionaries of the Arabic language academies. They have had a
-[platform](https://terms.ksaa.gov.sa) since 2026-11, but searching it needs an account. Only Ysmu says why it chose
+Not checked yet: this glossary's words in the unified dictionary of the Arabic language academies. Its
+[platform](https://terms.ksaa.gov.sa) needs an account to search, but the [Siwar](https://siwar.ksaa.gov.sa) API searches it, and
+the [hardware and AI glossary](glossary-hardware.md#hardware-and-ai-glossary) used it (2026-12-17). Most of its entries are from
+fields other than computing. Only Ysmu says why it chose
 each word; the Pro Git translation does so for some. Microsoft's Arabic style guide is now in [The writing itself](en/guide.md#the-writing-itself). If you have
 another source, say what it gives in an issue.
 
