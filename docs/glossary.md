@@ -147,7 +147,7 @@
 
 ولمصطلحات معالج الرسوميات والذاكرة والذكاء الاصطناعي ونماذج اللغة: [مسرد العتاد والذكاء الاصطناعي](glossary-hardware.md).
 
-السابق: [الطراز التراثي](ar/heritage.md) · [الدليل](ar/guide.md)
+السابق: [الطراز التراثي](ar/heritage.md) · [الدليل](ar/guide.md) · التالي: [مسرد العتاد والذكاء الاصطناعي](glossary-hardware.md)
 
 </div>
 
@@ -190,4 +190,4 @@ another source, say what it gives in an issue.
 
 For graphics processor, memory, AI and language model terms, see the [hardware and AI glossary](glossary-hardware.md#hardware-and-ai-glossary).
 
-Previous: [Heritage style](en/heritage.md) · [Guide](en/guide.md)
+Previous: [Heritage style](en/heritage.md) · [Guide](en/guide.md) · Next: [Hardware and AI glossary](glossary-hardware.md#hardware-and-ai-glossary)
