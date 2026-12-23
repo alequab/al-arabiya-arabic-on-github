@@ -369,7 +369,7 @@ python code/check_arabic_md.py README.md docs
 
 <div dir="rtl">
 
-والخطأ المقصود (مثال «قبل») ضعه بين &lrm;`<!-- check-arabic: off -->`&lrm; و&lrm;`<!-- check-arabic: on -->`&lrm;، فتقرؤه الأداة ولا تُبلّغ عنه.
+والخطأ المقصود (مثال «قبل») ضعه بين &lrm;`<!-- check-arabic: off -->`&lrm; و&lrm;`<!-- check-arabic: on -->`&lrm;، فتقرؤه الأداة ولا تُبلّغ عنه. ولتشغيلها مع كل طلب سحب في مستودعك استعمل [إجراء GitHub](../../README.md#الفحص-في-كل-طلب-سحب).
 
 </div>
 

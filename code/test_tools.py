@@ -9,7 +9,7 @@ import arabic_cards  # noqa: E402
 import arabic_text  # noqa: E402
 import ornaments  # noqa: E402
 import typing_svg  # noqa: E402
-from check_arabic_md import check_text, first_strong  # noqa: E402
+from check_arabic_md import check_text, first_strong, github_command  # noqa: E402
 
 
 def rules(md: str, outside: bool = False):
@@ -212,6 +212,11 @@ class Checker(unittest.TestCase):
         self.assertEqual(rules("<td><pre>\n# comment\n</pre></td>"), [])
         self.assertEqual(rules("```html\n</div>\n## x\n```"), [])
         self.assertEqual(rules('<div dir="rtl">\n**نص**\n</div>'), [(1, "div-blank-line")])   # reported once
+
+    def test_github_command(self):
+        self.assertEqual(github_command("a,b/x.md", 3, "WARN", "quote", "50% of\nit: x"),
+                         "::warning file=a%2Cb/x.md,line=3,title=quote::50%25 of%0Ait: x")
+        self.assertTrue(github_command("x.md", 1, "ERROR", "r", "m").startswith("::error file=x.md,line=1,"))
 
     def test_pictures(self):
         def hits(md):

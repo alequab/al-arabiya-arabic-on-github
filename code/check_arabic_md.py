@@ -3,6 +3,7 @@
 Usage:
   python check_arabic_md.py README.md docs            (files and folders; folders are searched for *.md)
   python check_arabic_md.py --no-info README.md
+  python check_arabic_md.py --github README.md        (in GitHub Actions: also marks each line; action.yml uses it)
 
 Prints one line per finding:  path:line: LEVEL rule-id: message
   ERROR  breaks the rendering on github.com
@@ -403,10 +404,20 @@ def files_from(args):
             yield p
 
 
+def github_command(path: str, n: int, level: str, rule: str, msg: str) -> str:
+    """A GitHub Actions command that shows the finding on its line in the pull request."""
+    def esc(s, prop=False):
+        s = s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        return s.replace(":", "%3A").replace(",", "%2C") if prop else s
+    kind = {"ERROR": "error", "WARN": "warning"}.get(level, "notice")
+    return f"::{kind} file={esc(path, True)},line={n},title={esc(rule, True)}::{esc(msg)}"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("paths", nargs="+")
     ap.add_argument("--no-info", action="store_true", help="hide INFO lines")
+    ap.add_argument("--github", action="store_true", help="also print GitHub Actions commands that mark each line")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -423,6 +434,8 @@ def main(argv=None) -> int:
                 continue
             bad += level != "INFO"
             print(f"{path}:{n}: {level} {rule}: {msg}")
+            if args.github:
+                print(github_command(f.as_posix(), n, level, rule, msg))
     return 1 if bad else 0
 
 

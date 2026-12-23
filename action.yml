@@ -1,0 +1,20 @@
+name: Check Arabic Markdown
+description: Finds Arabic (right-to-left) text that github.com or the GitHub phone app shows wrong, and marks each line.
+branding:
+  icon: check-circle
+  color: yellow
+inputs:
+  paths:
+    description: Files and folders to check, separated by spaces or new lines. Folders are searched for *.md. A name with a space in it does not work.
+    default: "."
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        PATHS: ${{ inputs.paths }}
+        CHECKER: ${{ github.action_path }}/code/check_arabic_md.py
+      run: |
+        set -f    # no wildcards: $PATHS is split into words and nothing else
+        python=$(command -v python3 || command -v python)
+        "$python" "$CHECKER" --github --no-info -- $PATHS

@@ -425,6 +425,8 @@ of a page for a while: pull down to refresh before judging a change.
    Put a deliberate mistake (a "before" example) between `<!-- check-arabic: off -->` and
    `<!-- check-arabic: on -->`: the checker still reads it but does not report it.
 
+   To run it on every pull request in your repo, use the [GitHub Action](../../README.md#check-every-pull-request).
+
 2. Render with GitHub's API before pushing (catches alerts that did not render):
    `gh api -X POST markdown -f mode=gfm -F text=@README.md`.
 3. After pushing, open the page on github.com, paste [`code/page_audit.js`](../../code/page_audit.js) into the browser
