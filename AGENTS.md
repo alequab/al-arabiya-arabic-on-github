@@ -40,7 +40,8 @@ from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests
      `&rlm;` (T49). Never reverse the words by hand to work around it.
    - **6b.** Discussions and pull requests (bodies and comments) indent list items on the left only, so an Arabic
      list's bullets hang at the right edge of the box. Wrap the list in `<dd>` … `</dd>` with a blank line after the
-     opening and before the closing tag (T48). Not in files, issues or release notes: they indent the right side
+     opening and before the closing tag, inside the RTL div of rule 4: without that div `<dd>` indents the left side and
+     the bullets stay on the edge (T48). Not in files, issues or release notes: they indent the right side
      already, and `<dd>` doubles it.
 7. Footnotes: by hand. `جملة.<sup>[١](#حاشية-١)</sup>` and, at the end of the section,
    `<a name="حاشية-١"></a>١. نص الحاشية.`

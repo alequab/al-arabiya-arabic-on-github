@@ -91,7 +91,8 @@ Fields like the About text and titles take no HTML entities: the real characters
   words by hand to work around it. ([T49](../../tests/lab.md#t49))
 - In discussions and pull requests (bodies and comments) GitHub indents list items on the left only, so Arabic
   bullets hang at the right edge of the box. Wrap the list in `<dd>` … `</dd>`, with a blank line after the
-  opening and before the closing tag. Files, issues and release notes indent the right side already: leave them.
+  opening and before the closing tag. Keep it inside the `<div dir="rtl">`: without that div, `<dd>` indents the
+  left side and the bullets stay on the edge. Files, issues and release notes indent the right side already: leave them.
   ([T48](../../tests/lab.md#t48))
 - `<bdi>` and `<bdo>` (the HTML answer to mixed text) are removed by GitHub. ([T11](../../tests/lab.md#t11))
 - `<p dir="rtl">` sets one paragraph right to left, also in the phone app. `align="right"` does not: it only moves

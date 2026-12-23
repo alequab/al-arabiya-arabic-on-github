@@ -1014,6 +1014,7 @@ Navigation and repo extras (2026-12-01), measured on github.com with a script in
 |---|---|
 | Arabic list in a discussion or pull request body or comment | ✘ items get `margin-left: 24px` only: in Arabic the bullet hangs in the box's 16px edge (text 16px from the right edge; English text 40px from the left) |
 | The same list wrapped in `<dd>` … `</dd>` (blank lines inside) | ✔ text 56px from the right edge, bullets inside the box (discussion #14, #5) |
+| The same `<dd>` without `<div dir="rtl">` around it (pull request comment, 2026-12-23) | ✘ no change: text still 16px from the right edge, because `<dd>` takes its indent side from its parent's direction. With the div: 56px |
 | Arabic list in a file, an issue or a release | ✔ already indented on the right (40px); `<dd>` would make it 80px |
 | `[↑ إلى الأعلى](#top)` with `<a name="top"></a>` after the opening picture | ✔ GitHub keeps the anchor (`user-content-top`); clicking scrolls up to it |
 | GitHub's own workflow badge (`actions/workflows/check.yml/badge.svg`) in a plain `<img>` | ✔ loads; Latin text only |
