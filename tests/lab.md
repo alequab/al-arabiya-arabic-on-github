@@ -9,7 +9,7 @@ simulation. Tests about looks (fonts, styles) are judged by eye in the
 guide. Open this page on github.com and in the GitHub phone app and compare (the app keeps an old copy for a
 while: pull down to refresh).
 
-[T1](#t1) · [T2](#t2) · [T3](#t3) · [T4](#t4) · [T5](#t5) · [T6](#t6) · [T7](#t7) · [T8](#t8) · [T9](#t9) · [T10](#t10) · [T11](#t11) · [T12](#t12) · [T13](#t13) · [T14](#t14) · [T15](#t15) · [T16](#t16) · [T17](#t17) · [T18](#t18) · [T19](#t19) · [T20](#t20) · [T21](#t21) · [T22](#t22) · [T23](#t23) · [T24](#t24) · [T25](#t25) · [T26](#t26) · [T27](#t27) · [T28](#t28) · [T29](#t29) · [T30](#t30) · [T31](#t31) · [T32](#t32) · [T33](#t33) · [T34](#t34) · [T35](#t35) · [T36](#t36) · [T37](#t37) · [T38](#t38) · [T39](#t39) · [T40](#t40) · [T41](#t41) · [T42](#t42) · [T43](#t43) · [T44](#t44) · [T45](#t45) · [T46](#t46) · [T47](#t47) · [T48](#t48) · [T49](#t49)
+[T1](#t1) · [T2](#t2) · [T3](#t3) · [T4](#t4) · [T5](#t5) · [T6](#t6) · [T7](#t7) · [T8](#t8) · [T9](#t9) · [T10](#t10) · [T11](#t11) · [T12](#t12) · [T13](#t13) · [T14](#t14) · [T15](#t15) · [T16](#t16) · [T17](#t17) · [T18](#t18) · [T19](#t19) · [T20](#t20) · [T21](#t21) · [T22](#t22) · [T23](#t23) · [T24](#t24) · [T25](#t25) · [T26](#t26) · [T27](#t27) · [T28](#t28) · [T29](#t29) · [T30](#t30) · [T31](#t31) · [T32](#t32) · [T33](#t33) · [T34](#t34) · [T35](#t35) · [T36](#t36) · [T37](#t37) · [T38](#t38) · [T39](#t39) · [T40](#t40) · [T41](#t41) · [T42](#t42) · [T43](#t43) · [T44](#t44) · [T45](#t45) · [T46](#t46) · [T47](#t47) · [T48](#t48) · [T49](#t49) · [T50](#t50)
 
 ---
 
@@ -1086,7 +1086,48 @@ Results on github.com (2026-12-02, measured in the page; phone = `page_audit.js`
 | C, `<div dir="rtl">` with text on the same line | ✘ Markdown inside is not read: `**كلمة عريضة**` and `[رابط](#t49)` show as raw text (the div's direction works) | ✘ the same |
 | C, `<div>` inside a heading | ⚠ the heading itself is left to right (`dir="auto"` skips a child with its own `dir`), the div inside puts the words on the right; the anchor works (`#عنوان-داخل-وسم-div`) | ⚠ the same |
 
-So: an Arabic list must not start with a Latin word or a link. Start its first item with Arabic; `&rlm;` at the start
-of the first item should do the same (the list takes its first strong letter), not measured here. Never reverse words
+So: an Arabic list must not start with a Latin word or a link. Start its first item with Arabic, or with `&rlm;`
+(measured 2026-12-23 on this page: a copy of list A with its `&rlm;` item first runs right to left, with its Latin item
+first it runs left to right; an item that is only a number does not decide). Never reverse words
 by hand. Keep a blank line after `<div dir="rtl">`. A heading needs no div:
 `dir="auto"` already puts an Arabic heading on the right.
+
+---
+
+### T50
+
+Blank lines around the RTL div. A: a blank line before `</div>` and none after it. B: none before `</div>` and one after it.
+
+<!-- check-arabic: off -->
+A ↓
+
+<div dir="rtl">
+
+نص فيه **كلمة عريضة**.
+
+</div>
+#### عنوان تحت وسم الإغلاق مباشرة
+- بند فيه **كلمة عريضة**
+
+B ↓
+
+<div dir="rtl">
+
+نص فيه **كلمة عريضة**.
+</div>
+
+#### عنوان بعد سطر فارغ
+
+- بند فيه **كلمة عريضة**
+<!-- check-arabic: on -->
+
+Results from GitHub's rendering API (`gh api markdown`, 2026-12-23):
+
+| What | Result |
+|---|---|
+| A, heading right under `</div>` | ✘ raw text: the `####` shows. A `> [!NOTE]` alert and a code block there show raw too |
+| B, no blank line before `</div>` | ✔ the text, and also a list or a table, is read as Markdown |
+| B, blank line after `</div>` | ✔ heading and list drawn |
+
+So: the blank line that matters is the one **after** `</div>`. A tag at the start of a line opens an HTML block, closing
+tags too, and Markdown is not read again until a blank line. The same holds for `</details>`, `</table>` and `</p>`.

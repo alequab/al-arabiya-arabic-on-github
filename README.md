@@ -4,7 +4,7 @@
 
 <h4 dir="rtl">العربية على GitHub&rlm; · Arabic on GitHub</h4>
 
-<a href="https://github.com/alequab/al-arabiya-arabic-on-github/actions/workflows/check.yml"><img src="https://github.com/alequab/al-arabiya-arabic-on-github/actions/workflows/check.yml/badge.svg" alt="حالة الفحص الآلي · Automatic check status"></a> <a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="الترخيص: MIT · License: MIT"></a> <a href="tests/lab.md"><img src="docs/assets/badges/tests.svg" alt="الاختبارات: 49 · Tests: 49"></a>
+<a href="https://github.com/alequab/al-arabiya-arabic-on-github/actions/workflows/check.yml"><img src="https://github.com/alequab/al-arabiya-arabic-on-github/actions/workflows/check.yml/badge.svg" alt="حالة الفحص الآلي · Automatic check status"></a> <a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="الترخيص: MIT · License: MIT"></a> <a href="tests/lab.md"><img src="docs/assets/badges/tests.svg" alt="الاختبارات: 50 · Tests: 50"></a>
 
 <div dir="rtl">
 
@@ -89,7 +89,7 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 </div>
 
 > [!TIP]
-> <p dir="rtl">اترك سطرًا فارغًا بعد وسم الاتجاه وقبل إغلاقه.</p>
+> <p dir="rtl">اترك سطرًا فارغًا بعد وسم الفتح وبعد وسم الإغلاق.</p>
 
 <div dir="rtl">
 
@@ -97,7 +97,7 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 
 <img src="docs/assets/alerts/tip.svg" alt="لطيفة">
 
-اترك سطرًا فارغًا بعد وسم الاتجاه وقبل إغلاقه.
+اترك سطرًا فارغًا بعد وسم الفتح وبعد وسم الإغلاق.
 
 **5. قائمة يبدأ بندها الأول بكلمة لاتينية** ([T49](tests/lab.md#t49))
 
@@ -121,13 +121,13 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 
 1. السطر العربي يقف على اليمين وحده، لأن GitHub يأخذ اتجاه كل فقرة من أول حرف فيها.
 2. إن بدأ السطر العربي بكلمة لاتينية فابدأه بالعلامة &lrm;`&rlm;`&lrm;.
-3. ضع القسم العربي داخل &lrm;`<div dir="rtl">`&lrm;، فتطبيق الهاتف والجداول وملاحظات الإصدار تحتاجه، واترك سطرًا فارغًا بعد فتحه وقبل إغلاقه.
+3. ضع القسم العربي داخل &lrm;`<div dir="rtl">`&lrm;، فتطبيق الهاتف والجداول وملاحظات الإصدار تحتاجه، واترك سطرًا فارغًا بعد وسم الفتح وبعد وسم الإغلاق.
 4. أغلق هذا العنصر قبل كتل الشيفرة وقبل تنبيهات GitHub، ثم افتحه بعدها.
 5. تجنّب في العربية: الاقتباس &lrm;`>`&lrm;، والحواشي الأصلية &lrm;`[^1]`&lrm;، والمائل، وقوائم المهام.
 6. وصف المستودع والعناوين حقول من اليسار إلى اليمين، فضعها بين علامتي RLI وPDI، والعنوان ذو اللغتين يوضع كله بينهما كالوصف، فيظهر العربي على اليمين (الأداة &lrm;`code/arabic_text.py`&lrm; تفعل ذلك).
 7. أسماء المستودعات والمواضيع بالإنجليزية، ووسم الإصدار (tag) العربي كلمة عربية مع أرقام مغربية (123).
 8. اكتب النص كاملًا في الوصف البديل لكل صورة، وانظر إلى صفحتك في تطبيق الهاتف أيضًا.
-9. القائمة تأخذ اتجاهها من بندها الأول، فابدأه بالعربية.
+9. القائمة تأخذ اتجاهها من بندها الأول، فابدأه بالعربية أو بالعلامة &lrm;`&rlm;`&lrm;.
 10. عنوان التنبيه العربي لا يكون إلا صورة، والنص تحتها نص حقيقي.
 
 التفاصيل والأمثلة في [الدليل الكامل](docs/ar/guide.md)، وأشهر أنماط تزيين الملف التمهيدي مجرَّبةً بالعربية في [صفحة الأنماط](docs/ar/styles.md): اللافتات والنص الذي يُكتب أمامك والشارات والبطاقات. وفي [الطراز التراثي](docs/ar/heritage.md) طراز مأخوذ من الكتاب العربي القديم: الفواتح والفواصل والأبواب والفوائد والعدّ بأبجد والشعر والحواشي والخطوط.
@@ -260,7 +260,7 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 ✘ GitHub's own alert: its title is English, on the left, and can't be changed.
 
 > [!TIP]
-> <p dir="rtl">اترك سطرًا فارغًا بعد وسم الاتجاه وقبل إغلاقه.</p>
+> <p dir="rtl">اترك سطرًا فارغًا بعد وسم الفتح وبعد وسم الإغلاق.</p>
 
 ✔ A title picture from `code/arabic_cards.py`: bar, icon and title on the right; the text under it is real text.
 
@@ -268,7 +268,7 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 
 <img src="docs/assets/alerts/tip.svg" alt="لطيفة">
 
-اترك سطرًا فارغًا بعد وسم الاتجاه وقبل إغلاقه.
+اترك سطرًا فارغًا بعد وسم الفتح وبعد وسم الإغلاق.
 
 </div>
 
@@ -304,13 +304,13 @@ RTL div puts it right).
 1. An Arabic line sits on the right by itself: GitHub takes each paragraph's direction from its first letter.
 2. If an Arabic line starts with a Latin word, start it with `&rlm;`.
 3. Put the Arabic section in `<div dir="rtl">` (the phone app, tables and release notes need it), with a blank line after the
-   opening tag and before the closing one.
+   opening tag and after the closing one.
 4. Close that div before code blocks and GitHub alerts, and reopen it after.
 5. Avoid in Arabic: `>` quotes, `[^1]` footnotes, italic, task lists.
 6. The About text and titles are left-to-right fields: wrap them in RLI…PDI (a bilingual title whole, like the About text, so the Arabic shows on the right) (`code/arabic_text.py` does it).
 7. Repo names and topics in English; an Arabic tag is an Arabic word with Western digits.
 8. Put the full text in every picture's alt text, and look at your page in the phone app too.
-9. A list takes its direction from its first item: start it with Arabic.
+9. A list takes its direction from its first item: start it with Arabic or `&rlm;`.
 10. An Arabic alert title is only possible as a picture; the text under it stays real text.
 
 Details and examples: [full guide](docs/en/guide.md). Popular README styles (banners, typing text, badges, cards)

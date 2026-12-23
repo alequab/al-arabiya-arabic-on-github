@@ -4,7 +4,7 @@
 
 Every rule here was tested on github.com (November and December 2026). Phone-app (Android) results come from real screenshots
 where the test says so, otherwise from `code/page_audit.js`, which copies the app. Most rules link to their test
-(`T1`…`T49`) on the [test page](../../tests/lab.md). GitHub can change; if a rule stops working, open an issue.
+(`T1`…`T50`) on the [test page](../../tests/lab.md). GitHub can change; if a rule stops working, open an issue.
 
 ## Contents
 
@@ -87,7 +87,7 @@ Fields like the About text and titles take no HTML entities: the real characters
 - Keep Arabic lists **tight**: no blank lines between items. With blank lines GitHub wraps each item in its own
   paragraph, and the list turns left to right: bullets on the left, text on the right. ([T34](../../tests/lab.md#t34))
 - A list takes its direction from its **first item** (GitHub sets `dir="auto"` on the whole list): if that item
-  starts with a Latin word or a link, every item runs left to right. Start it with Arabic, and never reverse the
+  starts with a Latin word or a link, every item runs left to right. Start it with Arabic or with `&rlm;`, and never reverse the
   words by hand to work around it. ([T49](../../tests/lab.md#t49))
 - In discussions and pull requests (bodies and comments) GitHub indents list items on the left only, so Arabic
   bullets hang at the right edge of the box. Wrap the list in `<dd>` … `</dd>`, with a blank line after the
@@ -166,7 +166,9 @@ line, such as an English comment. ([T31](../../tests/lab.md#t31), [T10](../../te
 only: the phone app has no dir="auto", so there a code block inside the div shows right to left even with a
 language. So close the div around every code block.
 
-Leave a blank line after `<div dir="rtl">` and before `</div>`, or the Markdown inside is not read.
+Leave a blank line after `<div dir="rtl">` **and after `</div>`**. Each tag starts an HTML block that lasts until the next
+blank line, so a heading, list, alert or code block right under either tag shows as raw text. The blank line before
+`</div>` is only for neatness. The checker's rule `markdown-in-html` finds these lines. ([T50](../../tests/lab.md#t50))
 
 ```markdown
 <div dir="rtl">

@@ -191,6 +191,38 @@ class Checker(unittest.TestCase):
         self.assertIn((3, "loose-list"), rules("- بند\n\n- بند"))
         self.assertEqual(rules("- بند\n- بند"), [])
 
+    def test_list_starts_ltr(self):
+        def hit(md):
+            return (3, "list-starts-ltr") in rules('<div dir="rtl">\n\n' + md + "\n\n</div>")
+        self.assertTrue(hit("- GitHub\n- هذا بند عربي"))
+        self.assertTrue(hit("1. [Docs](x)\n2. هذا بند عربي"))
+        self.assertFalse(hit("- &rlm;GitHub\n- هذا بند عربي"))
+        self.assertFalse(hit("- 2026\n- هذا بند عربي"))                   # a number does not decide
+        self.assertFalse(hit("- One\n- Two"))
+        self.assertFalse(hit("- هذا بند عربي\n- GitHub"))
+        self.assertFalse(hit("- GitHub هو الموقع\n- بند"))                # starts-ltr reports it
+
+    def test_markdown_in_html(self):
+        hit = (4, "markdown-in-html")
+        for under in ("## Title", "> [!NOTE]", "```sh\nls\n```", "- item", "see [x](y)", "| a | b |"):
+            self.assertIn(hit, rules("<div>\n\n</div>\n" + under), under)
+            self.assertNotIn("markdown-in-html", [r for _, r in rules("<div>\n\ntext\n</div>\n\n" + under)], under)
+        self.assertIn((1, "markdown-in-html"), rules('<div dir="rtl"> نص **عريض**</div>'))
+        self.assertEqual(rules('> [!NOTE]\n> <p dir="rtl"><b>نص</b></p>\n\n- x'), [])
+        self.assertEqual(rules("<td><pre>\n# comment\n</pre></td>"), [])
+        self.assertEqual(rules("```html\n</div>\n## x\n```"), [])
+        self.assertEqual(rules('<div dir="rtl">\n**نص**\n</div>'), [(1, "div-blank-line")])   # reported once
+
+    def test_pictures(self):
+        def hits(md):
+            return [r for _, r in rules('<div dir="rtl">\n\n' + md + "\n\n</div>")]
+        self.assertEqual(hits('<img src="a.svg">'), ["picture-no-alt"])
+        self.assertEqual(hits("![](a.svg)"), ["picture-no-alt"])
+        self.assertEqual(hits('<img src="a.svg" alt="">'), [])
+        self.assertEqual(hits("![الترخيص](https://img.shields.io/badge/الترخيص-MIT-blue)"), ["shields-arabic"])
+        self.assertEqual(hits("![x](https://img.shields.io/badge/%D8%A7%D9%84-MIT-blue)"), ["shields-arabic"])
+        self.assertEqual(hits("![الترخيص](https://img.shields.io/badge/license-MIT-blue)"), [])
+
     def test_elements(self):
         self.assertIn((1, "quote"), rules("> اقتباس عربي"))
         self.assertIn((1, "task-list"), rules("- [ ] مهمة"))

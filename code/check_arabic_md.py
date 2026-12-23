@@ -61,6 +61,17 @@ SHORTCODE = re.compile(r":[a-z0-9_+-]+:")                  # :rocket: is drawn a
 ISOLATED = re.compile("(?:[\\u2066-\\u2068]|&#x206[678];).*?(?:\\u2069|&#x2069;)", re.I)
 THEMATIC_BREAK = re.compile(r"^\s*([-*_])(\s*\1){2,}\s*$")
 MUTE = re.compile(r"<!--\s*check-arabic:\s*(off|on)\s*-->", re.I)
+# A line that starts with one of these tags opens an HTML block: Markdown is not read until the next blank line.
+HTML_BLOCK = re.compile(r"^ {0,3}</?(?:div|p|center|details|summary|table|thead|tbody|tr|td|th|h[1-6]|section|blockquote"
+                        r"|ul|ol|li|dl|dd|dt)(?=[\s>/]|$)", re.I)
+QUOTE_MARKS = re.compile(r"^ {0,3}(?:>\s?)+")
+RAW_MARKDOWN = re.compile(r"^\s*(?:#{1,6}\s|>\s|[-*+]\s|\d+[.)]\s|`{3}|~{3}|\|.*\|)"
+                          r"|\*\*[^*\s][^*]*\*\*|\[[^\]]+\]\([^)\s]+\)|`[^`]+`")
+CODE_ELEMENT = re.compile(r"<(code|pre)\b[^>]*>.*?(?:</\1>|$)", re.I)
+IMG_TAG = re.compile(r"<img\b[^>]*>", re.I)
+IMG_NO_ALT = re.compile(r"!\[\s*\]\(")
+# Arabic letters in a shields.io address, typed or percent-encoded (%D8 to %DB start every Arabic letter).
+SHIELDS_ARABIC = re.compile("img\\.shields\\.io/[^\\s\"')>]*(?:[\\u0600-\\u06ff]|%D[89AB]%)", re.I)
 LEADING_MARKUP = re.compile(r"^\s*(?:#{1,6}\s+|>\s*|[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+|\|\s*)")
 
 
@@ -93,6 +104,33 @@ def first_strong(text: str):
     return None
 
 
+def is_arabic_line(text: str) -> bool:
+    """More Arabic than Latin letters in the shown text (no code, URLs, tags, entities or pictures)."""
+    shown = CODE_SPAN.sub("", text)
+    shown = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", shown)
+    shown = re.sub(r"\]\([^)]*\)", "]", shown)
+    shown = re.sub(r"<[^>]*>|&#?\w+;", "", shown)
+    return len(ARABIC_LETTER.findall(shown)) > len(LATIN_LETTER.findall(shown))
+
+
+def list_flipped_by(lines: list[str], n: int) -> bool:
+    """True when line n (1-based) starts a list whose first letter is Latin while a later item is Arabic."""
+    first = lines[n - 1]
+    if not re.match(r"^ {0,3}\S", first) or not LIST_ITEM.match(first) or is_arabic_line(first):
+        return False                                     # an Arabic line that starts with Latin: rule starts-ltr
+    above = next((x for x in reversed(lines[:n - 1]) if x.strip()), "")
+    if LIST_ITEM.match(above) or (above[:1] == " " and lines[n - 2].strip()):
+        return False                                     # not the first item
+    items = [first]
+    for x in lines[n:]:
+        if not x.strip():
+            break
+        if LIST_ITEM.match(x):
+            items.append(x)
+    kind = next((k for k in map(first_strong, items) if k), None)
+    return kind == "latin" and any(is_arabic_line(x) for x in items[1:])
+
+
 def check_text(path: str, lines: list[str]):
     findings = []
 
@@ -104,6 +142,8 @@ def check_text(path: str, lines: list[str]):
     fence_col = 0      # where that fence starts on its line
     alert = False      # inside a GitHub alert
     in_comment = False
+    html_block = ""    # "html" / "quoted" inside an HTML block (up to the next blank line)
+    in_pre = False     # inside <pre> in that block
     muted, mute = set(), False      # lines between check-arabic: off and on
     for n, raw in enumerate(lines, 1):
         line = raw.rstrip("\n")
@@ -126,6 +166,27 @@ def check_text(path: str, lines: list[str]):
                 fence_open = None
             continue
 
+        # HTML blocks. </div> opens one too, so Markdown right under it is shown as raw text.
+        inner = QUOTE_MARKS.sub("", line)
+        if html_block == "quoted" and inner == line:
+            html_block = ""
+        block_line = inner if html_block == "quoted" else line
+        if not block_line.strip():
+            html_block, in_pre = "", False
+        elif not in_comment and not line.lstrip().startswith("<!--"):
+            if not html_block and HTML_BLOCK.match(inner):
+                html_block = "html" if inner == line else "quoted"
+                block_line = inner
+            if html_block:
+                raw_text = "" if in_pre else re.sub(r"<[^>]*>", "", CODE_ELEMENT.sub("", block_line))
+                if "<pre" in block_line.lower():
+                    in_pre = True
+                if "</pre" in block_line.lower():
+                    in_pre = False
+                if RAW_MARKDOWN.search(raw_text) and (n - 1, "div-blank-line") not in {(f[1], f[3]) for f in findings}:
+                    add(n, "ERROR", "markdown-in-html", "GitHub shows this Markdown as raw text: leave a blank line "
+                        "between the HTML tag before it (</div> too) and the Markdown")
+
         # HTML comments are not shown. Text after "-->" on the same line still counts.
         if in_comment or line.lstrip().startswith("<!--"):
             end = line.find("-->")
@@ -145,6 +206,7 @@ def check_text(path: str, lines: list[str]):
         if fence:
             fence_open = fence.group(1)
             fence_col = fence.start(1)
+            html_block, in_pre = "", False
             lang = line[fence.end():].strip().split(" ")[0].lower()
             if lang in ("", "text", "txt", "plaintext"):
                 # No highlighting: the block takes the direction around it.
@@ -204,6 +266,16 @@ def check_text(path: str, lines: list[str]):
 
         if STRIPPED.search(text):
             add(n, "WARN", "stripped-tag", "GitHub removes <u>, <font>, <bdi>, <bdo>, <small> and <span style>")
+        if SHIELDS_ARABIC.search(text):
+            add(n, "WARN", "shields-arabic", "shields.io pulls Arabic letters apart and reverses them: make the badge "
+                "with code/arabic_cards.py badge")
+        if in_rtl and (IMG_NO_ALT.search(text) or any(not re.search(r"\balt\s*=", t, re.I)
+                                                      for t in IMG_TAG.findall(text))):
+            add(n, "WARN", "picture-no-alt", "write the picture's text in alt: the phone app and screen readers show it "
+                "when the picture does not load (alt=\"\" for a decoration)")
+        if in_rtl and list_flipped_by(lines, n):
+            add(n, "WARN", "list-starts-ltr", "a list takes its direction from its first item, and this one starts with "
+                "a Latin word, so the Arabic items turn left to right too: start it with Arabic or &rlm;")
         if PICTURE.search(text):
             add(n, "WARN", "phone-picture", "the GitHub phone app does not load <picture> or #gh-*-mode-only "
                 "pictures: use one plain <img> that reads on dark and light")
@@ -221,12 +293,11 @@ def check_text(path: str, lines: list[str]):
         if not has_ar:
             continue
 
-        # An "Arabic line" has more Arabic than Latin letters in its shown text (no code, URLs, tags, entities or
-        # pictures). English lines that only quote an Arabic example are left alone by the direction checks.
+        # English lines that only quote an Arabic example are left alone by the direction checks.
         shown = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
         shown = re.sub(r"\]\([^)]*\)", "]", shown)
         shown = re.sub(r"<[^>]*>|&#?\w+;", "", shown)
-        arabic_line = len(ARABIC_LETTER.findall(shown)) > len(LATIN_LETTER.findall(shown))
+        arabic_line = is_arabic_line(line)
 
         rtl_here = in_rtl or bool(RTL_ATTR.search(text))
         if rtl_here:

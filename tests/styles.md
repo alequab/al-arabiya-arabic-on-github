@@ -57,7 +57,11 @@ C ↓
 
 Badges with Arabic text. A: shields.io. B: shields.io `for-the-badge`. C: badgen.net. D: `code/arabic_cards.py badge`.
 
+<!-- check-arabic: off -->
+
 A ↓ <img src="https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-MIT-2ea44f" alt="الترخيص: MIT"> B ↓ <img src="https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-MIT-2ea44f?style=for-the-badge" alt="الترخيص: MIT"> C ↓ <img src="https://badgen.net/badge/%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5/MIT/green" alt="الترخيص: MIT"> D ↓ <img src="../docs/assets/styles/badge.svg" alt="الترخيص: MIT">
+
+<!-- check-arabic: on -->
 
 ---
 
