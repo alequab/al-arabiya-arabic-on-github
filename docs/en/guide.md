@@ -427,6 +427,8 @@ of a page for a while: pull down to refresh before judging a change.
    Put a deliberate mistake (a "before" example) between `<!-- check-arabic: off -->` and
    `<!-- check-arabic: on -->`: the checker still reads it but does not report it.
 
+   With `--words` it also advises on Arabic words that the [glossary](../glossary.md#glossary) replaced.
+
    To run it on every pull request in your repo, use the [GitHub Action](../../README.md#check-every-pull-request).
 
 2. Render with GitHub's API before pushing (catches alerts that did not render):

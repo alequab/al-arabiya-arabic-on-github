@@ -23,8 +23,8 @@ from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests
    Numbers and emoji at the start do not matter.
 3. If an Arabic line starts with inline math, write `&rlm; ` (with a space) before the `$`. `&rlm;$` breaks the math.
 4. Wrap every Arabic section in `<div dir="rtl">` … `</div>`, with a blank line after the opening tag
-   and after the closing tag: Markdown right under either tag shows as raw text (T50). The GitHub phone app shows Arabic left to right without it (and ignores `&rlm;`); tables and release
-   notes need it on the website too.
+   and after the closing tag: Markdown right under either tag shows as raw text (T50). The GitHub phone app shows Arabic
+   left to right without it (and ignores `&rlm;`); tables and release notes need it on the website too.
 5. Close the div before every GitHub alert (`> [!NOTE]` etc.) and every code block, and reopen it after: alerts
    inside the div are not rendered, and code blocks without a language (or with `text`) turn right to left in it.
    A code block with any other language name takes its direction from its first letter (the div does not matter): if that
@@ -36,7 +36,8 @@ from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests
    (broken in the phone app).
    - **6a.** Keep Arabic lists tight (no blank lines between items): a loose list turns left to right, bullets on the left.
    - **6c.** A list takes its direction from its first item: never start the first item of an Arabic list with a Latin
-     word or a link, or the whole list turns left to right. Start it with Arabic or `&rlm;` (T49). Never reverse the words by hand to work around it.
+     word or a link, or the whole list turns left to right. Start it with Arabic or
+     `&rlm;` (T49). Never reverse the words by hand to work around it.
    - **6b.** Discussions and pull requests (bodies and comments) indent list items on the left only, so an Arabic
      list's bullets hang at the right edge of the box. Wrap the list in `<dd>` … `</dd>` with a blank line after the
      opening and before the closing tag (T48). Not in files, issues or release notes: they indent the right side

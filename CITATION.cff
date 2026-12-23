@@ -3,7 +3,8 @@ message: "⁧إن استعملت هذا الدليل فاذكره هكذا‏ ·
 title: "⁧العربية على GitHub‏ · Arabic on GitHub‎⁩"
 abstract: >-
   A tested guide to writing Arabic (right-to-left) text on GitHub: README and docs, issues, pull requests,
-  release notes, the repo About text, titles and names, with tools and rules for AI.
+  release notes, the repo About text, titles and names, with a checker (also as a GitHub Action), glossaries,
+  translation steps and rules for AI tools.
 type: software
 authors:
   - alias: alequab

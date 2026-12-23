@@ -14,6 +14,7 @@
 - &rlm;`code/typing_svg.py`&lrm;: ينزّل الخط الذي تختاره من Google Fonts، ويرسل إلى Google Fonts حروف النص الذي تكتبه في الصورة.
 - &rlm;`code/ornaments.py`&lrm;: مع الخيار &lrm;`--title`&lrm; ينزّل الخط Amiri من Google Fonts، ويرسل إليها حروف العنوان.
 - &rlm;`code/page_audit.js`&lrm;: في وضع &lrm;`web`&lrm; يقرأ الصفحة المفتوحة ولا يغيّرها. وفي وضع &lrm;`phone`&lrm; يغيّر الصفحة المفتوحة في متصفحك ليحاكي تطبيق الهاتف، حتى تعيد تحميلها، ولا يحفظ شيئًا. وفي الوضعين لا يرسل من الصفحة شيئًا إلى أي مكان.
+- &rlm;`action.yml`&lrm;: يشغّل أداة الفحص في مستودعك على أجهزة GitHub. يقرأ الملفات التي تحددها ويكتب ملاحظاته في سجل التشغيل، ولا يغيّر ملفًا ولا يحتاج رمزًا، ويكفيه إذن القراءة &lrm;`contents: read`&lrm;. ومع &lrm;`@main`&lrm; تأخذ آخر نسخة دائمًا، فإن أردت نسخة لا تتغير فاكتب معرّف الإيداع (SHA) كاملًا مكان &lrm;`main`&lrm;.
 - بقية الأدوات لا تتصل بالشبكة.
 
 ## ما نعدّه ثغرة أمنية
@@ -59,6 +60,9 @@ Only the latest version on the default branch, `main`, is fixed, so always take 
 - `code/page_audit.js`: in `web` mode it reads the open page and does not change it. In `phone` mode it changes the
   open page in your browser to copy the phone app, until you reload it, and saves nothing. In both modes it sends
   nothing from the page anywhere.
+- `action.yml`: runs the checker in your repo on GitHub's machines. It reads the files you name and writes its findings to
+  the run's log. It changes no file and needs no token, and the read permission `contents: read` is enough. `@main` always takes the
+  latest version. For a version that never changes, write a full commit SHA in place of `main`.
 - The other tools do not use the network.
 
 ## What counts as a vulnerability

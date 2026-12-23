@@ -4,7 +4,7 @@
 
 <h4 dir="rtl">العربية على GitHub&rlm; · Arabic on GitHub</h4>
 
-<a href="https://github.com/alequab/al-arabiya-arabic-on-github/actions/workflows/check.yml"><img src="https://github.com/alequab/al-arabiya-arabic-on-github/actions/workflows/check.yml/badge.svg" alt="حالة الفحص الآلي · Automatic check status"></a> <a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="الترخيص: MIT · License: MIT"></a> <a href="tests/lab.md"><img src="docs/assets/badges/tests.svg" alt="الاختبارات: 50 · Tests: 50"></a>
+<a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="الترخيص: MIT · License: MIT"></a> <a href="tests/lab.md"><img src="docs/assets/badges/tests.svg" alt="الاختبارات: 50 · Tests: 50"></a>
 
 <div dir="rtl">
 
@@ -159,7 +159,7 @@ jobs:
 
 <div dir="rtl">
 
-إن حذفت &lrm;`paths`&lrm; فحص كل ملفات &lrm;`.md`&lrm; في المستودع. ويفشل الفحص عند أي خطأ (ERROR) أو تحذير (WARN). وإن أضفت &lrm;`words: true`&lrm; تحت &lrm;`paths`&lrm; نصحك أيضًا بكلمات المسرد، ولا يفشل الفحص بسببها.
+إن حذفت &lrm;`paths`&lrm; فحص كل ملفات &lrm;`.md`&lrm; في المستودع. ويفشل الفحص عند أي خطأ (ERROR) أو تحذير (WARN). وإن أضفت &lrm;`words: true`&lrm; تحت &lrm;`paths`&lrm; نصحك أيضًا بكلمات المسرد، ولا يفشل الفحص بسببها. جُرّب الإجراء على Linux وWindows، ولم يُجرَّب بعد على macOS.
 
 [↑ إلى الأعلى](#top)
 
@@ -338,7 +338,8 @@ jobs:
 ```
 
 Without `paths` it checks every `.md` file in the repo. The check fails on any ERROR or WARN. Add `words: true` under
-`paths` to also get advice on glossary words, which never fails the check.
+`paths` to also get advice on glossary words, which never fails the check. The Action was tested on
+Linux and Windows, and not yet on macOS.
 
 [↑ Back to top](#top)
 
