@@ -3,7 +3,7 @@
 Use these rules whenever you write Arabic (or any right-to-left text) for GitHub: README and other Markdown files,
 issues, pull requests, comments, release notes, the repo About text, titles, labels and names. Each rule was tested on
 github.com (2026-11 and 2026-12); phone-app (Android) results come from real screenshots where the lab says so, otherwise
-from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests T1–T50). Full guide:
+from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests T1–T51). Full guide:
 `docs/en/guide.md` (English), `docs/ar/guide.md` (Arabic).
 
 ## Characters
@@ -74,6 +74,10 @@ from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests
       (`العربية على GitHub&rlm; · Arabic on GitHub`), or the word joins the English.
     - **12c.** Justified Arabic paragraphs (both edges straight, like Word's Justify): `<div dir="rtl" align="justify">`
       (test T36). The browser widens spaces (no kashida); best for long paragraphs. Phone app not verified.
+    - **12d.** Several pictures on one line start from the left on the website, even in the RTL div: put them in
+      `<p dir="rtl">`. Captions: a table row under the pictures, or `<br>` and the text in `<p align="center" dir="rtl">`,
+      never `<figure>` (removed). Text drawn in a picture: at least 1/30 of its width, or it can't be read on a phone. In an
+      SVG: `direction="rtl"` on every `<text>`, and the font built into the file (T51).
 13. A chosen Arabic font or an Arabic alert title is only possible as a picture (rule 12), text in `alt`. An
     Arabic alert title: `code/arabic_cards.py alert` (bar, icon and title on the right), the text under it as real text.
     `code/typing_svg.py --font <Google font>` makes such a picture, written from the right (rule 13a); `--still` draws

@@ -9,7 +9,7 @@ simulation. Tests about looks (fonts, styles) are judged by eye in the
 guide. Open this page on github.com and in the GitHub phone app and compare (the app keeps an old copy for a
 while: pull down to refresh).
 
-[T1](#t1) · [T2](#t2) · [T3](#t3) · [T4](#t4) · [T5](#t5) · [T6](#t6) · [T7](#t7) · [T8](#t8) · [T9](#t9) · [T10](#t10) · [T11](#t11) · [T12](#t12) · [T13](#t13) · [T14](#t14) · [T15](#t15) · [T16](#t16) · [T17](#t17) · [T18](#t18) · [T19](#t19) · [T20](#t20) · [T21](#t21) · [T22](#t22) · [T23](#t23) · [T24](#t24) · [T25](#t25) · [T26](#t26) · [T27](#t27) · [T28](#t28) · [T29](#t29) · [T30](#t30) · [T31](#t31) · [T32](#t32) · [T33](#t33) · [T34](#t34) · [T35](#t35) · [T36](#t36) · [T37](#t37) · [T38](#t38) · [T39](#t39) · [T40](#t40) · [T41](#t41) · [T42](#t42) · [T43](#t43) · [T44](#t44) · [T45](#t45) · [T46](#t46) · [T47](#t47) · [T48](#t48) · [T49](#t49) · [T50](#t50)
+[T1](#t1) · [T2](#t2) · [T3](#t3) · [T4](#t4) · [T5](#t5) · [T6](#t6) · [T7](#t7) · [T8](#t8) · [T9](#t9) · [T10](#t10) · [T11](#t11) · [T12](#t12) · [T13](#t13) · [T14](#t14) · [T15](#t15) · [T16](#t16) · [T17](#t17) · [T18](#t18) · [T19](#t19) · [T20](#t20) · [T21](#t21) · [T22](#t22) · [T23](#t23) · [T24](#t24) · [T25](#t25) · [T26](#t26) · [T27](#t27) · [T28](#t28) · [T29](#t29) · [T30](#t30) · [T31](#t31) · [T32](#t32) · [T33](#t33) · [T34](#t34) · [T35](#t35) · [T36](#t36) · [T37](#t37) · [T38](#t38) · [T39](#t39) · [T40](#t40) · [T41](#t41) · [T42](#t42) · [T43](#t43) · [T44](#t44) · [T45](#t45) · [T46](#t46) · [T47](#t47) · [T48](#t48) · [T49](#t49) · [T50](#t50) · [T51](#t51)
 
 ---
 
@@ -1132,3 +1132,72 @@ Results from GitHub's rendering API (`gh api markdown`, 2026-12-23):
 
 So: the blank line that matters is the one **after** `</div>`. A tag at the start of a line opens an HTML block, closing
 tags too, and Markdown is not read again until a blank line. The same holds for `</details>`, `</table>` and `</p>`.
+
+---
+
+### T51
+
+Pictures with Arabic text (2026-12-23). Website: measured on github.com. Phone: real screenshots of the Android app,
+where the table says so.
+
+<!-- check-arabic: off -->
+A ↓ two pictures on one line in the RTL div: **website ✘ first picture on the left · phone ✔ on the right**
+
+<div dir="rtl">
+
+<img src="pictures/one.svg" alt="الأولى" width="140"> <img src="pictures/two.svg" alt="الثانية" width="140">
+
+</div>
+
+B ↓ the same two in `<p dir="rtl">`: **website ✔ first picture on the right**
+
+<p dir="rtl"><img src="pictures/one.svg" alt="الأولى" width="140"> <img src="pictures/two.svg" alt="الثانية" width="140"></p>
+
+C ↓ SVG text that names a font: line 1 has `direction="rtl"`, line 2 does not and runs out of the picture
+
+<img src="pictures/system-font.svg" alt="اكتب العربية على GitHub.">
+
+D ↓ text at 14, 24, and 40px in a picture 1200px wide
+
+<img src="pictures/wide.svg" alt="نص بحجم 14 و24 و40 في صورة عرضها 1200">
+
+E ↓ a picture that doesn't exist: its alt text in the RTL div, then outside it
+
+<div dir="rtl">
+
+<img src="pictures/missing.svg" alt="لوحة العدادات في GitHub: السرعة 97.">
+
+</div>
+
+<img src="pictures/missing.svg" alt="لوحة العدادات في GitHub: السرعة 97.">
+
+F ↓ captions in a table
+
+<div dir="rtl">
+
+| <img src="pictures/one.svg" alt="الأولى" width="120"> | <img src="pictures/two.svg" alt="الثانية" width="120"> |
+|:---:|:---:|
+| الشاشة الأولى | الشاشة الثانية |
+
+</div>
+
+G ↓ `<figure dir="rtl">` with a caption
+
+<figure dir="rtl"><img src="pictures/one.svg" alt="الأولى" width="120"><figcaption>شرح الصورة.</figcaption></figure>
+
+H ↓ Arabic file name
+
+<img src="pictures/صورة.svg" alt="اكتب العربية على GitHub." width="200">
+<!-- check-arabic: on -->
+
+| What | Website | Phone app |
+|---|---|---|
+| Two pictures on one line in the RTL div (also as `![]()`, as links, or in `<div align="center" dir="rtl">`) | ✘ first picture on the left | ✔ first picture on the right (seen for the plain line) |
+| The same in `<p dir="rtl">` or `<p align="center" dir="rtl">`, or with `&rlm;` before the first picture, or each picture on its own line | ✔ first picture on the right | not checked |
+| SVG text with no `direction="rtl"`, placed at the right edge | ✘ runs out of the picture | ✘ the same |
+| SVG text that names Aldhabi | Aldhabi on a Windows PC that has it | another font |
+| Text in a 1200px wide picture | 14px small, 24px and 40px clear (page 911px wide) | 14px and 24px too small, 40px readable |
+| Alt text of a missing picture | in the div ✔, outside it left to right | in the div ✔, outside it words in the wrong order |
+| Captions in a table in the RTL div | ✔ | ✔ |
+| `<figure dir="rtl">` | ✘ `<figure>` removed, left to right | ✘ full stop on the wrong side |
+| Arabic file name, and `%20` for a space | ✔ | ✔ |

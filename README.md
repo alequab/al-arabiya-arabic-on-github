@@ -4,7 +4,7 @@
 
 <h4 dir="rtl">العربية على GitHub&rlm; · Arabic on GitHub</h4>
 
-<a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="الترخيص: MIT · License: MIT"></a> <a href="tests/lab.md"><img src="docs/assets/badges/tests.svg" alt="الاختبارات: 50 · Tests: 50"></a>
+<a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="الترخيص: MIT · License: MIT"></a> <a href="tests/lab.md"><img src="docs/assets/badges/tests.svg" alt="الاختبارات: 51 · Tests: 51"></a>
 
 <div dir="rtl">
 

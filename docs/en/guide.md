@@ -4,7 +4,7 @@
 
 Every rule here was tested on github.com (November and December 2026). Phone-app (Android) results come from real screenshots
 where the test says so, otherwise from `code/page_audit.js`, which copies the app. Most rules link to their test
-(`T1`…`T50`) on the [test page](../../tests/lab.md). GitHub can change; if a rule stops working, open an issue.
+(`T1`…`T51`) on the [test page](../../tests/lab.md). GitHub can change; if a rule stops working, open an issue.
 
 ## Contents
 
@@ -277,6 +277,34 @@ made by [`code/make-font-samples.ps1`](../../code/make-font-samples.ps1). [`code
 builds a Google font into the picture and writes from the right; badges and cards come from
 [`code/arabic_cards.py`](../../code/arabic_cards.py), manuscript ornaments from [`code/ornaments.py`](../../code/ornaments.py)
 ([styles](styles.md), [heritage](heritage.md)).
+
+### Pictures with Arabic text
+
+Screenshots, diagrams, and drawn text follow these rules. All of them come from [T51](../../tests/lab.md#t51).
+
+- **Pictures in a row start from the left on the website**, even inside the RTL div: GitHub puts the row in a paragraph
+  with `dir="auto"`, and a row with no letters counts as left to right. The phone app starts the same row from the right.
+  Write the row as `<p dir="rtl">`, and the first picture is on the right:
+
+```html
+<p dir="rtl">
+<img src="one.png" alt="الشاشة الأولى" width="200">
+<img src="two.png" alt="الشاشة الثانية" width="200">
+</p>
+```
+
+- **Captions**: put the pictures in the first row of a table and the captions in the second, inside the RTL div. For
+  one picture, use `<p align="center" dir="rtl">` with the picture, `<br>`, and the caption. Avoid `<figure>`: GitHub
+  removes it with its `dir`, and the full stop moves to the wrong side.
+- **Text size**: a 1200px wide picture shrinks to about 380px on a phone. Text drawn at 14px or 24px is then too small
+  to read, and 40px is readable. Draw text at 1/30 of the picture's width or more, or crop the screenshot.
+- **Text in an SVG** needs `direction="rtl"` on each `<text>`. Without it, text placed at the right edge runs out of the
+  picture.
+- **Fonts in an SVG**: a font that is only named shows if the reader's device has it. Otherwise the reader sees another
+  font. Build the font into the file (`code/typing_svg.py` does) or export a PNG.
+- **Alt text** takes the direction of the text around it. If the picture fails to load outside the RTL div, a sentence
+  that mixes Arabic and Latin words is shown in the wrong order. Keep Arabic pictures inside the div.
+- **File names** in Arabic work on the website and in the app. Write a space in a name as `%20`.
 
 ## 7. Fields outside Markdown: About, titles, labels, releases
 
