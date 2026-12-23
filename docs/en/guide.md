@@ -78,6 +78,8 @@ Fields like the About text and titles take no HTML entities: the real characters
   before it and `&#x2069;` after it (a left-to-right isolate). The checker's rule `code-edge-rtl` finds both.
 - Numbers in groups (a phone number `050 123 4567`, a time range `10:30 - 11:00`) inside an Arabic line show their
   groups in reverse order. Put `&#x2066;` before and `&#x2069;` after them. A single number (`2026`, `1.2.0`) is fine.
+  A date or number with hyphens (`2026-01-05`) also reverses when the last letter before it is Arabic: it shows as
+  `05-01-2026`. `05/01/2026` keeps its order. The checker's rules `digit-groups-rtl` and `hyphen-number-rtl` find both.
   Brackets around a Latin term (`(React 18)`) and a colon after one (`Gregorian:`) are fine on GitHub.
   ([T44](../../tests/lab.md#t44))
 - Latin words **inside** an Arabic line are fine; a line ending with a Latin word and a full stop is fine too.
@@ -284,7 +286,8 @@ Screenshots, diagrams, and drawn text follow these rules. All of them come from 
 
 - **Pictures in a row start from the left on the website**, even inside the RTL div: GitHub puts the row in a paragraph
   with `dir="auto"`, and a row with no letters counts as left to right. The phone app starts the same row from the right.
-  Write the row as `<p dir="rtl">`, and the first picture is on the right:
+  Write the row as `<p dir="rtl">` with no blank line inside it, and the first picture is on the right. The checker's
+  rule `picture-row-ltr` finds these rows:
 
 ```html
 <p dir="rtl">
@@ -464,8 +467,8 @@ of a page for a while: pull down to refresh before judging a change.
    `gh api -X POST markdown -f mode=gfm -F text=@README.md`.
 3. After pushing, open the page on github.com, paste [`code/page_audit.js`](../../code/page_audit.js) into the browser
    console (F12) and run `auditArabic("web")`, then `auditArabic("phone")`. It lists every Arabic block that runs left
-   to right, every list with its bullets on the left, and every picture, math, diagram or alert that won't show; the
-   phone mode copies the GitHub Android app (it matched real phone screenshots).
+   to right, every list with its bullets on the left, picture rows and hyphenated dates in reverse order, and every
+   picture, math, diagram or alert that won't show; the phone mode copies the GitHub Android app (it matched real phone screenshots).
 4. Look at it in the GitHub phone app once by eye (pull down to refresh first).
 
 ---

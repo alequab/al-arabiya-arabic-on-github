@@ -46,7 +46,7 @@ from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests
 7. Footnotes: by hand. `جملة.<sup>[١](#حاشية-١)</sup>` and, at the end of the section,
    `<a name="حاشية-١"></a>١. نص الحاشية.`
    - **7a.** Numbers in groups inside Arabic text (`050 123 4567`, `10:30 - 11:00`) reverse their groups: put `&#x2066;`
-     before and `&#x2069;` after them (T44). `<small>` is removed; `<sub>`/`<sup>` make Arabic 12px (footnote marks only).
+     before and `&#x2069;` after them (T44). A date or number with hyphens (`2026-01-05`) does the same after an Arabic word. `<small>` is removed; `<sub>`/`<sup>` make Arabic 12px (footnote marks only).
    - **7b.** Writing: Arabic punctuation (، ؛ ؟), Modern Standard Arabic, headings and buttons as verbal nouns (التثبيت, not
      ثبّت), one digit system per page (the heritage style keeps Arabic-Indic for verse numbers, footnote marks and the Hijri
      date), product names in Latin letters. For each English term use the Arabic word in `docs/glossary.md` (graphics processors, memory, AI models,
@@ -75,7 +75,7 @@ from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests
     - **12c.** Justified Arabic paragraphs (both edges straight, like Word's Justify): `<div dir="rtl" align="justify">`
       (test T36). The browser widens spaces (no kashida); best for long paragraphs. Phone app not verified.
     - **12d.** Several pictures on one line start from the left on the website, even in the RTL div: put them in
-      `<p dir="rtl">`. Captions: a table row under the pictures, or `<br>` and the text in `<p align="center" dir="rtl">`,
+      `<p dir="rtl">`, with no blank line inside it. Captions: a table row under the pictures, or `<br>` and the text in `<p align="center" dir="rtl">`,
       never `<figure>` (removed). Text drawn in a picture: at least 1/30 of its width, or it can't be read on a phone. In an
       SVG: `direction="rtl"` on every `<text>`, and the font built into the file (T51).
 13. A chosen Arabic font or an Arabic alert title is only possible as a picture (rule 12), text in `alt`. An

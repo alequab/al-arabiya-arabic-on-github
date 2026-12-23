@@ -5,7 +5,7 @@
 شكرًا لاهتمامك. هذا الدليل يقوم على الاختبار، فكل قاعدة فيه جُرّبت على موقع GitHub، ونتائج تطبيق الهاتف من لقطات حقيقية أو من أداة تحاكيه.
 
 - **وجدت عرضًا خاطئًا؟** افتح مشكلة بالنموذج «عرض خاطئ»، واذكر الصفحة والمكان (الموقع أو التطبيق)، وأرفق لقطة شاشة إن استطعت.
-- **هل لديك طريقة أفضل؟** اكتب الحالة اختبارًا جديدًا في آخر &lrm;`tests/lab.md`&lrm; بالرقم التالي (مثل T51)، فيه الطريقة المعتادة والحل، ثم اربط القاعدة به في الدليلين.
+- **هل لديك طريقة أفضل؟** اكتب الحالة اختبارًا جديدًا في آخر &lrm;`tests/lab.md`&lrm; بالرقم التالي (مثل T52)، فيه الطريقة المعتادة والحل، ثم اربط القاعدة به في الدليلين.
 - **هل لديك كلمة عربية أصح لمصطلح؟** انظر [مسرد المصطلحات](docs/glossary.md) و[مسرد العتاد والذكاء الاصطناعي](docs/glossary-hardware.md)، ثم افتح مشكلة بالنموذج «مصطلح» واذكر الكلمة ومصدرها. وأكثر الكلمات حاجةً إلى رأيك ما كانت حاله «؟».
 - **هل تترجم صفحة؟** اتبع [خطوات الترجمة](docs/ar/translation.md).
 - **غيّرت قاعدة؟** غيّرها في الدليل العربي والإنجليزي معًا، وفي &lrm;`AGENTS.md`&lrm;، حتى لا تختلف النسخ.
@@ -37,7 +37,7 @@ come from real screenshots or from a tool that copies the app.
 
 - **Found something that renders wrong?** Open an issue with the "Wrong rendering" form: the page, where you saw it
   (website or app), and a screenshot if you can.
-- **Know a better way?** Add it as a new test at the end of `tests/lab.md` with the next number (T51, ...), showing the
+- **Know a better way?** Add it as a new test at the end of `tests/lab.md` with the next number (T52, ...), showing the
   usual way and the fix, then link the rule to it in both guides.
 - **Know a better Arabic word for a term?** See the [glossary](docs/glossary.md#glossary) and the [hardware and AI glossary](docs/glossary-hardware.md#hardware-and-ai-glossary), then open an issue with
   the "Term" form: the word and its source. The words marked ؟ need your opinion most.

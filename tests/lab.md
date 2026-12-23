@@ -855,7 +855,7 @@ Search (2026-11-27).
   marks), searching `المفتاح` or `المصباح` finds nothing; only the same spelling finds it. Code search the same:
   `الرّحمن` (with shadda) finds nothing where `الرحمن` is written. So keep tatweel and vowel marks out of titles and
   words people will search for.
-- ✔ Commit search finds an Arabic word in a commit title on the default branch (`جت`), also when the title is wrapped in RLI…PDI (`النقاشات`, 2026-12-01, found a few minutes after the push); it covers only
+- ✔ Commit search finds an Arabic word in a commit title on the default branch (`جت`), also when the title is wrapped in RLI…PDI (`النقاشات`, &#x2066;2026-12-01&#x2069;, found a few minutes after the push); it covers only
   that branch.
 
 ---
@@ -920,6 +920,9 @@ Ideas from two community plugins ([Dualkit](https://github.com/dualkit/dualkit),
 part in an isolate (`&#x2066;` … `&#x2069;`). Measured on github.com (2026-11-27):
 ✘ A phone number shows «4567 123 050» and the time range «11:00 - 10:30»; ✔ both right in B. ✔ `(React 18)` at
 the end of a line and `Gregorian:` read right without marks (the chat-app advice to avoid them does not apply here).
+✘ `2026-01-05` after an Arabic word shows «05-01-2026», and `050-123-4567` and `2026-01` reverse too, also in bold, code or a
+link; ✔ whole at the start of a paragraph, after a Latin word, `&lrm;` or `&rlm;`, in an isolate, and with slashes
+(`05/01/2026`) (T44 D measured on github.com, the bold, link and `&lrm;` cases on GitHub's HTML in a local page, 2026-12-23).
 ✘ `<small>` is removed; ⚠ `<sub>` and `<sup>` make Arabic 12px, against 16px around them (`<sup>` measured on T22, 2026-12-01).
 
 <div dir="rtl">
@@ -949,6 +952,20 @@ C ↓ small text
 <small>نص عربي صغير بالوسم small فيه نقاط وحركات: ثَبِّتْ، ظِلّ، قِشْر.</small>
 
 <sub>نص عربي بالوسم sub: ثَبِّتْ، ظِلّ، قِشْر.</sub>
+
+D ↓ hyphens: after an Arabic word, in code, after `GitHub`, in an isolate, with slashes
+
+<!-- check-arabic: off -->
+صدر الإصدار في 2026-01-05 مساءً، والهاتف 050-123-4567.
+
+صدر في `2026-01-05` مساءً.
+<!-- check-arabic: on -->
+
+صدر على GitHub 2026-01-05 مساءً.
+
+صدر الإصدار في &#x2066;2026-01-05&#x2069; مساءً.
+
+صدر الإصدار في 05/01/2026 مساءً.
 
 </div>
 
@@ -1188,11 +1205,29 @@ G ↓ `<figure dir="rtl">` with a caption
 H ↓ Arabic file name
 
 <img src="pictures/صورة.svg" alt="اكتب العربية على GitHub." width="200">
+
+I ↓ pictures in a row: `<p align="center">` with no `dir`, then Markdown after a blank line inside `<p dir="rtl">`, then a list
+
+<div dir="rtl">
+
+<p align="center"><img src="pictures/one.svg" alt="الأولى" width="140"> <img src="pictures/two.svg" alt="الثانية" width="140"></p>
+
+<p dir="rtl">
+
+![الأولى](pictures/one.svg) ![الثانية](pictures/two.svg)
+
+</p>
+
+- ![الأولى](pictures/one.svg) ![الثانية](pictures/two.svg)
+
+</div>
+
 <!-- check-arabic: on -->
 
 | What | Website | Phone app |
 |---|---|---|
 | Two pictures on one line in the RTL div (also as `![]()`, as links, or in `<div align="center" dir="rtl">`) | ✘ first picture on the left | ✔ first picture on the right (seen for the plain line) |
+| `<p align="center">` or `<h3>` with no `dir`, a list of pictures, or Markdown pictures after a blank line inside `<p dir="rtl">` (I above; `<h3>` on GitHub's HTML in a local page) | ✘ first picture on the left | not checked |
 | The same in `<p dir="rtl">` or `<p align="center" dir="rtl">`, or with `&rlm;` before the first picture, or each picture on its own line | ✔ first picture on the right | not checked |
 | SVG text with no `direction="rtl"`, placed at the right edge | ✘ runs out of the picture | ✘ the same |
 | SVG text that names Aldhabi | Aldhabi on a Windows PC that has it | another font |

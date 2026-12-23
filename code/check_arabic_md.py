@@ -56,10 +56,17 @@ LRI_END = re.compile("(&#x2066;|\\u2066)\\s*$", re.I)
 LRM_START = re.compile("^\\s*(&lrm;|\\u200e)", re.I)
 PDI_START = re.compile("^\\s*(&#x2069;|\\u2069)", re.I)
 LATIN_ACROSS = re.compile("[\\u0621-\\u064a]\\s+[A-Za-z][\\w.]*(?:\\s+[A-Za-z][\\w.]*)*(?:\\s*[·—–]\\s*|\\s+/\\s+)[A-Za-z]")   # IEC/ISO, I/O: no spaces, one Latin run
-# Number groups split by spaces or a spaced / long dash: 050 123 4567, 10:30 - 11:00. A hyphen with no spaces
-# (050-123-4567, 2026-11-27) keeps the number whole, so it is not matched.
+# Number groups split by spaces or a spaced / long dash: 050 123 4567, 10:30 - 11:00. Hyphens with no spaces
+# (050-123-4567, 2026-11-27) depend on the letter before them: reversed_numbers.
 _NUM = r"\d+(?:[-./,:]\d+)*"
 DIGIT_GROUPS = re.compile(r"(?<![\d.,:/-])" + _NUM + r"(?:(?:\s+[-–—]\s+|\s*[–—]\s*|\s+)" + _NUM + r")+")
+# 2026-01-05, 050-123-4567, 2026-01. Not 1-5 or 2025-2026: a range reads right either way.
+HYPHEN_NUMBER = re.compile(r"(?<![0-9A-Za-z_.:/-])(?:[0-9]+(?:-[0-9]+){2,}|[0-9]{4}-(?:0[1-9]|1[0-2]))(?![0-9-])")
+LTR_ELEMENT = re.compile(r"""<(\w+)\b[^>]*\bdir\s*=\s*["']?ltr[^>]*>.*?</\1\s*>""", re.I)
+IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)|<img\b[^>]*>", re.I)
+AUTO_DIR_TAG = re.compile(r"<(p|h[1-6])\b(?![^>]*\bdir\s*=)[^>]*>", re.I)       # GitHub adds dir="auto" to these
+LONE_TAG = re.compile(r"^ {0,3}<[^<>]+>\s*$")          # a tag alone on its line opens an HTML block: no <p> around it
+LINE_BREAK = re.compile(r"<br\b[^>]*>|(?: {2,}|\\)\n", re.I)
 SHORTCODE = re.compile(r":[a-z0-9_+-]+:")                  # :rocket: is drawn as an emoji
 ISOLATED = re.compile("(?:[\\u2066-\\u2068]|&#x206[678];).*?(?:\\u2069|&#x2069;)", re.I)
 THEMATIC_BREAK = re.compile(r"^\s*([-*_])(\s*\1){2,}\s*$")
@@ -132,6 +139,71 @@ def list_flipped_by(lines: list[str], n: int) -> bool:
             items.append(x)
     kind = next((k for k in map(first_strong, items) if k), None)
     return kind == "latin" and any(is_arabic_line(x) for x in items[1:])
+
+
+def reversed_numbers(line: str, above: str = "") -> list[str]:
+    """Hyphenated numbers (2026-01-05) that show their groups in reverse: those whose last letter before is Arabic.
+
+    After an Arabic letter the browser treats digits as Arabic numbers, and a hyphen no longer joins them. A Latin letter,
+    &lrm; or &rlm; in between, an isolate, or the start of the paragraph keeps the number whole. `above` is the line
+    before, when this one goes on from it.
+    """
+    s = CODE_SPAN.sub(lambda m: re.sub(r"[&<>\[\]!|]", ".", m.group(1)), above + " " + line if above else line)
+    s = LTR_ELEMENT.sub(" ", ISOLATED.sub(" ", s))
+    s = re.sub(r"\]\([^)]*\)", "]", IMAGE.sub(" ", s))
+    s = re.sub(r"<br\b[^>]*>|</?(?:p|td|th|li|h[1-6]|div)\b[^>]*>", "\n", s, flags=re.I)   # each starts afresh
+    s = re.sub(r"<[^>]*>", "", s)
+    s = re.sub(r"&rlm;|&#x200f;|&#8207;", "\u200f", s, flags=re.I)
+    s = re.sub(r"&lrm;|&#x200e;|&#8206;", "\u200e", s, flags=re.I)
+    s = re.sub(r"&#?\w+;", " ", s)
+    if TABLE_ROW.match(line):
+        s = s.replace("|", "\n")
+    found = []
+    for part in s.split("\n"):
+        for m in HYPHEN_NUMBER.finditer(part):
+            last = next((c for c in reversed(part[:m.start()])
+                         if ARABIC_LETTER.match(c) or LATIN_LETTER.match(c) or c in "\u200e\u200f"), "")
+            if last and ARABIC_LETTER.match(last):
+                found.append(m.group(0))
+    return found[len(reversed_numbers(above)):] if above else found
+
+
+def is_picture_row(block: str) -> bool:
+    """Two pictures or more on one line, in a paragraph with no letters: dir="auto" then means left to right."""
+    return (first_strong(block.replace("\n", " ")) is None
+            and any(len(IMAGE.findall(row)) > 1 for row in LINE_BREAK.split(block)))
+
+
+def picture_row_at(lines: list[str], n: int, in_html: bool) -> bool:
+    """True when a row of pictures without a direction starts on line n (1-based), which is inside the RTL div."""
+    line = lines[n - 1]
+    rest = []
+    for x in lines[n - 1:]:
+        if not x.strip():
+            break
+        rest.append(x)
+    if in_html:                                          # <p align="center"><img> <img></p>
+        for m in AUTO_DIR_TAG.finditer(CODE_SPAN.sub("", line)):
+            block = "\n".join([CODE_SPAN.sub("", line)[m.end():]] + rest[1:])
+            if is_picture_row(re.split(rf"</{m.group(1)}\s*>", block, maxsplit=1, flags=re.I)[0]):
+                return True
+        return False
+    above = lines[n - 2] if n >= 2 else ""
+    if above.strip() and not re.match(r"\s*#", above) and not above.rstrip().endswith("-->"):
+        return False                                     # not the first line of the paragraph
+    if LIST_ITEM.match(line):                            # one direction for the whole list
+        items = re.split(r"\n(?=\s*(?:[-*+]|\d+[.)])\s)", CODE_SPAN.sub("", "\n".join(rest)))
+        return (all(first_strong(LEADING_MARKUP.sub("", x, count=1)) is None for x in "\n".join(items).split("\n"))
+                and any(map(is_picture_row, items)))
+    if LONE_TAG.match(line) or TABLE_ROW.match(line) or QUOTE.match(line):
+        return False
+    if re.match(r"\s*#", line):
+        rest = rest[:1]
+    for k, x in enumerate(rest[1:], 1):
+        if HTML_BLOCK.match(x) or LIST_ITEM.match(x) or QUOTE.match(x) or FENCE.match(x) or re.match(r"\s*#", x):
+            rest = rest[:k]
+            break
+    return is_picture_row(CODE_SPAN.sub("", "\n".join(rest)))
 
 
 def check_text(path: str, lines: list[str]):
@@ -279,6 +351,9 @@ def check_text(path: str, lines: list[str]):
         if in_rtl and list_flipped_by(lines, n):
             add(n, "WARN", "list-starts-ltr", "a list takes its direction from its first item, and this one starts with "
                 "a Latin word, so the Arabic items turn left to right too: start it with Arabic or &rlm;")
+        if in_rtl and picture_row_at(lines, n, bool(html_block)):
+            add(n, "WARN", "picture-row-ltr", "pictures on one line start from the left on the website, even in the RTL "
+                "div: put them in <p dir=\"rtl\">...</p>, with no blank line inside it")
         if PICTURE.search(text):
             add(n, "WARN", "phone-picture", "the GitHub phone app does not load <picture> or #gh-*-mode-only "
                 "pictures: use one plain <img> that reads on dark and light")
@@ -292,6 +367,15 @@ def check_text(path: str, lines: list[str]):
                 add(n, "WARN", "align-right", "align=\"right\" only moves Arabic to the right; the phone app keeps "
                     "it left to right and scrambles it: use dir=\"rtl\"")
                 break
+
+        # A line that goes on from the line above is part of the same paragraph: its first letter does not decide.
+        prev = lines[n - 2] if n >= 2 else ""
+        continues = (bool(prev.strip()) and not LIST_ITEM.match(line)
+                     and not re.match(r"\s*(#|\||<|>|```|~~~)", prev) and not THEMATIC_BREAK.match(prev)
+                     and not re.match(r"\s*(#|\||>|```|~~~)", line))
+        for number in reversed_numbers(line, prev if continues else ""):
+            add(n, "WARN", "hyphen-number-rtl", f"«{number}» after an Arabic word shows its groups in reverse order: "
+                "put &#x2066; before it and &#x2069; after it")
 
         if not has_ar:
             continue
@@ -376,11 +460,6 @@ def check_text(path: str, lines: list[str]):
         if MATH_INLINE.search(text) or "$$" in text:
             add(n, "INFO", "math-phone", "math is not drawn in the GitHub phone app")
 
-        # A line that goes on from the line above is part of the same paragraph: its first letter does not decide.
-        prev = lines[n - 2] if n >= 2 else ""
-        continues = (bool(prev.strip()) and not LIST_ITEM.match(line)
-                     and not re.match(r"\s*(#|\||<|>|```|~~~)", prev) and not THEMATIC_BREAK.match(prev)
-                     and not re.match(r"\s*(#|\||>|```|~~~)", line))
         stripped = LEADING_MARKUP.sub("", line, count=1)
         if re.match("^(&rlm;|\\u200f)\\$", stripped, re.I) and MATH_INLINE.match(stripped, stripped.index("$")):
             add(n, "ERROR", "rlm-math", "write &rlm; then a space before the math: &rlm;$ stops the math from rendering")

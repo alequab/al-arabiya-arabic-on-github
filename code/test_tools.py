@@ -181,10 +181,43 @@ class Checker(unittest.TestCase):
         self.assertIn((3, "digit-groups-rtl"), rules(div.format("الدوام من 10:30 - 11:00 صباحًا.")))
         self.assertEqual(rules(div.format("اتصل على &#x2066;050 123 4567&#x2069; الآن.")), [])
         self.assertEqual(rules(div.format("الإصدار 1.2.0 في عام 2026.")), [])   # single numbers are fine
-        self.assertEqual(rules(div.format("التاريخ 2026-11-27 والهاتف 050-123-4567.")), [])  # hyphens keep it whole
         found = [m for _, _, _, r, m in check_text("t", div.format("الرقم 050 123 4567 هنا").split("\n"))
                  if r == "digit-groups-rtl"]
         self.assertIn("050 123 4567", found[0])                                    # the whole number
+
+    def test_hyphen_numbers(self):
+        """Each case measured in the browser, on GitHub's own HTML (2026-12-23)."""
+        def hits(md):
+            return [r for _, r in rules('<div dir="rtl">\n\n' + md + "\n\n</div>") if r == "hyphen-number-rtl"]
+        for md in ("صدر في 2026-01-05 اليوم", "الهاتف 050-123-4567 اليوم", "صدر في 2026-01 اليوم",
+                   "صدر في **2026-01-05** اليوم", "صدر في `2026-01-05` اليوم", "صدر في [2026-01-05](https://x.com)",
+                   "- صدر في 2026-01-05", "| صدر 2026-01-05 | GitHub |", "صدر اليوم\n2026-01-05 هنا"):
+            self.assertEqual(hits(md), ["hyphen-number-rtl"], md)
+        for md in ("2026-01-05 صدر اليوم", "صدر في &rlm;2026-01-05 اليوم", "صدر في &lrm;2026-01-05&lrm; اليوم",
+                   "صدر في &#x2066;2026-01-05&#x2069; اليوم", "صدر إصدار GitHub 2026-01-05 اليوم",
+                   "صدر في 05/01/2026 اليوم", "صدر اليوم<br>2026-01-05 هنا", "| صدر | 2026-01-05 |",
+                   'صدر في <span dir="ltr">2026-01-05</span> اليوم', "الصفحات 1-5 من عام 2025-2026",
+                   "صدر [هنا](https://x.com/2026-01-05)"):
+            self.assertEqual(hits(md), [], md)
+        self.assertEqual(rules("صدر 2026-01-05 مع\nGitHub 2026-01-05"), [(1, "hyphen-number-rtl")])   # once, on its line
+        self.assertIn((1, "hyphen-number-rtl"), rules("English الاسم 2026-01-05 text"))   # left-to-right lines too
+
+    def test_picture_rows(self):
+        """Each case measured in the browser, on GitHub's own HTML (2026-12-23)."""
+        def hits(md):
+            return [r for _, r in rules('<div dir="rtl">\n\n' + md + "\n\n</div>") if r == "picture-row-ltr"]
+        a, b = '<img src="1.svg" alt="أ">', '<img src="2.svg" alt="ب">'
+        for md in ("![أ](1.svg) ![ب](2.svg)", "[![أ](1.svg)](x) [![ب](2.svg)](y)", f"{a} {b}",
+                   f'<p align="center">{a} {b}</p>', f'<p align="center">\n{a}\n{b}\n</p>', f"<h3>{a} {b}</h3>",
+                   f'<a href="x">{a}</a> <a href="y">{b}</a>', '<p dir="rtl">\n\n![أ](1.svg) ![ب](2.svg)\n\n</p>',
+                   "![أ](1.svg)\n![ب](2.svg)", "- ![أ](1.svg) ![ب](2.svg)", f"- {a}\n- {a} {b}"):
+            self.assertEqual(hits(md), ["picture-row-ltr"], md)
+        for md in (f'<p dir="rtl">{a} {b}</p>', f'<p align="center" dir="rtl">\n{a} {b}\n</p>', f"{a}\n{b}", a,
+                   f"{a}<br>{b}", "&rlm;![أ](1.svg) ![ب](2.svg)", f'<div align="center">\n{a} {b}\n</div>',
+                   f"| {a} {b} | نص |", f"{a}\n\n{b}", f"صورتان {a} {b}",
+                   f"- {a} {b}\n- نص", f"- {a}\n- {b}"):
+            self.assertEqual(hits(md), [], md)
+        self.assertEqual(rules(f"{a} {b}"), [])                                      # outside the RTL div: English
 
     def test_latin_across_separator(self):
         self.assertIn((1, "latin-across-separator"), rules('<h4 dir="rtl">العربية على GitHub · Arabic on GitHub</h4>'))

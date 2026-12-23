@@ -13,7 +13,7 @@
 //
 // A block counts as Arabic when its own text (not inline code) has more Arabic than Latin letters. Findings:
 // Arabic running left to right, Arabic lists with bullets on the left, code running right to left, pictures that
-// failed or that the app won't show, math / Mermaid the app won't draw, alerts left as raw [!NOTE] text, and links to
+// failed or that the app won't show, picture rows and hyphenated numbers (2026-01-05) in reverse order, math / Mermaid the app won't draw, alerts left as raw [!NOTE] text, and links to
 // headings that don't exist. Phone mode only: centered or right-aligned lines mixing Arabic and Latin with no
 // direction, and Arabic task lists.
 function auditArabic(mode) {
@@ -75,6 +75,34 @@ function auditArabic(mode) {
                /center|right/.test(s.textAlign))   // align="center" computes as -webkit-center
         add("centered line mixing Arabic and Latin, no direction in the phone app", e, own);
     });
+    // Two pictures on one line, with no letters, in a right-to-left section: the first must be on the right.
+    const holder = "p, li, h1, h2, h3, h4, h5, h6, td, th, div";
+    art.querySelectorAll(holder).forEach((e) => {
+      if (getComputedStyle(e).direction === "rtl" || !e.closest('[dir="rtl"]') || /\p{L}/u.test(ownText(e))) return;
+      const pics = [...e.querySelectorAll("img")].filter((i) => i.closest(holder) === e);
+      const wrong = pics.find((x, i) => {
+        if (!i) return false;
+        const a = pics[i - 1].getBoundingClientRect(), b = x.getBoundingClientRect();
+        return a.top < b.bottom && b.top < a.bottom && a.left < b.left;
+      });
+      if (wrong) add("pictures in a row start from the left", e, pics.map((i) => i.alt).join(" | "));
+    });
+    // 2026-01-05 after an Arabic word: its first group must be left of its last one.
+    const texts = document.createTreeWalker(art, NodeFilter.SHOW_TEXT);
+    for (let t; (t = texts.nextNode()); ) {
+      if (t.parentElement.closest("pre")) continue;
+      for (const m of t.data.matchAll(/(?<![\w.:\/-])(?:[0-9]+(?:-[0-9]+){2,}|[0-9]{4}-(?:0[1-9]|1[0-2]))(?![0-9-])/g)) {
+        const at = (from, to) => {
+          const r = document.createRange();
+          r.setStart(t, m.index + from);
+          r.setEnd(t, m.index + to);
+          return r.getBoundingClientRect();
+        };
+        const first = at(0, m[0].indexOf("-")), last = at(m[0].lastIndexOf("-") + 1, m[0].length);
+        if (first.top < last.bottom && last.top < first.bottom && first.left > last.left)
+          add("number with hyphens in reverse order", t.parentElement, m[0]);
+      }
+    }
     art.querySelectorAll("ul, ol").forEach((l) => {
       const items = [...l.children].filter((x) => x.matches("li"));
       if (items.length && items.every((x) => isArabic(x.textContent)) && getComputedStyle(l).direction === "ltr")
