@@ -99,6 +99,8 @@ Fields like the About text and titles take no HTML entities: the real characters
 
 ### The writing itself
 
+To translate a whole page, follow the [translation steps](translation.md).
+
 These don't change how GitHub draws the page; they make the Arabic read well (adapted from the bilingual-copy skill of
 [Dualkit](https://github.com/dualkit/dualkit), MIT License, Copyright (c) Sam Santos).
 - Arabic punctuation: `،` `؛` `؟`. The full stop is the same in both languages.

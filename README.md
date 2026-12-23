@@ -25,6 +25,7 @@
 | ما تريده | أين تجده |
 |---|---|
 | كتابة ملف تمهيدي جديد بالعربية والإنجليزية | [القالب الجاهز](templates/README.ar-en.md) |
+| ترجمة ملف تمهيدي إلى العربية | [خطوات الترجمة](docs/ar/translation.md) |
 | إصلاح صفحة عربية يختل عرضها | [أداة الفحص](#الأدوات)، ثم [الدليل الكامل](docs/ar/guide.md) |
 | فحص كل طلب سحب في مستودعك آليًّا | [إجراء GitHub](#الفحص-في-كل-طلب-سحب) |
 | أن تكتب أداة الذكاء الاصطناعي عربية تظهر صحيحة | ملف القواعد [AGENTS.md](AGENTS.md)، والفهرس [llms.txt](llms.txt) |
@@ -127,7 +128,7 @@ python code/check_arabic_md.py PATH/TO/README.md
 
 | الأداة | عملها |
 |---|---|
-| [`code/check_arabic_md.py`](code/check_arabic_md.py) | تفحص ملفات Markdown. والخطأ المقصود يوضع بين &lrm;`<!-- check-arabic: off -->`&lrm; و&lrm;`<!-- check-arabic: on -->`&lrm; فلا تُبلّغ عنه |
+| [`code/check_arabic_md.py`](code/check_arabic_md.py) | تفحص ملفات Markdown. والخطأ المقصود يوضع بين &lrm;`<!-- check-arabic: off -->`&lrm; و&lrm;`<!-- check-arabic: on -->`&lrm; فلا تُبلّغ عنه. ومع &lrm;`--words`&lrm; تنصح أيضًا بكلمة المسرد بدل غيرها |
 | [`code/page_audit.js`](code/page_audit.js) | تفحص صفحة على github.com كما يعرضها الموقع وكما يعرضها تطبيق الهاتف. تُلصق في وحدة التحكم في المتصفح، ثم يُشغَّل &lrm;`auditArabic("web")`&lrm; ثم &lrm;`auditArabic("phone")`&lrm; |
 | [`code/arabic_text.py`](code/arabic_text.py) | تضع العلامات الخفية في [وصف المستودع والعناوين ورسائل الإيداعات](docs/ar/guide.md#7-الحقول-خارج-markdown-الوصف-والعناوين-والتصنيفات-والإصدارات) |
 | [`code/arabic_cards.py`](code/arabic_cards.py) | ترسم من اليمين إلى اليسار: شارة، وبطاقة إحصاءات، ورسم نشاط، وبطاقة اقتباس، ورأس تنبيه بعنوان عربي |
@@ -158,7 +159,7 @@ jobs:
 
 <div dir="rtl">
 
-إن حذفت &lrm;`paths`&lrm; فحص كل ملفات &lrm;`.md`&lrm; في المستودع. ويفشل الفحص عند أي خطأ (ERROR) أو تحذير (WARN).
+إن حذفت &lrm;`paths`&lrm; فحص كل ملفات &lrm;`.md`&lrm; في المستودع. ويفشل الفحص عند أي خطأ (ERROR) أو تحذير (WARN). وإن أضفت &lrm;`words: true`&lrm; تحت &lrm;`paths`&lrm; نصحك أيضًا بكلمات المسرد، ولا يفشل الفحص بسببها.
 
 [↑ إلى الأعلى](#top)
 
@@ -192,6 +193,7 @@ results come from real screenshots where marked, otherwise from a tool that copi
 | What you want | Where it is |
 |---|---|
 | Write a new README in Arabic and English | [Ready template](templates/README.ar-en.md) |
+| Translate a README into Arabic | [Translation steps](docs/en/translation.md) |
 | Fix an Arabic page that shows wrong | [The checker](#tools), then the [full guide](docs/en/guide.md) |
 | Check every pull request in your repo automatically | [GitHub Action](#check-every-pull-request) |
 | Have your AI tool write Arabic that shows right | The rules file [AGENTS.md](AGENTS.md) and the index [llms.txt](llms.txt) |
@@ -307,7 +309,7 @@ python code/check_arabic_md.py PATH/TO/README.md
 
 | Tool | What it does |
 |---|---|
-| [`code/check_arabic_md.py`](code/check_arabic_md.py) | Checks Markdown files. Put a deliberate mistake between `<!-- check-arabic: off -->` and `<!-- check-arabic: on -->`, and it is not reported |
+| [`code/check_arabic_md.py`](code/check_arabic_md.py) | Checks Markdown files. Put a deliberate mistake between `<!-- check-arabic: off -->` and `<!-- check-arabic: on -->`, and it is not reported. With `--words` it also advises on words the glossary replaced |
 | [`code/page_audit.js`](code/page_audit.js) | Checks a github.com page as the website shows it and as the phone app shows it. Paste it into the browser console, then run `auditArabic("web")` and `auditArabic("phone")` |
 | [`code/arabic_text.py`](code/arabic_text.py) | Puts the invisible marks in the [About text, titles and commit messages](docs/en/guide.md#7-fields-outside-markdown-about-titles-labels-releases) |
 | [`code/arabic_cards.py`](code/arabic_cards.py) | Draws right to left: a badge, a stats card, an activity graph, a quote card and an alert head with an Arabic title |
@@ -335,7 +337,8 @@ jobs:
           paths: README.md docs
 ```
 
-Without `paths` it checks every `.md` file in the repo. The check fails on any ERROR or WARN.
+Without `paths` it checks every `.md` file in the repo. The check fails on any ERROR or WARN. Add `words: true` under
+`paths` to also get advice on glossary words, which never fails the check.
 
 [↑ Back to top](#top)
 

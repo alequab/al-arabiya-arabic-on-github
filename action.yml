@@ -7,14 +7,19 @@ inputs:
   paths:
     description: Files and folders to check, separated by spaces or new lines. Folders are searched for *.md. A name with a space in it does not work.
     default: "."
+  words:
+    description: Set to true to also advise on Arabic words that this repo's glossary replaced. Advice never fails the check.
+    default: "false"
 runs:
   using: composite
   steps:
     - shell: bash
       env:
         PATHS: ${{ inputs.paths }}
+        WORDS: ${{ inputs.words }}
         CHECKER: ${{ github.action_path }}/code/check_arabic_md.py
       run: |
         set -f    # no wildcards: $PATHS is split into words and nothing else
         python=$(command -v python3 || command -v python)
-        "$python" "$CHECKER" --github --no-info -- $PATHS
+        words=; [ "$WORDS" = true ] && words=--words
+        "$python" "$CHECKER" --github --no-info $words -- $PATHS

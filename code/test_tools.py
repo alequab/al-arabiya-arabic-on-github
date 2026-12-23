@@ -1,7 +1,10 @@
 """Tests for the tools in code/ (the picture tools offline, without fonts):  python code/test_tools.py"""
+import contextlib
+import io
 import pathlib
 import re
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -9,7 +12,7 @@ import arabic_cards  # noqa: E402
 import arabic_text  # noqa: E402
 import ornaments  # noqa: E402
 import typing_svg  # noqa: E402
-from check_arabic_md import check_text, first_strong, github_command  # noqa: E402
+from check_arabic_md import GLOSSARY, check_text, check_words, first_strong, github_command, load_words, main  # noqa: E402
 
 
 def rules(md: str, outside: bool = False):
@@ -212,6 +215,31 @@ class Checker(unittest.TestCase):
         self.assertEqual(rules("<td><pre>\n# comment\n</pre></td>"), [])
         self.assertEqual(rules("```html\n</div>\n## x\n```"), [])
         self.assertEqual(rules('<div dir="rtl">\n**نص**\n</div>'), [(1, "div-blank-line")])   # reported once
+
+    def test_words(self):
+        words = load_words(GLOSSARY)
+
+        def hits(md):
+            return [(n, m.split("»")[0][1:]) for _, n, _, _, m in check_words("t.md", md.split("\n"), words)]
+        self.assertEqual(hits("اكتب الكود هنا"), [(1, "الكود")])
+        self.assertEqual(hits("نص\nثم بالكُود وللكود"), [(2, "الكود")])                 # prefixes, vowel marks, one per line
+        self.assertEqual(hits("## التنصيب"), [(1, "التنصيب")])
+        for fine in ("اكتب الشيفرة هنا", "«الكود» كلمة أخرى", "`الكود`", "[رابط](الكود.md)", "```\nالكود\n```",
+                     "<!-- check-arabic: off -->\nالكود\n<!-- check-arabic: on -->", "الأكواب",
+                     "الحفظ في مجلد", "طلب السحب"):
+            self.assertEqual(hits(fine), [], fine)
+        self.assertFalse({"الترقيع", "الحفظ"} & {w for _, w, _, _ in words})      # not marked replaced; everyday word
+
+    def test_words_do_not_fail(self):
+        with tempfile.TemporaryDirectory(dir=pathlib.Path(__file__).parent) as d:
+            f = pathlib.Path(d, "x.md")
+            f.write_text('<div dir="rtl">\n\nاكتب الكود هنا\n\n</div>\n', encoding="utf-8")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(main(["--words", "--github", "--no-info", str(f)]), 0)
+                self.assertEqual(main([str(f)]), 0)
+        self.assertEqual(out.getvalue().count("WORD glossary-word"), 1)
+        self.assertIn("::notice file=", out.getvalue())
 
     def test_github_command(self):
         self.assertEqual(github_command("a,b/x.md", 3, "WARN", "quote", "50% of\nit: x"),

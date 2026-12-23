@@ -49,6 +49,10 @@ from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests
      ثبّت), one digit system per page (the heritage style keeps Arabic-Indic for verse numbers, footnote marks and the Hijri
      date), product names in Latin letters. For each English term use the Arabic word in `docs/glossary.md` (graphics processors, memory, AI models,
      tokens and agents: `docs/glossary-hardware.md`).
+   - **7c.** Translating into Arabic: before you write, list the terms and take each Arabic word from the two glossaries.
+     A term that is missing or marked ؟: say which word you chose and why, don't pass it off as the glossary's. Keep every
+     condition, number, example and strength ("never" is not "avoid"). Afterwards run the checker with `--words`, then have a
+     fresh reader compare the two texts with the prompt in `docs/en/translation.md`, and check its findings yourself.
 8. Keep Arabic out of code spans and code blocks (the monospace font renders it thin and spaced).
    - **8a.** In Arabic text,
      inline code that starts or ends with a symbol (`&rlm;`, `<br>`, `[^1]`) gets `&lrm;` before and after it; code mixing

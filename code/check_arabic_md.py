@@ -3,12 +3,14 @@
 Usage:
   python check_arabic_md.py README.md docs            (files and folders; folders are searched for *.md)
   python check_arabic_md.py --no-info README.md
+  python check_arabic_md.py --words README.md         (also advise on words: docs/glossary.md has another one)
   python check_arabic_md.py --github README.md        (in GitHub Actions: also marks each line; action.yml uses it)
 
 Prints one line per finding:  path:line: LEVEL rule-id: message
   ERROR  breaks the rendering on github.com
   WARN   renders, but reads wrong or breaks in the phone app
   INFO   worth knowing (things the phone app does not draw)
+  WORD   only with --words: the glossary chose another word. Advice, so it does not change the exit code
 Exit code 1 when there is any ERROR or WARN, else 0.
 
 The checks are line-based and simple; they do not parse Markdown fully. Fenced code blocks and inline code are skipped.
@@ -393,6 +395,52 @@ def check_text(path: str, lines: list[str]):
     return [f for f in findings if f[1] not in muted]
 
 
+MARKS = re.compile("[\\u064b-\\u0652\\u0670\\u0640]|&[rl]rm;|[\\u200e\\u200f]")    # vowel marks, tatweel, direction marks
+AR = "\\u0621-\\u064a"
+GLOSSARY = pathlib.Path(__file__).resolve().parent.parent / "docs" / "glossary.md"
+
+# Other words that are also everyday Arabic (saving, a quality, a report...): a line can't tell which sense is meant.
+ORDINARY = set("الحفظ التضمين الالتزام البلاغ المسألة القضية الصفة السمة".split())
+
+
+def load_words(path) -> list:
+    """(pattern, word, chosen word, English term) for the other words of the glossary's rows marked \u270e."""
+    rows, chosen = [], set()
+    for line in pathlib.Path(path).read_text(encoding="utf-8-sig").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if not line.startswith("|") or len(cells) != 6:
+            continue
+        chosen.update(MARKS.sub("", w).strip() for w in cells[1].split("/"))
+        if cells[5] == "\u270e":
+            others = MARKS.sub("", re.sub(r"\([^)]*\)", "", re.sub(r"\]\([^)]*\)", "]", cells[3])))
+            rows += [(w.strip(), cells[1], cells[0]) for w in others.split("\u060c") if ARABIC_LETTER.search(w)]
+    out = []
+    for word, use, term in rows:
+        if word not in chosen and word not in ORDINARY:      # chosen: also the right word for another term
+            core = re.escape(re.sub("^\\u0627\\u0644", "", word))
+            out.append((re.compile(f"(?<![{AR}])[\\u0648\\u0641]?[\\u0628\\u0643]?(?:\\u0627\\u0644|\\u0644\\u0644|\\u0644)?{core}(?![{AR}])"),
+                        word, use, term))
+    return out
+
+
+def check_words(path: str, lines: list[str], words: list):
+    """Words the glossary replaced. Code, links' addresses and words between \u00ab\u00bb (words under discussion) are skipped."""
+    findings, fence, mute = [], "", False
+    for n, line in enumerate(lines, 1):
+        m = MUTE.search(line)
+        if m:
+            mute = m.group(1).lower() == "off"
+        f = FENCE.match(line)
+        if f and (not fence or f.group(1).startswith(fence)):
+            fence = "" if fence else f.group(1)
+        elif not fence and not mute:
+            text = re.sub(r"`[^`]*`|\]\([^)]*\)|<[^>]*>|\u00ab[^\u00bb]*\u00bb", " ", line)
+            text = MARKS.sub("", text)
+            findings += [(path, n, "WORD", "glossary-word", f"\u00ab{word}\u00bb: for {term} the glossary has \u00ab{use}\u00bb")
+                         for rx, word, use, term in words if rx.search(text)]
+    return findings
+
+
 def files_from(args):
     for a in args:
         p = pathlib.Path(a)
@@ -418,7 +466,10 @@ def main(argv=None) -> int:
     ap.add_argument("paths", nargs="+")
     ap.add_argument("--no-info", action="store_true", help="hide INFO lines")
     ap.add_argument("--github", action="store_true", help="also print GitHub Actions commands that mark each line")
+    ap.add_argument("--words", action="store_true", help="also advise on words the glossary replaced")
+    ap.add_argument("--glossary", default=GLOSSARY, help="glossary for --words (default: this repo's docs/glossary.md)")
     args = ap.parse_args(argv)
+    words = load_words(args.glossary) if args.words else []
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     bad = 0
@@ -429,10 +480,10 @@ def main(argv=None) -> int:
             print(f"{f}: ERROR cannot read: {e}", file=sys.stderr)
             bad += 1
             continue
-        for path, n, level, rule, msg in check_text(str(f), lines):
+        for path, n, level, rule, msg in check_text(str(f), lines) + check_words(str(f), lines, words):
             if level == "INFO" and args.no_info:
                 continue
-            bad += level != "INFO"
+            bad += level in ("ERROR", "WARN")
             print(f"{path}:{n}: {level} {rule}: {msg}")
             if args.github:
                 print(github_command(f.as_posix(), n, level, rule, msg))
