@@ -66,7 +66,8 @@ from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests
      inline code that starts or ends with a symbol (`&rlm;`, `<br>`, `[^1]`) gets `&lrm;` before and after it; code mixing
      Arabic and Latin letters gets `&#x2066;` before and `&#x2069;` after. Attribute text (`align="left"`) always in code.
    - **8b.** A Latin term with a symbol at its edge, outside code (`C++`, `C#`, `Python 3.10+`, `.NET`, `--help`), gets `&lrm;`
-     on the symbol's side (`C++&lrm;`, `&lrm;.NET`), also in table cells, or it shows as `++C` and `NET.` (T52).
+     on the symbol's side (`C++&lrm;`, `&lrm;.NET`), also in table cells, or it shows as `++C` and `NET.` (T52). In titles, the
+     About text and commit messages it is the real character U+200E: `code/arabic_text.py` puts it there.
 9. For bigger text without a rule line use `<h3>`; `#`, `##`, `<h1>`, `<h2>` get a line.
 10. Math, colour through math (`$\color{..}\text{..}$`) and Mermaid render on github.com but not in the phone app.
     Mermaid: use `flowchart RL` for Arabic flows.

@@ -67,7 +67,7 @@ A ↓ <img src="https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8
 
 ### S5
 
-Stats cards in Arabic (locale=ar). A: streak stats (has real right-to-left support). B: GitHub stats (Extended). C: `code/arabic_cards.py stats` (still picture of this repo owner's numbers, 2026-11-27).
+Stats cards in Arabic (locale=ar). A: streak stats (has real right-to-left support). B: GitHub stats (Extended). C: `code/arabic_cards.py stats` (still picture of this repo owner's numbers, 2026-12-24).
 
 A ↓
 

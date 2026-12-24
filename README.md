@@ -98,15 +98,16 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 ### الخلاصة
 
 1. السطر العربي يقف على اليمين وحده، لأن GitHub يأخذ اتجاه كل فقرة من أول حرف فيها.
-2. إن بدأ السطر العربي بكلمة لاتينية فابدأه بالعلامة &lrm;`&rlm;`&lrm;.
+2. إن بدأ السطر العربي بكلمة لاتينية أو بعلم دولة أو برمز تعبيري مصنوع من حروف (مثل 🆕) فابدأه بالعلامة &lrm;`&rlm;`&lrm;.
 3. ضع القسم العربي داخل &lrm;`<div dir="rtl">`&lrm;، فتطبيق الهاتف والجداول وملاحظات الإصدار تحتاجه، واترك سطرًا فارغًا بعد وسم الفتح وبعد وسم الإغلاق.
 4. أغلق وسم الاتجاه قبل كتل الشيفرة وقبل تنبيهات GitHub، ثم افتحه بعدها.
 5. تجنّب في العربية: الاقتباس &lrm;`>`&lrm;، وحواشي GitHub &lrm;`[^1]`&lrm;، والمائل، وقوائم المهام.
 6. وصف المستودع والعناوين حقول من اليسار إلى اليمين، فضعها بين علامتي RLI وPDI، والعنوان ذو اللغتين يوضع كله بينهما كالوصف، فيظهر النص العربي على اليمين (الأداة &lrm;`code/arabic_text.py`&lrm; تفعل ذلك).
 7. أسماء المستودعات والمواضيع بالإنجليزية، ووسم الإصدار (tag) العربي كلمة عربية مع أرقام مغربية (123).
 8. اكتب النص كاملًا في الوصف البديل لكل صورة، وانظر إلى صفحتك في تطبيق الهاتف أيضًا.
-9. القائمة تأخذ اتجاهها من بندها الأول، فابدأه بالعربية أو بالعلامة &lrm;`&rlm;`&lrm;.
+9. القائمة تأخذ اتجاهها من بندها الأول، فابدأه بالعربية أو بالعلامة &lrm;`&rlm;`&lrm;، ولا تترك فيها سطرًا فارغًا.
 10. عنوان التنبيه العربي لا يكون إلا صورة، والنص تحتها نص حقيقي.
+11. المصطلح اللاتيني الذي يبدأ أو ينتهي برمز، مثل &lrm;`C++`&lrm; و&lrm;`Python 3.10+`&lrm;، ينتقل رمزه إلى الجهة الأخرى. فضع &lrm;`&lrm;`&lrm; في جهة الرمز.
 
 سبب كل قاعدة ومثالها في [الدليل الكامل](docs/ar/guide.md).
 
@@ -283,7 +284,7 @@ More live examples: [an Arabic title for an alert](docs/en/heritage.md#copy-past
 ### Summary
 
 1. An Arabic line sits on the right by itself: GitHub takes each paragraph's direction from its first letter.
-2. If an Arabic line starts with a Latin word, start it with `&rlm;`.
+2. If an Arabic line starts with a Latin word, a country flag or an emoji made of letters (such as 🆕), start it with `&rlm;`.
 3. Put the Arabic section in `<div dir="rtl">` (the phone app, tables and release notes need it), with a blank line after the
    opening tag and after the closing one.
 4. Close that div before code blocks and GitHub alerts, and reopen it after.
@@ -292,8 +293,10 @@ More live examples: [an Arabic title for an alert](docs/en/heritage.md#copy-past
    text, so the Arabic shows on the right (`code/arabic_text.py` does it).
 7. Repo names and topics in English; an Arabic tag is an Arabic word with Western digits.
 8. Put the full text in every picture's alt text, and look at your page in the phone app too.
-9. A list takes its direction from its first item: start it with Arabic or `&rlm;`.
+9. A list takes its direction from its first item: start it with Arabic or `&rlm;`, and leave no blank line in the list.
 10. An Arabic alert title is only possible as a picture; the text under it stays real text.
+11. A Latin term that starts or ends with a symbol, such as `C++` or `Python 3.10+`, loses the symbol to the other side. Put
+    `&lrm;` on the symbol's side.
 
 The [full guide](docs/en/guide.md) has the reason and an example for each rule.
 

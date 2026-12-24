@@ -40,10 +40,11 @@ outside it. If a rule is not clear, see the [guide](guide.md).
 ## 4. Check the direction and the words
 
 ```powershell
-python code/check_arabic_md.py --words README.md
+python code/check_arabic_md.py --fix --words PATH/TO/README.md
 ```
 
-- Fix every `ERROR` and `WARN`: GitHub shows those lines wrong.
+- `--fix` repairs most of the direction problems in the file itself. Then fix every `ERROR` and `WARN` that is left: GitHub
+  shows those lines wrong.
 - Read every `WORD`: the glossary chose another word. This is advice, so keep your word if you mean something else.
 
 The word check knows only the words that the glossary marks ✎, in their usual form. It does not find a wrong word that is

@@ -13,6 +13,8 @@ Titles: RLI + title + PDI. A bilingual "Arabic · English" title is wrapped whol
 Commit messages: every line with Arabic in it is marked the same way (GitHub shows commit titles and bodies
   left to right, in a code font, with no automatic direction). Trailers (Signed-off-by: ...) in the last paragraph
   are left alone.
+In all of them a Latin term with a symbol at its edge (C++, 3.10+, .NET) gets LRM beside the symbol, or the symbol moves to
+  its other side in the right-to-left text (test T52).
   RLI U+2067, PDI U+2069, LRM U+200E, no-break space U+00A0.
 
 Usage:
@@ -31,6 +33,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from check_arabic_md import loose_terms  # noqa: E402
+
 RLI, PDI, LRM, RLM, NBSP = "\u2067", "\u2069", "\u200e", "\u200f", "\u00a0"
 MARKS = re.compile("[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
 ARABIC_LETTER = re.compile("[ء-يٱ-ۓۺ-ۼ]")
@@ -43,8 +48,21 @@ def clean(text: str) -> str:
     return MARKS.sub("", text).strip()
 
 
+def keep_symbols(text: str) -> str:
+    """LRM beside the symbol of each Latin term whose symbol would move (C++, .NET)."""
+    for _, at, _ in sorted(loose_terms(text), key=lambda x: -x[1]):
+        text = text[:at] + LRM + text[at:]
+    return text
+
+
 def isolate(arabic: str) -> str:
-    return RLI + clean(arabic) + PDI
+    return RLI + keep_symbols(clean(arabic)) + PDI
+
+
+def both(arabic: str, english: str) -> str:
+    """Arabic · English, as one right-to-left isolate. RLM keeps the separator, and a Latin word ending the Arabic, with the
+    Arabic; LRM keeps the English full stop at its end."""
+    return RLI + keep_symbols(arabic) + RLM + SEP + keep_symbols(english).rstrip(LRM) + LRM + PDI
 
 
 BAD_BREAKS = re.compile("[\r\n\u2028\u2029]")
@@ -76,7 +94,7 @@ def about(arabic: str, english: str) -> tuple[str, list[str]]:
         while k < len(words) and len(" ".join(words[:k])) < JOIN_CHARS:
             k += 1
         en = NBSP.join(words[:k]) + (" " + " ".join(words[k:]) if len(words) > k else "")
-        result = RLI + ar + RLM + SEP + en + LRM + PDI
+        result = both(ar, en)
     if len(result) > 350:
         notes.append(f"the About text is {len(result)} characters; GitHub allows 350")
     return result, notes
@@ -91,9 +109,7 @@ def _mark_line(line: str) -> str:
     for i in range(1, len(parts)):
         en = SEP.join(parts[i:])
         if not ARABIC_LETTER.search(en):
-            # "Arabic · English" (the Arabic part may have its own separators): RLM keeps the separator, and a
-            # Latin word ending the Arabic, with the Arabic; LRM keeps the English full stop at its end
-            return indent + RLI + clean(SEP.join(parts[:i])) + RLM + SEP + en + LRM + PDI
+            return indent + both(clean(SEP.join(parts[:i])), en)      # the Arabic part may have its own separators
     return indent + isolate(line)
 
 

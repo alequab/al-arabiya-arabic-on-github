@@ -1,6 +1,7 @@
 <!-- A README in Arabic and English that reads right on github.com and in the GitHub phone app.
      Copy this file, replace the text, and keep the structure: every Arabic block inside <div dir="rtl"> with blank
-     lines, code blocks and GitHub alerts outside it. Check it with code/check_arabic_md.py. -->
+     lines, code blocks and GitHub alerts outside it. Under a numbered step, close the div before the command and open it
+     again after it, at the start of the line. Check the file with code/check_arabic_md.py (--fix repairs most problems). -->
 
 <div align="center">
 
@@ -29,10 +30,24 @@
 
 ## التثبيت
 
+يحتاج المشروع Python 3.10+&lrm;.
+
+1. استنسخ المستودع:
+
 </div>
 
 ```powershell
 git clone https://github.com/OWNER/REPO
+```
+
+<div dir="rtl">
+
+2. ثبّت الحزم التي يحتاجها:
+
+</div>
+
+```powershell
+python -m pip install -r requirements.txt
 ```
 
 > [!NOTE]
@@ -57,9 +72,19 @@ One or two sentences about the project.
 
 ## Installation
 
-```powershell
-git clone https://github.com/OWNER/REPO
-```
+The project needs Python 3.10+.
+
+1. Clone the repo:
+
+   ```powershell
+   git clone https://github.com/OWNER/REPO
+   ```
+
+2. Install the packages it needs:
+
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
 
 > [!NOTE]
 > Write the alert text here.

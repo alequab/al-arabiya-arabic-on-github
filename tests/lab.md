@@ -1288,7 +1288,9 @@ phone mode):
 
 So: a symbol at the edge of a Latin term belongs to no language, and in Arabic text it follows the Arabic. Put `&lrm;` on the
 symbol's side. It stays in place by itself when more Latin text comes next to it (`C++17`, `C++ API`). A number with its
-own sign (`30+`, `50%`) reads right from the right, so leave it. The same happens in table cells, headings and lists.
+own sign (`30+`, `50%`) reads right from the right, so leave it. The same happens in table cells, headings and lists, and in
+a title wrapped in RLI…PDI: «دعم C++ في الأداة» shows `++C`, and U+200E after the `C++` keeps it whole (measured in Edge in a
+left-to-right line, 2026-12-24).
 
 ---
 

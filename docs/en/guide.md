@@ -359,6 +359,8 @@ order right, not the side.
   - The joined start of the English is too long to squeeze in beside the Arabic, so the Arabic gets a line of its own
     and the English starts on the next line (measured at 272–420 px and 16–18 px text: the website's and a phone's).
   - `LRM` keeps the English full stop at the end of the English.
+  - A term such as `C++` or `.NET` needs the `LRM` character beside its symbol here too, and in titles and commit
+    messages ([T52](../../tests/lab.md#t52)). The script puts it there.
   - In one-line lists (your repositories page) the Arabic sits to the right of the English, where an Arabic reader
     starts.
 - Keep the Arabic short enough for one line (about 35 letters). A second Arabic line starts on the left.

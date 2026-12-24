@@ -539,6 +539,17 @@ class TextTool(unittest.TestCase):
         self.assertEqual(arabic_text.commit("إضافة الاختبار على GitHub · Add test\n"),
                          "\u2067إضافة الاختبار على GitHub\u200f · Add test\u200e\u2069\n")
 
+    def test_symbols(self):
+        """C++ keeps its symbol in a title, the About text and a commit message too (T52)."""
+        self.assertEqual(arabic_text.title("دعم C++ في الأداة"), "\u2067دعم C++\u200e في الأداة\u2069")
+        self.assertEqual(arabic_text.title("مبني على .NET 8"), "\u2067مبني على \u200e.NET 8\u2069")
+        self.assertEqual(arabic_text.title("العربية في C++ · Arabic in C++"),
+                         "\u2067العربية في C++\u200e\u200f · Arabic in C++\u200e\u2069")                      # one mark at the end
+        self.assertEqual(arabic_text.title("أداة · .NET tool"), "\u2067أداة\u200f · \u200e.NET tool\u200e\u2069")
+        self.assertEqual(arabic_text.title(arabic_text.title("دعم C++ هنا")), arabic_text.title("دعم C++ هنا"))      # not doubled
+        self.assertIn("C++\u200e", arabic_text.about("أداة للغة C++", "A tool for C++.")[0])
+        self.assertEqual(arabic_text.commit("Fix C++ parser\n"), "Fix C++ parser\n")                            # English stays
+
     def test_text_review_fixes(self):
         self.assertEqual(arabic_text.title("Fix README."), "Fix README.")            # English titles left alone
         self.assertEqual(arabic_text.title("الإصدار 1.2.0 · Release 1.2.0"),
