@@ -79,7 +79,7 @@ python code/arabic_cards.py badge --label "الترخيص" --value MIT --out doc
 python code/arabic_cards.py stats --user YOUR-NAME --out docs/stats.svg
 ```
 
-To refresh it every day:
+To refresh it every day, together with the activity graph below:
 
 ```yaml
 # .github/workflows/stats.yml
@@ -93,14 +93,16 @@ jobs:
   stats:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: python code/arabic_cards.py stats --user YOUR-NAME --out docs/stats.svg
+      - uses: actions/checkout@v7
+      - run: |
+          python code/arabic_cards.py stats --user YOUR-NAME --out docs/stats.svg
+          python code/arabic_cards.py activity --user YOUR-NAME --out docs/activity.svg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git add docs/stats.svg
+          git add docs/stats.svg docs/activity.svg
           git diff --cached --quiet || git commit -m "$(printf '\u2067تحديث الإحصاءات\u2069') · Update stats"
           git push
 ```
@@ -111,8 +113,7 @@ jobs:
 python code/arabic_cards.py activity --user YOUR-NAME --out docs/activity.svg
 ```
 
-Refresh it with the same scheduled workflow as the stats card (add this line to its steps, and `docs/activity.svg` to
-its `git add`). The service, if you only need an Arabic title (English axes, days left to right):
+The scheduled workflow above refreshes it together with the stats card. The service, if you only need an Arabic title (English axes, days left to right):
 
 ```html
 <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=YOUR-NAME&custom_title=%E2%81%A7%D9%86%D8%B4%D8%A7%D8%B7%D9%8A%20%D8%B9%D9%84%D9%89%20GitHub%E2%81%A9&hide_border=true" alt="نشاطي على GitHub">

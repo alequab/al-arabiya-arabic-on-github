@@ -13,14 +13,14 @@ import sys
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from typing_svg import font_face  # noqa: E402
+from typing_svg import attr, font_face, save  # noqa: E402
 
 DARK = "#7A5C1E"
 
 
 def svg(w, h, label, body):
     return (f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {w} {h}' width='{w}' height='{h}' role='img' "
-            f"aria-label='{escape(label)}'>\n<title>{escape(label)}</title>\n" + "\n".join(body) + "\n</svg>\n")
+            f"aria-label='{attr(label)}'>\n<title>{escape(label)}</title>\n" + "\n".join(body) + "\n</svg>\n")
 
 
 def pt(cx, cy, ang, r):
@@ -161,15 +161,15 @@ def main(argv=None):
     p.add_argument("--gold", default="#C9A24D")
     p.add_argument("--blue", default="#2B6A8F")
     a = p.parse_args(argv)
-    os.makedirs(a.out_dir, exist_ok=True)
     files = {"shamsa.svg": shamsa(a.gold, a.blue), "interlace.svg": interlace(a.gold, a.blue),
              "arabesque.svg": arabesque(a.gold, a.blue), "arcade.svg": arcade(a.gold, a.blue)}
-    if a.title:
-        files["cartouche.svg"] = cartouche(a.title, a.gold, a.blue)
-    for name, text in files.items():
-        with open(os.path.join(a.out_dir, name), "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
-        print(name, len(text))
+    try:
+        if a.title:
+            files["cartouche.svg"] = cartouche(a.title, a.gold, a.blue)
+        for name, text in files.items():
+            save(os.path.join(a.out_dir, name), text)
+    except (OSError, ValueError) as e:
+        p.error(str(e))
 
 
 if __name__ == "__main__":

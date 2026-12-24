@@ -4,7 +4,7 @@
 
 <h4 dir="rtl">العربية على GitHub&rlm; · Arabic on GitHub</h4>
 
-<a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="الترخيص: MIT · License: MIT"></a> <a href="tests/lab.md"><img src="docs/assets/badges/tests.svg" alt="الاختبارات: 51 · Tests: 51"></a>
+<a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="الترخيص: MIT · License: MIT"></a> <a href="tests/lab.md"><img src="docs/assets/badges/tests.svg" alt="الاختبارات: 54 · Tests: 54"></a>
 
 <div dir="rtl">
 
@@ -16,7 +16,7 @@
 
 <div dir="rtl">
 
-تكتب ملفًا تمهيديًّا بالعربية، فتنتقل النقطة إلى أول السطر، وتبدأ أعمدة الجدول من اليسار، وتقف القائمة على الجهة الخطأ. هذا المستودع يشرح سبب ذلك ويعطيك الحل: دليل، وأداة تفحص ملفاتك، وقالب جاهز، وقواعد لأدوات الذكاء الاصطناعي، ومسردان للمصطلحات.
+تكتب ملفًا تمهيديًا بالعربية، فتنتقل النقطة إلى أول السطر، وتبدأ أعمدة الجدول من اليسار، وتقف القائمة على الجهة الخطأ. هذا المستودع يشرح سبب ذلك ويعطيك الحل: دليل، وأداة تفحص ملفاتك، وقالب جاهز، وقواعد لأدوات الذكاء الاصطناعي، ومسردان للمصطلحات.
 
 كل قاعدة هنا جُرّبت على github.com، ولأكثرها اختبار حي في [صفحة الاختبارات](tests/lab.md). ونتائج تطبيق الهاتف (Android) من لقطات حقيقية حيث ذُكر ذلك، وإلا فمن أداة تحاكيه.
 
@@ -26,8 +26,8 @@
 |---|---|
 | كتابة ملف تمهيدي جديد بالعربية والإنجليزية | [القالب الجاهز](templates/README.ar-en.md) |
 | ترجمة ملف تمهيدي إلى العربية | [خطوات الترجمة](docs/ar/translation.md) |
-| إصلاح صفحة عربية يختل عرضها | [أداة الفحص](#الأدوات)، ثم [الدليل الكامل](docs/ar/guide.md) |
-| فحص كل طلب سحب في مستودعك آليًّا | [إجراء GitHub](#الفحص-في-كل-طلب-سحب) |
+| إصلاح صفحة عربية يختل عرضها | [أداة الفحص](#الأدوات) مع الخيار &lrm;`--fix`&lrm;، ثم [الدليل الكامل](docs/ar/guide.md) |
+| فحص كل طلب سحب في مستودعك آليًا | [إجراء GitHub](#الفحص-في-كل-طلب-سحب) |
 | أن تكتب أداة الذكاء الاصطناعي عربية تظهر صحيحة | ملف القواعد [AGENTS.md](AGENTS.md)، والفهرس [llms.txt](llms.txt) |
 | تزيين الملف التمهيدي: لافتات وشارات وبطاقات | [صفحة الأنماط](docs/ar/styles.md) |
 | استعمال طراز مأخوذ من الكتاب العربي القديم | [الطراز التراثي](docs/ar/heritage.md) |
@@ -102,7 +102,7 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 3. ضع القسم العربي داخل &lrm;`<div dir="rtl">`&lrm;، فتطبيق الهاتف والجداول وملاحظات الإصدار تحتاجه، واترك سطرًا فارغًا بعد وسم الفتح وبعد وسم الإغلاق.
 4. أغلق وسم الاتجاه قبل كتل الشيفرة وقبل تنبيهات GitHub، ثم افتحه بعدها.
 5. تجنّب في العربية: الاقتباس &lrm;`>`&lrm;، وحواشي GitHub &lrm;`[^1]`&lrm;، والمائل، وقوائم المهام.
-6. وصف المستودع والعناوين حقول من اليسار إلى اليمين، فضعها بين علامتي RLI وPDI، والعنوان ذو اللغتين يوضع كله بينهما كالوصف، فيظهر العربي على اليمين (الأداة &lrm;`code/arabic_text.py`&lrm; تفعل ذلك).
+6. وصف المستودع والعناوين حقول من اليسار إلى اليمين، فضعها بين علامتي RLI وPDI، والعنوان ذو اللغتين يوضع كله بينهما كالوصف، فيظهر النص العربي على اليمين (الأداة &lrm;`code/arabic_text.py`&lrm; تفعل ذلك).
 7. أسماء المستودعات والمواضيع بالإنجليزية، ووسم الإصدار (tag) العربي كلمة عربية مع أرقام مغربية (123).
 8. اكتب النص كاملًا في الوصف البديل لكل صورة، وانظر إلى صفحتك في تطبيق الهاتف أيضًا.
 9. القائمة تأخذ اتجاهها من بندها الأول، فابدأه بالعربية أو بالعلامة &lrm;`&rlm;`&lrm;.
@@ -114,7 +114,7 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 
 ### الأدوات
 
-تحتاج الأدوات Python 3.10 أو أحدث، ولا تحتاج مكتبات إضافية. استنسخ المستودع ثم افحص ملفك، فتذكر لك الأداة سطر كل ملاحظة وسببها:
+تحتاج الأدوات Python 3.10 أو أحدث، ولا تحتاج حزمًا إضافية. استنسخ المستودع ثم افحص ملفك، فتذكر لك الأداة سطر كل ملاحظة وسببها، وبالخيار &lrm;`--fix`&lrm; تصلح أكثرها في الملف نفسه:
 
 </div>
 
@@ -122,17 +122,18 @@ GitHub هو الموقع الذي تُعرض عليه هذه الصفحة.
 git clone https://github.com/alequab/al-arabiya-arabic-on-github
 cd al-arabiya-arabic-on-github
 python code/check_arabic_md.py PATH/TO/README.md
+python code/check_arabic_md.py --fix PATH/TO/README.md
 ```
 
 <div dir="rtl">
 
 | الأداة | عملها |
 |---|---|
-| [`code/check_arabic_md.py`](code/check_arabic_md.py) | تفحص ملفات Markdown. والخطأ المقصود يوضع بين &lrm;`<!-- check-arabic: off -->`&lrm; و&lrm;`<!-- check-arabic: on -->`&lrm; فلا تُبلّغ عنه. ومع &lrm;`--words`&lrm; تنصح أيضًا بكلمة المسرد بدل غيرها |
+| [`code/check_arabic_md.py`](code/check_arabic_md.py) | تفحص ملفات Markdown، وتصلح أكثر ما تجده بالخيار &lrm;`--fix`&lrm; (يغيّر الملف). والخطأ المقصود يوضع بين &lrm;`<!-- check-arabic: off -->`&lrm; و&lrm;`<!-- check-arabic: on -->`&lrm; فلا تُبلّغ عنه. ومع &lrm;`--words`&lrm; تنصح أيضًا بكلمة المسرد بدل غيرها |
 | [`code/page_audit.js`](code/page_audit.js) | تفحص صفحة على github.com كما يعرضها الموقع وكما يعرضها تطبيق الهاتف. تُلصق في وحدة التحكم في المتصفح، ثم يُشغَّل &lrm;`auditArabic("web")`&lrm; ثم &lrm;`auditArabic("phone")`&lrm; |
 | [`code/arabic_text.py`](code/arabic_text.py) | تضع العلامات الخفية في [وصف المستودع والعناوين ورسائل الإيداعات](docs/ar/guide.md#7-الحقول-خارج-markdown-الوصف-والعناوين-والتصنيفات-والإصدارات) |
 | [`code/arabic_cards.py`](code/arabic_cards.py) | ترسم من اليمين إلى اليسار: شارة، وبطاقة إحصاءات، ورسم نشاط، وبطاقة اقتباس، ورأس تنبيه بعنوان عربي |
-| [`code/typing_svg.py`](code/typing_svg.py) | ترسم بخط عربي نصًّا متحركًا يُكتب أمامك، أو ثابتًا بالخيار &lrm;`--still`&lrm; |
+| [`code/typing_svg.py`](code/typing_svg.py) | ترسم بخط عربي نصًا متحركًا يُكتب أمامك، أو ثابتًا بالخيار &lrm;`--still`&lrm; |
 | [`code/ornaments.py`](code/ornaments.py) | ترسم زخارف المخطوطات |
 | [`code/make-font-samples.ps1`](code/make-font-samples.ps1) | ترسم بخطوط Windows صورًا لنص عربي تُقرأ في الوضعين الداكن والفاتح |
 
@@ -154,18 +155,18 @@ jobs:
       - uses: actions/checkout@v7
       - uses: alequab/al-arabiya-arabic-on-github@main
         with:
-          paths: README.md docs
+          paths: README.md
 ```
 
 <div dir="rtl">
 
-إن حذفت &lrm;`paths`&lrm; فحص كل ملفات &lrm;`.md`&lrm; في المستودع. ويفشل الفحص عند أي خطأ (ERROR) أو تحذير (WARN). وإن أضفت &lrm;`words: true`&lrm; تحت &lrm;`paths`&lrm; نصحك أيضًا بكلمات المسرد، ولا يفشل الفحص بسببها. جُرّب الإجراء على Linux وWindows، ولم يُجرَّب بعد على macOS.
+ويمكنك أن تضيف مجلدات بعد &lrm;`README.md`&lrm; وبينها مسافات، مثل `README.md docs`. وإن حذفت &lrm;`paths`&lrm; فحص كل ملفات &lrm;`.md`&lrm; في المستودع. ويفشل الفحص عند أي خطأ (ERROR) أو تحذير (WARN). وإن أضفت &lrm;`words: true`&lrm; تحت &lrm;`paths`&lrm; نصحك أيضًا بكلمات المسرد، ولا يفشل الفحص بسببها. جُرّب الإجراء على Linux وWindows، ولم يُجرَّب بعد على macOS.
 
 [↑ إلى الأعلى](#top)
 
 ### المساهمة والترخيص
 
-وجدت عرضًا خاطئًا، أو عندك كلمة أصح لمصطلح؟ انظر [كيف تساهم](CONTRIBUTING.md). والمستودع كله بترخيص [MIT](LICENSE): انسخه وعدّله واستعمله كما تشاء، مع إبقاء إشعار الترخيص.
+وجدت عرضًا خاطئًا، أو عندك كلمة أصح لمصطلح؟ انظر [طريقة المساهمة](CONTRIBUTING.md). والمستودع كله بترخيص [MIT](LICENSE): انسخه وعدّله واستعمله كما تشاء، مع إبقاء إشعار الترخيص.
 
 الإصدارات ووسوم الإصدار والفروع والمشكلات والنقاشات في هذا المستودع مواد اختبار، تحيل إليها صفحة الاختبارات شواهدَ، ومنها المشكلات المفتوحة «البرنامج لا يفتح».
 
@@ -181,6 +182,8 @@ jobs:
 
 <a name="english"></a>
 
+[Start here](#start-here) · [Before and after](#before-and-after) · [Summary](#summary) · [Tools](#tools) · [Full guide](docs/en/guide.md) · [العربية](#top)
+
 You write a README in Arabic. The full stop jumps to the start of the line, the table's columns start from the left, and
 the list sits on the wrong side. This repo explains why and gives you the fix: a guide, a tool that checks your files, a
 ready template, rules for AI tools, and two glossaries.
@@ -194,7 +197,7 @@ results come from real screenshots where marked, otherwise from a tool that copi
 |---|---|
 | Write a new README in Arabic and English | [Ready template](templates/README.ar-en.md) |
 | Translate a README into Arabic | [Translation steps](docs/en/translation.md) |
-| Fix an Arabic page that shows wrong | [The checker](#tools), then the [full guide](docs/en/guide.md) |
+| Fix an Arabic page that shows wrong | [The checker](#tools) with `--fix`, then the [full guide](docs/en/guide.md) |
 | Check every pull request in your repo automatically | [GitHub Action](#check-every-pull-request) |
 | Have your AI tool write Arabic that shows right | The rules file [AGENTS.md](AGENTS.md) and the index [llms.txt](llms.txt) |
 | Decorate a README: banners, badges, cards | [Styles](docs/en/styles.md) |
@@ -299,17 +302,18 @@ The [full guide](docs/en/guide.md) has the reason and an example for each rule.
 ### Tools
 
 The tools need Python 3.10 or newer and no extra packages. Clone the repo, then check your file. The checker prints the
-line and the reason for each problem:
+line and the reason for each problem, and with `--fix` it repairs most of them in the file itself:
 
 ```powershell
 git clone https://github.com/alequab/al-arabiya-arabic-on-github
 cd al-arabiya-arabic-on-github
 python code/check_arabic_md.py PATH/TO/README.md
+python code/check_arabic_md.py --fix PATH/TO/README.md
 ```
 
 | Tool | What it does |
 |---|---|
-| [`code/check_arabic_md.py`](code/check_arabic_md.py) | Checks Markdown files. Put a deliberate mistake between `<!-- check-arabic: off -->` and `<!-- check-arabic: on -->`, and it is not reported. With `--words` it also advises on words the glossary replaced |
+| [`code/check_arabic_md.py`](code/check_arabic_md.py) | Checks Markdown files, and repairs most of what it finds with `--fix` (this changes the file). Put a deliberate mistake between `<!-- check-arabic: off -->` and `<!-- check-arabic: on -->`, and it is not reported. With `--words` it also advises on words the glossary replaced |
 | [`code/page_audit.js`](code/page_audit.js) | Checks a github.com page as the website shows it and as the phone app shows it. Paste it into the browser console, then run `auditArabic("web")` and `auditArabic("phone")` |
 | [`code/arabic_text.py`](code/arabic_text.py) | Puts the invisible marks in the [About text, titles and commit messages](docs/en/guide.md#7-fields-outside-markdown-about-titles-labels-releases) |
 | [`code/arabic_cards.py`](code/arabic_cards.py) | Draws right to left: a badge, a stats card, an activity graph, a quote card and an alert head with an Arabic title |
@@ -334,10 +338,11 @@ jobs:
       - uses: actions/checkout@v7
       - uses: alequab/al-arabiya-arabic-on-github@main
         with:
-          paths: README.md docs
+          paths: README.md
 ```
 
-Without `paths` it checks every `.md` file in the repo. The check fails on any ERROR or WARN. Add `words: true` under
+You can add folders after `README.md`, with spaces between them, such as `README.md docs`. Without `paths` it checks every
+`.md` file in the repo. The check fails on any ERROR or WARN. Add `words: true` under
 `paths` to also get advice on glossary words, which never fails the check. The Action was tested on
 Linux and Windows, and not yet on macOS.
 

@@ -20,12 +20,13 @@
 
 ## Evidence
 
-- [Test page](tests/lab.md): tests T1–T51, each showing the usual way and the fix.
+- [Test page](tests/lab.md): tests T1–T54, each showing the usual way and the fix.
 - [Styles test page](tests/styles.md): tests S1–S15, popular README styles and ornaments with Arabic.
 
 ## Tools
 
-- [code/check_arabic_md.py](code/check_arabic_md.py): checks Markdown files for the problems in the guide (`<!-- check-arabic: off -->` … `on` around deliberate mistakes; `--words`: advice on glossary words).
+- [code/check_arabic_md.py](code/check_arabic_md.py): checks Markdown files for the problems in the guide (`<!-- check-arabic: off -->` … `on` around deliberate mistakes; `--fix`: repairs most of what it finds, in the files themselves; `--words`: advice on glossary words).
+- [code/fix_arabic_md.py](code/fix_arabic_md.py): the repairs behind `--fix`.
 - [action.yml](action.yml): the checker as a GitHub Action (`uses: alequab/al-arabiya-arabic-on-github@main`, inputs `paths` and `words`).
 - [code/page_audit.js](code/page_audit.js): browser-console audit of a github.com page, website and phone-app modes.
 - [code/arabic_text.py](code/arabic_text.py): builds the About text, titles and commit messages with the right invisible marks.
@@ -33,6 +34,7 @@
 - [code/arabic_cards.py](code/arabic_cards.py): right-to-left badge, GitHub stats card, activity graph, quote card and alert head (Arabic title) pictures.
 - [code/ornaments.py](code/ornaments.py): manuscript ornament pictures (shamsa, cartouche, interlace, arabesque, arcade).
 - [code/test_tools.py](code/test_tools.py): tests for the Python tools.
+- [code/test_docs.py](code/test_docs.py): checks links, test numbers and that the Arabic and English pages match.
 - [code/make-font-samples.ps1](code/make-font-samples.ps1): draws Arabic text in Windows fonts as pictures.
 
 ## Project

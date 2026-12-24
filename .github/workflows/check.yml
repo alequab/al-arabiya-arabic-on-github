@@ -9,12 +9,14 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Tool tests
+      - name: Tests of the tools
         run: python code/test_tools.py
+      - name: Links, test numbers and Arabic-English twins
+        run: python code/test_docs.py
       - name: Check the guide pages and the styles test page (tests/lab.md is broken on purpose and is not checked)
         uses: ./
         with:

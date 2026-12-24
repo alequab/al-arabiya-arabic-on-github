@@ -1,5 +1,5 @@
 name: "عرض خاطئ · Wrong rendering"
-description: "نص عربي يظهر خطأً على GitHub · Arabic text that shows wrong on GitHub"
+description: "نص عربي يختل عرضه على GitHub · Arabic text that shows wrong on GitHub"
 labels: ["rendering"]
 body:
   - type: markdown
@@ -27,7 +27,7 @@ body:
   - type: textarea
     id: what
     attributes:
-      label: "ما الذي يظهر خطأً؟ · What shows wrong?"
+      label: "ما الخلل الذي تراه؟ · What shows wrong?"
       description: "النص كما كتبته، وما ظهر، ولقطة شاشة إن أمكن · The text as written, what showed, and a screenshot if you can"
     validations:
       required: true

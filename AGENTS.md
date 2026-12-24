@@ -1,14 +1,17 @@
 # AGENTS.md: rules for AI tools writing Arabic on GitHub
 
 Use these rules whenever you write Arabic (or any right-to-left text) for GitHub: README and other Markdown files,
-issues, pull requests, comments, release notes, the repo About text, titles, labels and names. Each rule was tested on
+issues, pull requests, comments, release notes, the repo About text, titles, labels and names. The files named here are in
+https://github.com/alequab/al-arabiya-arabic-on-github. From another repo, read them at
+`https://raw.githubusercontent.com/alequab/al-arabiya-arabic-on-github/main/` + the path. Each rule was tested on
 github.com (2026-11 and 2026-12); phone-app (Android) results come from real screenshots where the lab says so, otherwise
-from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests T1–T51). Full guide:
+from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests T1–T54). Full guide:
 `docs/en/guide.md` (English), `docs/ar/guide.md` (Arabic).
 
 ## Characters
 
-- RLM = U+200F (`&rlm;` in Markdown). LRM = U+200E (`&lrm;`). RLI = U+2067. PDI = U+2069. No-break space = U+00A0.
+- RLM = U+200F (`&rlm;` in Markdown). LRM = U+200E (`&lrm;`). LRI = U+2066 (`&#x2066;`). RLI = U+2067. PDI = U+2069
+  (`&#x2069;`). No-break space = U+00A0.
 - Plain-text fields (About, titles, labels) take no HTML entities: insert the real characters.
 - Write text containing these characters from a script into a UTF-8 file and pass the file
   (`gh api ... -F description=@file`, `gh api repos/OWNER/REPO/issues -F title=@title.txt -F body=@body.md`). Windows PowerShell 5.1 mangles them when typed or
@@ -20,7 +23,8 @@ from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests
    comes from the first strong letter.
    Arabic lines need nothing.
 2. If an Arabic line starts with a Latin word (plain, in inline code or in link text), start it with `&rlm;`.
-   Numbers and emoji at the start do not matter.
+   Numbers and most emoji at the start do not matter. Country flags and emoji made of letters (🇵🇸 🆕 ℹ️) count as Latin
+   letters (T54).
 3. If an Arabic line starts with inline math, write `&rlm; ` (with a space) before the `$`. `&rlm;$` breaks the math.
 4. Wrap every Arabic section in `<div dir="rtl">` … `</div>`, with a blank line after the opening tag
    and after the closing tag: Markdown right under either tag shows as raw text (T50). The GitHub phone app shows Arabic
@@ -30,14 +34,16 @@ from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests
    A code block with any other language name takes its direction from its first letter (the div does not matter): if that
    letter is Arabic it shows right to left, so start it with a Latin line (an English comment). That is the website
    only: the phone app has no dir="auto", so there every code block inside the div shows right to left. So close the
-   div around every code block, with or without a language.
+   div around every code block, with or without a language. Under a numbered step, write `</div>`, the code and
+   `<div dir="rtl">` at the start of the line, not indented under the item, then go on with the next number (T53).
 6. Do not use in Arabic text: `>` quotes (bar stays left), `[^1]` footnotes (list renders left to right),
    italic (`*x*`, `<i>`, `<em>`), `<u>`, `<font>`, `<span style>`, `<bdi>`, `<bdo>` (stripped), task lists `- [ ]`
    (broken in the phone app).
-   - **6a.** Keep Arabic lists tight (no blank lines between items): a loose list turns left to right, bullets on the left.
+   - **6a.** Keep Arabic lists tight (no blank lines between items or inside one): a loose list turns left to right, bullets on
+     the left. A second paragraph in an item starts with `<br>` (T53).
    - **6c.** A list takes its direction from its first item: never start the first item of an Arabic list with a Latin
-     word or a link, or the whole list turns left to right. Start it with Arabic or
-     `&rlm;` (T49). Never reverse the words by hand to work around it.
+     word (also as the text of a link) or a bare address, or the whole list turns left to right. Start it with Arabic or
+     `&rlm;` (T49). Later items may start with a Latin word. Never reverse the words by hand to work around it.
    - **6b.** Discussions and pull requests (bodies and comments) indent list items on the left only, so an Arabic
      list's bullets hang at the right edge of the box. Wrap the list in `<dd>` … `</dd>` with a blank line after the
      opening and before the closing tag, inside the RTL div of rule 4: without that div `<dd>` indents the left side and
@@ -59,6 +65,8 @@ from `code/page_audit.js`, which copies the app. Evidence: `tests/lab.md` (tests
    - **8a.** In Arabic text,
      inline code that starts or ends with a symbol (`&rlm;`, `<br>`, `[^1]`) gets `&lrm;` before and after it; code mixing
      Arabic and Latin letters gets `&#x2066;` before and `&#x2069;` after. Attribute text (`align="left"`) always in code.
+   - **8b.** A Latin term with a symbol at its edge, outside code (`C++`, `C#`, `Python 3.10+`, `.NET`, `--help`), gets `&lrm;`
+     on the symbol's side (`C++&lrm;`, `&lrm;.NET`), also in table cells, or it shows as `++C` and `NET.` (T52).
 9. For bigger text without a rule line use `<h3>`; `#`, `##`, `<h1>`, `<h2>` get a line.
 10. Math, colour through math (`$\color{..}\text{..}$`) and Mermaid render on github.com but not in the phone app.
     Mermaid: use `flowchart RL` for Arabic flows.
@@ -126,7 +134,8 @@ the Latin word lands on the wrong side (test S13). Details: `docs/en/styles.md`.
 
 ## Before you finish
 
-20. Run `python code/check_arabic_md.py <files or folders>` and fix every ERROR and WARN. A deliberate mistake (a "before"
+20. Run `python code/check_arabic_md.py <files or folders>` and fix every ERROR and WARN. `--fix` repairs most of them in the
+    files themselves. Do the rest by hand. A deliberate mistake (a "before"
     example) goes between `<!-- check-arabic: off -->` and `<!-- check-arabic: on -->`; nothing there is reported.
     - **20a.** If you can drive a browser: open the page on github.com, paste `code/page_audit.js` into the console, run
       `auditArabic("web")` and `auditArabic("phone")`, and fix every finding.

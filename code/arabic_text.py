@@ -27,6 +27,7 @@ Then, for example:
 Write to a file with --out: Windows PowerShell 5.1 mangles these characters on the command line and console.
 """
 import argparse
+import os
 import re
 import sys
 
@@ -149,6 +150,7 @@ def main(argv=None) -> int:
     for n in notes:
         print(f"note: {n}", file=sys.stderr)
     if args.out:
+        os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
         with open(args.out, "w", encoding="utf-8", newline="") as f:
             f.write(result)
     else:

@@ -21,11 +21,12 @@ import os
 import re
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from typing_svg import CONTROLS, font_face  # noqa: E402
+from typing_svg import CONTROLS, attr, direction, font_face, save  # noqa: E402
 
 AR = re.compile("[\u0600-\u06ff]")
 
@@ -44,7 +45,7 @@ def stack(font):
 
 def svg_open(w, h, face, title):
     head = [f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {w:.0f} {h:.0f}' width='{w:.0f}' height='{h:.0f}' "
-            f"role='img' aria-label='{escape(title)}'>", f"<title>{escape(title)}</title>"]
+            f"role='img' aria-label='{attr(title)}'>", f"<title>{escape(title)}</title>"]
     if face:
         head.append(f"<style>{face}</style>")
     return head
@@ -61,8 +62,8 @@ def badge(label, value, color="#2ea44f", font=None, face="", size=11):
             f"<rect x='{vw:.1f}' width='{lw:.1f}' height='{h}' fill='#555'/></g>",
             f"<g font-family=\"{stack(font)}\" font-size='{size}' fill='#fff' text-anchor='middle' "
             f"dominant-baseline='central'>",
-            f"<text x='{vw + lw / 2:.1f}' y='{h / 2}' direction='rtl'>{escape(label)}</text>",
-            f"<text x='{vw / 2:.1f}' y='{h / 2}' direction='rtl'>{escape(value)}</text></g></svg>"]
+            f"<text x='{vw + lw / 2:.1f}' y='{h / 2}' direction='{direction(label)}'>{escape(label)}</text>",
+            f"<text x='{vw / 2:.1f}' y='{h / 2}' direction='{direction(value)}'>{escape(value)}</text></g></svg>"]
     return "\n".join(out) + "\n"
 
 
@@ -96,12 +97,15 @@ def quote(text, author, width=500, font=None, face="", size=20, color="#333", ac
     return "\n".join(out) + "\n"
 
 
-STATS_LABELS = [("stars", "مجموع النجوم"), ("commits", "الإيداعات (العام الماضي)"), ("prs", "طلبات السحب"),
-                ("issues", "المشكلات"), ("contributed", "ساهم في (العام الماضي)")]
+STATS_LABELS = [("stars", "مجموع النجوم"), ("commits", "الإيداعات (آخر 12 شهرًا)"), ("prs", "طلبات السحب"),
+                ("issues", "المشكلات"), ("contributed", "مستودعات ساهم فيها مؤخرًا")]
 
 
 def fmt_num(n):
-    return f"{n / 1000:.1f}k".replace(".0k", "k") if n >= 1000 else str(n)
+    for size, unit in ((1_000_000, "M"), (1000, "k")):
+        if n >= size * 0.99995:                         # 999950 is rounded up to 1M, not 1000k
+            return f"{n / size:.1f}".replace(".0", "") + unit
+    return str(n)
 
 
 def stats(data, title, width=450, font=None, face="", title_color="#2f80ed", color="#434d58", bg="#fffefe"):
@@ -183,6 +187,8 @@ def activity(days, title, width=840, height=320, font=None, face="", line="#2f80
              bg="#fffefe", grid="#e4e2e2"):
     """Contributions per day as a line, read right to left: the oldest day on the right, the number axis on the
     right, the title on the right. days: list of (day-of-month label, count), oldest first."""
+    if not days:
+        raise ValueError("no days to draw")
     top, bottom, left, right = 62, 52, 24, 64          # plot margins; the number axis is on the right
     pw, ph = width - left - right, height - top - bottom
     peak = max([c for _, c in days] + [1])
@@ -223,36 +229,50 @@ ACTIVITY_QUERY = """query($login:String!){user(login:$login){contributionsCollec
 
 def github_activity(user, last=31):
     """The user's contributions on each of the last days, oldest first, as (day of month, count)."""
-    body = json.dumps({"query": ACTIVITY_QUERY, "variables": {"login": user}}).encode()
-    req = urllib.request.Request("https://api.github.com/graphql", data=body,
-                                 headers={"Authorization": "bearer " + github_token(),
-                                          "Content-Type": "application/json"})
-    cal = json.load(urllib.request.urlopen(req, timeout=30))["data"]["user"]["contributionsCollection"]
-    days = [d for w in cal["contributionCalendar"]["weeks"] for d in w["contributionDays"]][-last:]
+    cal = github_user(ACTIVITY_QUERY, user)["contributionsCollection"]["contributionCalendar"]
+    days = [d for w in cal["weeks"] for d in w["contributionDays"]][-last:]
     return [(str(int(d["date"][8:])), d["contributionCount"]) for d in days]
 
 
+# The 100 repositories with the most stars: GitHub gives no more at once, and the rest rarely have any.
 QUERY = """query($login:String!){user(login:$login){
-  repositories(ownerAffiliations:OWNER, isFork:false, first:100){nodes{stargazerCount}}
+  repositories(ownerAffiliations:OWNER, isFork:false, first:100, orderBy:{field:STARGAZERS, direction:DESC}){
+    nodes{stargazerCount}}
   contributionsCollection{totalCommitContributions}
   repositoriesContributedTo(first:1, contributionTypes:[COMMIT,ISSUE,PULL_REQUEST,REPOSITORY]){totalCount}
   pullRequests{totalCount} issues{totalCount}}}"""
 
 
 def github_token():
-    token = os.environ.get("GITHUB_TOKEN") or subprocess.run(
-        ["gh", "auth", "token"], capture_output=True, text=True).stdout.strip()
+    token = os.environ.get("GITHUB_TOKEN")
     if not token:
-        raise SystemExit("no token: set GITHUB_TOKEN or sign in with gh")
+        try:
+            token = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True).stdout.strip()
+        except OSError:                                 # gh is not installed
+            pass
+    if not token:
+        raise ValueError("no token: set GITHUB_TOKEN or sign in with gh")
     return token
 
 
-def github_stats(user):
-    body = json.dumps({"query": QUERY, "variables": {"login": user}}).encode()
-    req = urllib.request.Request("https://api.github.com/graphql", data=body,
+def github_user(query, user):
+    """The user's part of GitHub's answer to a GraphQL query."""
+    req = urllib.request.Request("https://api.github.com/graphql",
+                                 data=json.dumps({"query": query, "variables": {"login": user}}).encode(),
                                  headers={"Authorization": "bearer " + github_token(),
                                           "Content-Type": "application/json"})
-    u = json.load(urllib.request.urlopen(req, timeout=30))["data"]["user"]
+    try:
+        answer = json.load(urllib.request.urlopen(req, timeout=30))
+    except urllib.error.URLError as e:
+        raise ValueError(f"cannot read the numbers from GitHub: {e}") from e
+    found = (answer.get("data") or {}).get("user")
+    if not found:
+        raise ValueError("GitHub says: " + "; ".join(e["message"] for e in answer.get("errors", [])))
+    return found
+
+
+def github_stats(user):
+    u = github_user(QUERY, user)
     return {"stars": sum(r["stargazerCount"] for r in u["repositories"]["nodes"]),
             "commits": u["contributionsCollection"]["totalCommitContributions"],
             "prs": u["pullRequests"]["totalCount"], "issues": u["issues"]["totalCount"],
@@ -282,6 +302,13 @@ def main(argv=None):
     sub.choices["stats"].add_argument("--data", help="JSON file with the numbers instead of reading GitHub")
     sub.choices["stats"].add_argument("--title", default="\u2067إحصاءات GitHub\u2069")
     a = p.parse_args(argv)
+    try:
+        save(a.out, draw(a, p))
+    except (OSError, ValueError) as e:
+        p.error(str(e))
+
+
+def draw(a, p):
     if a.kind == "activity":
         if not (a.user or a.data):
             p.error("activity needs --user or --data")
@@ -299,7 +326,7 @@ def main(argv=None):
                 data = json.load(f)
         else:
             data = github_stats(a.user)
-        texts = a.title + "".join(lbl for _, lbl in STATS_LABELS) + "0123456789.k"
+        texts = a.title + "".join(lbl for _, lbl in STATS_LABELS) + "0123456789.kM"
     elif a.kind == "badge":
         texts = a.label + a.value
     elif a.kind == "alert":
@@ -309,18 +336,14 @@ def main(argv=None):
     weight = 600 if a.kind == "alert" else 400
     face = font_face(a.font, texts, weight) if a.font else ""
     if a.kind == "badge":
-        svg = badge(a.label, a.value, a.color, a.font, face)
-    elif a.kind == "activity":
-        svg = activity(days, a.title, font=a.font, face=face)
-    elif a.kind == "alert":
-        svg = alert(a.kind_name, a.title, a.width, a.font, face)
-    elif a.kind == "quote":
-        svg = quote(a.text, a.author, font=a.font, face=face)
-    else:
-        svg = stats(data, a.title, font=a.font, face=face)
-    with open(a.out, "w", encoding="utf-8", newline="\n") as f:
-        f.write(svg)
-    print(f"{a.out}: {len(svg)} bytes")
+        return badge(a.label, a.value, a.color, a.font, face)
+    if a.kind == "activity":
+        return activity(days, a.title, font=a.font, face=face)
+    if a.kind == "alert":
+        return alert(a.kind_name, a.title, a.width, a.font, face)
+    if a.kind == "quote":
+        return quote(a.text, a.author, font=a.font, face=face)
+    return stats(data, a.title, font=a.font, face=face)
 
 
 if __name__ == "__main__":

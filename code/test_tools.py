@@ -6,6 +6,9 @@ import re
 import sys
 import tempfile
 import unittest
+import unittest.mock
+import urllib.error
+import xml.dom.minidom
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import arabic_cards  # noqa: E402
@@ -13,6 +16,7 @@ import arabic_text  # noqa: E402
 import ornaments  # noqa: E402
 import typing_svg  # noqa: E402
 from check_arabic_md import GLOSSARY, check_text, check_words, first_strong, github_command, load_words, main  # noqa: E402
+from fix_arabic_md import fix_text  # noqa: E402
 
 
 def rules(md: str, outside: bool = False):
@@ -73,8 +77,9 @@ class Checker(unittest.TestCase):
         self.assertIn((2, "alert-arabic-phone"), rules("> [!NOTE]\n> ملاحظة عربية"))
         self.assertEqual(rules('> [!NOTE]\n> <p dir="rtl">ملاحظة عربية</p>'), [])
         self.assertEqual(rules('> [!TIP]\n> <div dir="rtl">\n>\n> نصيحة عربية\n>\n> </div>'), [])
-        self.assertIn((1, "phone-picture"), rules('<picture><img src="a.png" alt="x"></picture>'))
-        self.assertIn((1, "phone-picture"), rules('<img src="a.png#gh-dark-mode-only" alt="x">'))
+        self.assertIn((3, "phone-picture"), rules('نص\n\n<picture><img src="a.png" alt="x"></picture>'))
+        self.assertIn((1, "phone-picture"), rules('<img src="a.png#gh-dark-mode-only" alt="x">\n\nنص'))
+        self.assertEqual(rules('# Title\n\n<picture><img src="a.png" alt="x"></picture> <u>x</u>'), [])   # no Arabic in the file
         self.assertEqual(rules("mention `<picture>` in code"), [])
         self.assertIn((1, "align-right"), rules('<p align="right">نص عربي</p>'))
 
@@ -181,6 +186,7 @@ class Checker(unittest.TestCase):
         self.assertIn((3, "digit-groups-rtl"), rules(div.format("الدوام من 10:30 - 11:00 صباحًا.")))
         self.assertEqual(rules(div.format("اتصل على &#x2066;050 123 4567&#x2069; الآن.")), [])
         self.assertEqual(rules(div.format("الإصدار 1.2.0 في عام 2026.")), [])   # single numbers are fine
+        self.assertEqual(rules(div.format("الجديد في v7.2 — 19 ميزة")), [])           # a version, then a number
         found = [m for _, _, _, r, m in check_text("t", div.format("الرقم 050 123 4567 هنا").split("\n"))
                  if r == "digit-groups-rtl"]
         self.assertIn("050 123 4567", found[0])                                    # the whole number
@@ -223,10 +229,6 @@ class Checker(unittest.TestCase):
         self.assertIn((1, "latin-across-separator"), rules('<h4 dir="rtl">العربية على GitHub · Arabic on GitHub</h4>'))
         self.assertEqual(rules('<h4 dir="rtl">العربية على GitHub&rlm; · Arabic on GitHub</h4>'), [])
 
-    def test_loose_list(self):
-        self.assertIn((3, "loose-list"), rules("- بند\n\n- بند"))
-        self.assertEqual(rules("- بند\n- بند"), [])
-
     def test_list_starts_ltr(self):
         def hit(md):
             return (3, "list-starts-ltr") in rules('<div dir="rtl">\n\n' + md + "\n\n</div>")
@@ -237,6 +239,78 @@ class Checker(unittest.TestCase):
         self.assertFalse(hit("- One\n- Two"))
         self.assertFalse(hit("- هذا بند عربي\n- GitHub"))
         self.assertFalse(hit("- GitHub هو الموقع\n- بند"))                # starts-ltr reports it
+
+    def test_letter_emoji(self):
+        """Flags and emoji made of letters are left-to-right letters; other emoji are not letters (T54)."""
+        def hits(line):
+            return [r for _, r in rules('<div dir="rtl">\n\n' + line + "\n\n</div>")]
+        for start in ("\U0001f1f5\U0001f1f8", "\U0001f195", "\u2139\ufe0f", ":new:", ":palestinian_territories:", "\U0001f170"):
+            self.assertEqual(hits(f"{start} سطر عربي هنا"), ["starts-ltr"], start)
+            self.assertEqual(hits(f"&rlm;{start} سطر عربي هنا"), [], start)
+        for start in ("\U0001f680", "\u2705", ":rocket:", "1\ufe0f\u20e3", "\u26a0\ufe0f"):
+            self.assertEqual(hits(f"{start} سطر عربي هنا"), [], start)
+
+    def test_later_items(self):
+        """GitHub puts dir="auto" on the list, not on its items: only the first letter in it counts (T4, T53)."""
+        def hits(md):
+            return [r for _, r in rules('<div dir="rtl">\n\n' + md + "\n\n</div>")]
+        self.assertEqual(hits("- هذا بند عربي\n- GitHub هو الموقع"), [])
+        self.assertEqual(hits("- GitHub هو الموقع\n- هذا بند عربي"), ["starts-ltr"])
+        self.assertEqual(hits("- 2026\n- GitHub هو الموقع\n- هذا بند عربي"), ["starts-ltr"])
+        self.assertEqual(hits("- هذا بند عربي\n  - Python لغة برمجة\n  - بند داخلي"), ["starts-ltr"])    # its own list
+        self.assertEqual(hits("- هذا بند عربي\n  - Python\n  - بند داخلي"), ["list-starts-ltr"])
+        self.assertEqual(hits("- Linux\n  - هذا بند عربي\n- Windows\n  - هذا بند عربي"), ["list-starts-ltr"])   # Arabic under it
+        self.assertEqual(hits("- **Linux:**\n  افتح الطرفية واكتب الأمر"), ["starts-ltr"])                    # one paragraph
+        self.assertEqual(hits("<bdi>GitHub</bdi> هو الموقع"), ["stripped-tag", "starts-ltr"])
+        self.assertEqual(hits("هذه فقرة عربية\nGitHub يكملها\n- بند\n- GitHub هو الموقع"), [])
+
+    def test_loose_list(self):
+        def hits(md):
+            return [n - 2 for n, r in rules('<div dir="rtl">\n\n' + md + "\n\n</div>") if r == "loose-list"]
+        self.assertEqual(hits("- بند\n\n- بند\n\n- بند"), [3])                            # once for each list
+        self.assertEqual(hits("1. خطوة:\n\n   وشرح الخطوة هنا.\n2. خطوة"), [3])
+        self.assertEqual(hits("1. خطوة:\n\n   ```sh\n   ls\n   ```\n2. خطوة"), [3])
+        self.assertEqual(hits("- بند\n\n  - بند داخلي\n- بند"), [3])
+        self.assertEqual(hits("- بند\n  - بند داخلي\n\n- بند"), [4])
+        self.assertEqual(rules("- بند\n\n- بند"), [(3, "loose-list")])                       # outside the div too
+        for fine in ("- بند\n- بند\n\nفقرة بعد القائمة", "- بند\n\n1. قائمة أخرى\n2. بند", "- بند طويل\nيكمل هنا\n- بند",
+                     "1. خطوة:\n   ```sh\n   ls\n   ```\n2. خطوة", "- One\n\n- Two\n\n- Three"):
+            self.assertEqual(hits(fine), [], fine)
+
+    def test_symbols_at_the_edge(self):
+        """C++ in right-to-left text shows as ++C (T52)."""
+        def hits(line):
+            return [m.split("»")[0].split("«")[1] + (" <" if "before" in m else " >") for _, _, _, r, m in
+                    check_text("t.md", ['<div dir="rtl">', "", line, "", "</div>"]) if r == "term-edge-rtl"]
+        self.assertEqual(hits("مكتوب بلغة C++ وليس C# هنا."), ["C++ >", "C# >"])
+        self.assertEqual(hits("يتطلب Python 3.10+ أو Node.js 18+."), ["Python 3.10+ >", "Node.js 18+ >"])
+        self.assertEqual(hits("مبني على .NET 8 والملف .env"), [".NET <", ".env <"])
+        self.assertEqual(hits("الخيار --help أو -h من @user في /etc/hosts"), ["--help <", "-h <", "@user <", "/etc/hosts <"])
+        self.assertEqual(hits("| C++ | Python 3.10+ |"), ["C++ >", "Python 3.10+ >"])            # cells have no direction of their own
+        self.assertEqual(hits("نسبة CPU 90% الآن"), ["CPU 90% >"])
+        self.assertEqual(hits("لغة **C++** و[.NET](x) هنا"), ["C++ >", ".NET <"])
+        self.assertEqual(hits("نموذج 70B+ مع و.NET ولـ@user"), ["70B+ >", ".NET <", "@user <"])                # و joins the word
+        self.assertEqual(hits("يعمل على glibc 2.34+ (Fedora أو أحدث) الآن"), ["glibc 2.34+ >"])     # brackets with Arabic inside
+        for fine in ("لغة C++&lrm; هنا", "لغة C++ (Linux) هنا", "على &lrm;.NET 8 هنا", "لغة C++17 هنا", "لغة C++ API هنا", "لغة C/C++/CLI هنا", "عدد 30+ أداة",
+                     "نسبة 50% هنا", "الرمز `C++` هنا", "السعر $5 هنا", "البريد a@b.com هنا", "انظر https://x.com/c++ هنا",
+                     "الموقع GitHub.", "النطاق example.com هنا", "المعادلة $a+$ هنا", "من الواجهة/API هنا", "العنوان `a`/path هنا", "انتهت الجملة.GitHub هنا", "مشروع-X هنا", "إما Windows أو Linux/macOS هنا", "كلمة&#x2066;C++&#x2069; هنا"):
+            self.assertEqual(hits(fine), [], fine)
+        self.assertEqual(rules("Written in C++ and .NET", outside=True), [])
+        self.assertIn((1, "term-edge-rtl"), rules("مكتوب بلغة C++ هنا"))                        # outside the div too: dir="auto"
+
+    def test_language_names(self):
+        """A line of links to translations is not Arabic text."""
+        for md in ("**English** · [العربية](README.ar.md) · [فارسی](README.fa.md)", "- [English](README.md)\n- [العربية](README.ar.md)",
+                   '<div align="center">\n\n**English** · [العربية](README.ar.md)\n\n</div>',
+                   '<p align="center"><a href="a">English</a> | <a href="b">العربية</a> | <a href="c">اردو</a></p>'):
+            self.assertEqual(rules(md + "\n\n<picture><img src='a.png' alt='x'></picture>", outside=True), [], md)
+        self.assertEqual(rules("## العربية", outside=True), [(1, "outside-rtl-div")])          # a heading of the Arabic section
+        self.assertEqual(rules("اقرأ العربية هنا", outside=True), [(1, "outside-rtl-div")])
+
+    def test_two_arabic_words_in_the_div(self):
+        line = "- Node.js / npm / Yarn / pnpm أو أحدث"
+        self.assertEqual(rules('<div dir="rtl">\n\n' + line + "\n\n</div>"), [(3, "starts-ltr")])
+        self.assertEqual(rules(line, outside=True), [])
 
     def test_markdown_in_html(self):
         hit = (4, "markdown-in-html")
@@ -274,6 +348,27 @@ class Checker(unittest.TestCase):
         self.assertEqual(out.getvalue().count("WORD glossary-word"), 1)
         self.assertIn("::notice file=", out.getvalue())
 
+    def run_main(self, *args):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = main(list(args))
+        return code, out.getvalue(), err.getvalue().strip()
+
+    def test_last_line(self):
+        with tempfile.TemporaryDirectory(dir=pathlib.Path(__file__).parent) as d:
+            self.assertEqual(self.run_main(d), (0, "", f"no .md files in {d}"))
+            pathlib.Path(d, "a.md").write_text("English.\n", encoding="utf-8")
+            self.assertEqual(self.run_main(d), (0, "", "1 file checked: no problems"))
+            pathlib.Path(d, "b.md").write_text("نص عربي\n\n> اقتباس\n", encoding="utf-8")
+            self.assertEqual(self.run_main(f"{d}/*.md")[::2], (1, "2 files checked: 2 warnings (--fix repairs most of them)"))
+            pathlib.Path(d, "b.md").write_text('<div dir="rtl">\n\n> اقتباس\n\n</div>\n', encoding="utf-8")
+            self.assertEqual(self.run_main(f"{d}/b.md")[2], "1 file checked: 1 warning")               # not one for --fix
+            code, out, err = self.run_main("--github", f"{d}/none.md")
+            self.assertEqual((code, out.startswith("::error file=")), (1, True))
+            self.assertTrue(err.endswith("1 file checked: 1 error"))
+            with self.assertRaises(SystemExit):
+                self.run_main("--words", "--glossary", f"{d}/none.md", f"{d}/a.md")
+
     def test_github_command(self):
         self.assertEqual(github_command("a,b/x.md", 3, "WARN", "quote", "50% of\nit: x"),
                          "::warning file=a%2Cb/x.md,line=3,title=quote::50%25 of%0Ait: x")
@@ -300,6 +395,128 @@ class Checker(unittest.TestCase):
         self.assertNotIn((1, "italic"), rules("هذا **عريض** هنا"))
         self.assertIn((1, "stripped-tag"), rules("<u>نص</u>"))
         self.assertEqual(rules("```\nGitHub هو\n```"), [])        # code is skipped
+
+
+    def test_once_per_stretch(self):
+        """One div fixes a whole stretch, so it is one finding; so is a table."""
+        def hits(md):
+            return [(n, r) for _, n, _, r, _ in check_text("t.md", md.split("\n"))]
+        self.assertEqual(hits("نص أول\n\n## عنوان\n\n![x](a.png)\n\n- بند\n- Item\n- بند"), [(1, "outside-rtl-div")])
+        self.assertIn("(lines 1 to 3)", check_text("t.md", ["نص أول", "", "نص ثان"])[0][4])
+        self.assertEqual(hits("نص أول\n\nAn English paragraph.\n\nنص ثان"), [(1, "outside-rtl-div"), (5, "outside-rtl-div")])
+        self.assertEqual(hits("نص أول\n\n```sh\nls\n```\n\nنص ثان"), [(1, "outside-rtl-div"), (7, "outside-rtl-div")])
+        self.assertEqual(hits("| ا | ب |\n|---|---|\n| ج | د |\n| هـ | و |"), [(1, "table-outside-rtl-div")])
+        self.assertEqual(len(check_text("t.md", ["نص أول", "", "نص ثان"], every=True)), 2)
+
+    def test_paragraph_tag_ends(self):
+        """The browser closes an open <p> at the next block (GitHub's HTML, 2026-12-24)."""
+        self.assertIn((3, "outside-rtl-div"), rules('<p dir="rtl">\n\nنص عربي\n\n</p>', outside=True))
+        self.assertEqual(rules('<p dir="rtl">\n<b>نص</b>\n\n<p>\n<b>نص</b>', outside=True), [(5, "outside-rtl-div")])
+        self.assertEqual(rules('<h1 dir="rtl">\n\nنص عربي\n\n</h1>', outside=True), [])          # a heading stays open
+
+    def test_tags_over_lines(self):
+        md = '<img src="a.png" width="9"\n  alt="لوحة تحكم\n  فيها > أرقام">\n\n<div\n  dir="rtl"\n>\n\nنص عربي\n\n</div>\n\nنص عربي'
+        self.assertEqual(rules(md, outside=True), [(13, "outside-rtl-div")])
+        self.assertEqual(rules("إذا كان x <y فالنص\nيبقى > كما هو", outside=True), [(1, "outside-rtl-div")])
+
+    def test_left_to_right_on_purpose(self):
+        self.assertEqual(rules('<p dir="ltr">\n<a href="a">English</a> ·\n<b>العربية</b>\n</p>', outside=True), [])
+        self.assertEqual(rules('<div dir="rtl" align="right">\n\nنص عربي\n\n</div>', outside=True), [])   # dir is there
+        self.assertEqual(rules("من عام ٢٠١٩ - ٢٠٢٥ فقط"), [])                     # Arabic digits read from the right
+
+
+class Fix(unittest.TestCase):
+    """--fix. Each case was seen in a real README; GitHub's rendering of 132 of them kept its content (2026-12-24)."""
+    def fixed(self, md, want, left=()):
+        new = fix_text(md.split("\n"))
+        self.assertEqual("\n".join(new), want)
+        self.assertEqual(fix_text(new), new)                                       # a second run changes nothing
+        self.assertEqual([r for _, _, lv, r, _ in check_text("", new) if lv != "INFO"], list(left))
+
+    def test_clean_file_stays(self):
+        for md in ("", "English only.\n\n- a\n\n- b\n", '<div dir="rtl">\n\nنص عربي.\n\n</div>\n'):
+            self.fixed(md, md)
+
+    def test_lines(self):
+        def one(line, want):
+            self.fixed(f'<div dir="rtl">\n\n{line}\n\n</div>', f'<div dir="rtl">\n\n{want}\n\n</div>')
+        one("GitHub هو الموقع.", "&rlm;GitHub هو الموقع.")
+        one("- **GitHub** هو الموقع.", "- &rlm;**GitHub** هو الموقع.")
+        one("## GitHub هو الموقع", "## &rlm;GitHub هو الموقع")
+        one("- GitHub\n- بند عربي", "- &rlm;GitHub\n- بند عربي")
+        one("استعمل `--x` و`a` و`&rlm;` هنا", "استعمل &lrm;`--x`&lrm; و`a` و&lrm;`&rlm;`&lrm; هنا")
+        one("الوسم `v1-إصدار` هنا", "الوسم &#x2066;`v1-إصدار`&#x2069; هنا")
+        one("اتصل على 050 123 4567 الآن", "اتصل على &#x2066;050 123 4567&#x2069; الآن")
+        one("صدر في 2026-01-05 و`2026-01-06`", "صدر في &#x2066;2026-01-05&#x2069; و&#x2066;`2026-01-06`&#x2069;")
+        one("[صدر 2026-01-05](https://x.com/2026-01-05)", "[صدر &#x2066;2026-01-05&#x2069;](https://x.com/2026-01-05)")
+        one("العربية على GitHub · Arabic on GitHub now", "العربية على GitHub&rlm; · Arabic on GitHub now")
+        one("- بند\n\n- بند", "- بند\n- بند")
+        one("- بند\n\n- GitHub هو الموقع\n\n  - بند داخلي", "- بند\n- GitHub هو الموقع\n  - بند داخلي")
+        one("لغة C++ و**C#** و[.NET](x) هنا", "لغة C++&lrm; و**C#&lrm;** و[&lrm;.NET](x) هنا")
+        one("GitHub مكتوب بلغة C++", "&rlm;GitHub مكتوب بلغة C++&lrm;")
+        one("يعمل على glibc 2.34+ (Fedora أو أحدث) الآن", "يعمل على glibc 2.34+&lrm; (Fedora أو أحدث) الآن")
+        one("\U0001f1f5\U0001f1f8 صنع في فلسطين", "&rlm;\U0001f1f5\U0001f1f8 صنع في فلسطين")
+        one("المجلد ~/.a ثم ~/b هنا", "المجلد &lrm;\\~/.a ثم &lrm;\\~/b هنا")                     # else ~ strikes the text out
+        one("- [قالب](a%20(55%20x).json) 050 123 4567", "- [قالب](a%20(55%20x).json) &#x2066;050 123 4567&#x2069;")
+        one("![أ](1.svg) ![ب](2.svg)", "&rlm;![أ](1.svg) ![ب](2.svg)")
+
+    def test_attributes(self):
+        self.fixed('<h1 align="center">مشروعي على GitHub</h1>', '<h1 align="center" dir="rtl">مشروعي على GitHub</h1>')
+        self.fixed('<p align="right">نص عربي</p>', '<p dir="rtl">نص عربي</p>')
+        self.fixed("<div align='right'>\n\nنص عربي\n\n</div>", '<div dir="rtl">\n\nنص عربي\n\n</div>')
+        self.fixed("<details>\n<summary>التفاصيل</summary>\n\nText.\n\n</details>",
+                   '<details>\n<summary dir="rtl">التفاصيل</summary>\n\nText.\n\n</details>')
+
+    def test_div_around(self):
+        self.fixed("# My project\n\n## نبذة\n\nنص عربي.\n- بند\n\n## About\n\nText.\n",
+                   '# My project\n\n<div dir="rtl">\n\n## نبذة\n\nنص عربي.\n- بند\n\n</div>\n\n## About\n\nText.\n')
+        self.fixed("نص عربي:\n```sh\nls\n```\nنص عربي", '<div dir="rtl">\n\nنص عربي:\n\n</div>\n\n```sh\nls\n```\n\n'
+                   '<div dir="rtl">\n\nنص عربي\n\n</div>')
+        self.fixed("<details>\n\nنص عربي\n</details>", '<details>\n\n<div dir="rtl">\n\nنص عربي\n\n</div>\n\n</details>')
+
+    def test_code_leaves_the_div(self):
+        self.fixed('<div dir="rtl">\n\nنص\n\n```sh\na\n```\n\n```sh\nb\n```\n\nنص\n\n</div>',
+                   '<div dir="rtl">\n\nنص\n\n</div>\n\n```sh\na\n```\n\n```sh\nb\n```\n\n<div dir="rtl">\n\nنص\n\n</div>')
+        self.fixed('<div dir="rtl">\n\n```sh\na\n```\n\n</div>\n', "```sh\na\n```\n")          # nothing else was in it
+        self.fixed('<div dir="rtl" align="justify">\n\nنص\n\n> [!NOTE]\n> Text.\n\nنص\n\n</div>',
+                   '<div dir="rtl" align="justify">\n\nنص\n\n</div>\n\n> [!NOTE]\n> Text.\n\n'
+                   '<div dir="rtl" align="justify">\n\nنص\n\n</div>')
+
+    def test_code_in_a_list(self):
+        """The list ends before the code and goes on after it: indented code outside its list would show its backticks."""
+        self.fixed("1. خطوة:\n\n   ```sh\n   ls\n     -l\n   ```\n\n   شرح الخطوة.\n\n2. خطوة",
+                   '<div dir="rtl">\n\n1. خطوة:\n\n</div>\n\n```sh\nls\n  -l\n```\n\n'
+                   '<div dir="rtl">\n\nشرح الخطوة.\n\n2. خطوة\n\n</div>')
+        self.fixed('<div dir="rtl">\n\n1. خطوة:\n   ```sh\n   ls\n   ```\n   شرح الخطوة.\n2. خطوة\n\n</div>',
+                   '<div dir="rtl">\n\n1. خطوة:\n\n</div>\n\n```sh\nls\n```\n\n'
+                   '<div dir="rtl">\n\nشرح الخطوة.\n\n2. خطوة\n\n</div>')                      # 2. right under text is not a list
+        self.fixed("- بند\n    - فرع:\n        ```sh\n        ls\n        ```\n    - فرع ثان",
+                   '<div dir="rtl">\n\n- بند\n    - فرع:\n\n</div>\n\n```sh\nls\n```\n\n<div dir="rtl">\n\n- فرع ثان\n\n</div>')
+
+    def test_alert_text(self):
+        self.fixed("> [!NOTE]\n> ملاحظة **مهمة**.", '> [!NOTE]\n> <div dir="rtl">\n>\n> ملاحظة **مهمة**.\n>\n> </div>')
+        self.fixed("> [!NOTE]\n> ملاحظة عربية.\n>\n> An English paragraph.", "> [!NOTE]\n> ملاحظة عربية.\n>\n> An English paragraph.",
+                   ["alert-arabic-phone"])                                         # someone has to split it
+
+    def test_left_for_you(self):
+        for md, rule in (("> اقتباس عربي", "quote"), ("هذا *مائل* هنا", "italic"), ("- [ ] مهمة", "task-list"), ("جملة.[^1]", "footnote")):
+            new = fix_text(['<div dir="rtl">', "", md, "", "</div>"])
+            self.assertEqual(new[2], md)
+            self.assertIn(rule, [r for _, _, _, r, _ in check_text("", new)])
+
+    def test_muted_lines_stay(self):
+        md = "<!-- check-arabic: off -->\nGitHub هو الموقع.\n<!-- check-arabic: on -->"
+        self.fixed(md, md)
+
+    def test_file_in_place(self):
+        with tempfile.TemporaryDirectory(dir=pathlib.Path(__file__).parent) as d:
+            f = pathlib.Path(d, "x.md")
+            f.write_bytes(b"\xef\xbb\xbf" + "نص عربي\r\n\r\n> اقتباس\r\n".encode("utf-8"))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(main(["--fix", str(f)]), 1)                         # the quote is left
+            self.assertEqual(f.read_bytes(), b"\xef\xbb\xbf" + ('<div dir="rtl">\r\n\r\nنص عربي\r\n\r\n> اقتباس\r\n\r\n</div>\r\n').encode("utf-8"))
+            self.assertIn("1 left for you", out.getvalue())
 
 
 class TextTool(unittest.TestCase):
@@ -408,6 +625,63 @@ class Pictures(unittest.TestCase):
         with self.assertRaises(ValueError):
             typing_svg.build(["سطر", " "])
 
+    def test_typing_latin_line(self):
+        svg = typing_svg.build(["مرحبًا بك", "Welcome!"], width=600)
+        self.assertEqual(re.findall(r"direction='(\w+)'", svg), ["rtl", "ltr"])
+        first_x = self.num(svg, r"attributeName='x' values='([0-9.]+);")
+        self.assertTrue(first_x[0] > 300 > first_x[1])                      # Arabic from the right, English from the left
+
+    def test_typing_without_animation(self):
+        """What shows where the animation does not run: the first line whole, not an empty picture."""
+        still = re.sub(r"<animate[^>]*/>", "", typing_svg.build(["أول", "ثان"], width=600))
+        self.assertEqual(re.findall(r"<rect y='0' height='70' x='0' width='(\d+)'", still), ["600", "0"])
+        self.assertIn("prefers-reduced-motion", still)
+
+    def test_text_is_escaped(self):
+        text = "it's <b> & \"x\""
+        for svg in (typing_svg.build([text]), typing_svg.build([text], still=True), arabic_cards.badge(text, text),
+                    arabic_cards.quote(text, text), arabic_cards.alert("tip", text), arabic_cards.stats({"stars": 1}, text),
+                    arabic_cards.activity([("1", 1)], text), ornaments.svg(9, 9, text, [])):
+            root = xml.dom.minidom.parseString(svg).documentElement            # an error here: a broken picture
+            self.assertIn("it's", root.getAttribute("aria-label"))
+
+    def test_save_makes_the_folder(self):
+        with tempfile.TemporaryDirectory(dir=pathlib.Path(__file__).parent) as d:
+            out = pathlib.Path(d, "docs", "assets", "x.svg")
+            with contextlib.redirect_stdout(io.StringIO()):
+                arabic_cards.main(["badge", "--label", "الترخيص", "--value", "MIT", "--font", "", "--out", str(out)])
+                arabic_text.main(["title", "عنوان", "--out", str(pathlib.Path(d, "new", "t.txt"))])
+            self.assertTrue(out.read_text(encoding="utf-8").startswith("<svg"))
+            self.assertTrue(pathlib.Path(d, "new", "t.txt").exists())
+
+    def test_font_errors(self):
+        def answer(url):
+            asked.append(url)
+            if "googleapis" in url and ("wght" in url or "Nofont" in url):
+                raise urllib.error.HTTPError(url, 400, "Bad Request", None, None)
+            return b"src: url(https://f/x.woff2) format('woff2')" if "googleapis" in url else b"font"
+        asked = []
+        with unittest.mock.patch.object(typing_svg, "download", answer):
+            self.assertIn("font-family:'Rakkas'", typing_svg.font_face("Rakkas", "نص", 600))   # it has no weight 600
+            self.assertEqual(len(asked), 3)
+            with self.assertRaisesRegex(ValueError, "no family named 'Nofont'"):
+                typing_svg.font_face("Nofont", "نص")
+        with unittest.mock.patch.object(typing_svg, "download", side_effect=urllib.error.URLError("offline")):
+            with self.assertRaisesRegex(ValueError, "cannot get the font"):
+                typing_svg.font_face("Amiri", "نص")
+
+    def test_github_errors(self):
+        def says(answer):
+            return unittest.mock.patch("urllib.request.urlopen", return_value=io.BytesIO(answer))
+        with unittest.mock.patch.dict("os.environ", GITHUB_TOKEN="x"):
+            with says(b'{"data":{"user":null},"errors":[{"message":"Could not resolve to a User"}]}'):
+                with self.assertRaisesRegex(ValueError, "Could not resolve to a User"):
+                    arabic_cards.github_stats("nobody")
+            with says(b'{"data":{"user":{"id":1}}}'):
+                self.assertEqual(arabic_cards.github_user("q", "me"), {"id": 1})
+        with self.assertRaisesRegex(ValueError, "no days"):
+            arabic_cards.activity([], "نشاطي")
+
     def test_still(self):
         svg = typing_svg.build(["سطر أول", "سطر ثان"], width=500, height=60, still=True)
         self.assertNotIn("<animate", svg)
@@ -421,6 +695,9 @@ class Pictures(unittest.TestCase):
         svg = arabic_cards.badge("الترخيص", "MIT")
         xs = self.num(svg, r"<text x='([0-9.]+)'")
         self.assertGreater(xs[0], xs[1])                                    # label right of the value
+        # right to left, C++ would show as ++C
+        for value, way in (("C++", "ltr"), ("3.10+", "ltr"), ("8.0 فأحدث", "rtl"), ("مستقر", "rtl")):
+            self.assertEqual(re.findall(r"direction='(\w+)'", arabic_cards.badge("الترخيص", value)), ["rtl", way], value)
 
     def test_alert_head_on_the_right(self):
         svg = arabic_cards.alert("note", "فائدة", width=400)
@@ -452,6 +729,8 @@ class Pictures(unittest.TestCase):
         self.assertNotIn("المشكلات", s)                                     # only the numbers given
         self.assertEqual(arabic_cards.fmt_num(1234), "1.2k")
         self.assertEqual(arabic_cards.fmt_num(999), "999")
+        self.assertEqual([arabic_cards.fmt_num(n) for n in (1000, 99960, 999949, 999950, 1234567)],
+                         ["1k", "100k", "999.9k", "1M", "1.2M"])
 
     def test_ornaments(self):
         for svg in (ornaments.shamsa("#C9A24D", "#2B6A8F"), ornaments.interlace("#C9A24D", "#2B6A8F"),

@@ -4,7 +4,7 @@
 
 Every rule here was tested on github.com (November and December 2026). Phone-app (Android) results come from real screenshots
 where the test says so, otherwise from `code/page_audit.js`, which copies the app. Most rules link to their test
-(`T1`…`T51`) on the [test page](../../tests/lab.md). GitHub can change; if a rule stops working, open an issue.
+(`T1`…`T54`) on the [test page](../../tests/lab.md). GitHub can change; if a rule stops working, open an issue.
 
 ## Contents
 
@@ -26,11 +26,12 @@ where the test says so, otherwise from `code/page_audit.js`, which copies the ap
 
 ## 1. How GitHub decides the direction
 
-In Markdown files (README, `docs/*.md`), issue and PR bodies and comments, GitHub gives **every paragraph, heading
-and list item its own direction, taken from its first letter** (`dir="auto"`). An Arabic first letter makes the line
-right to left; a Latin letter (also inside inline code or a link) or math makes it left to right. Numbers and emoji
-don't count: `2026 هو العام` stays right to left. ([T1](../../tests/lab.md#t1),
-[T2](../../tests/lab.md#t2))
+In Markdown files (README, `docs/*.md`), issue and PR bodies and comments, GitHub gives **every paragraph and heading
+its own direction, taken from its first letter** (`dir="auto"`). An Arabic first letter makes the line
+right to left; a Latin letter (also inside inline code or a link) or math makes it left to right. Numbers and most emoji
+don't count: `2026 هو العام` stays right to left. Country flags and emoji made of letters (🇵🇸 🆕 ℹ️) count as Latin
+letters. A list gets one direction for all its items, from the first letter in the list. ([T1](../../tests/lab.md#t1),
+[T2](../../tests/lab.md#t2), [T49](../../tests/lab.md#t49), [T54](../../tests/lab.md#t54))
 
 **The GitHub phone app does not do this.** It shows every paragraph left to right unless it is inside
 `<div dir="rtl">`, and `&rlm;` does not help there. So wrap every Arabic section in the RTL div (seen on the
@@ -51,10 +52,11 @@ Places that do **not** get this, and stay left to right:
 
 | Mark | Code point | In Markdown | Use |
 |---|---|---|---|
-| RLM (right-to-left mark) | U+200F | `&rlm;` | Start of an Arabic line that opens with a Latin word or math |
-| LRM (left-to-right mark) | U+200E | `&lrm;` | Keeps the English full stop at the end of the English |
+| RLM (right-to-left mark) | U+200F | `&rlm;` | Start of an Arabic line that opens with a Latin word, math or a country flag |
+| LRM (left-to-right mark) | U+200E | `&lrm;` | Around code that starts or ends with a symbol, and beside the symbol of a plain term (`C++`, `.NET`). After the English in a one-line field, it keeps the full stop at its end |
+| LRI (left-to-right isolate) | U+2066 | `&#x2066;` | Before numbers in groups, a date with hyphens, and code that mixes Arabic and Latin |
 | RLI (right-to-left isolate) | U+2067 | (type the character) | Start of a one-line field: About, titles |
-| PDI (pop directional isolate) | U+2069 | (type the character) | End of it |
+| PDI (pop directional isolate) | U+2069 | `&#x2069;` | End of either isolate |
 | No-break space | U+00A0 | `&nbsp;` | Keeps two words on the same line |
 
 Fields like the About text and titles take no HTML entities: the real characters must be in the text. The script
@@ -64,8 +66,9 @@ Fields like the About text and titles take no HTML entities: the real characters
 
 - An Arabic line needs nothing: it sits on the right by itself. ([T1](../../tests/lab.md#t1))
 - A line that **starts** with a Latin word (plain, in inline code or in a link) or inline math goes left to right, and
-  its full stop and brackets jump. Start it with `&rlm;`. A number or emoji at the start does no harm.
-  ([T2](../../tests/lab.md#t2), [T3](../../tests/lab.md#t3), [T30](../../tests/lab.md#t30))
+  its full stop and brackets jump. Start it with `&rlm;`. A number or most emoji at the start do no harm, but a country
+  flag or an emoji made of letters (🆕, ℹ️) needs the mark too. ([T2](../../tests/lab.md#t2),
+  [T3](../../tests/lab.md#t3), [T30](../../tests/lab.md#t30), [T54](../../tests/lab.md#t54))
 
   ```markdown
   &rlm;GitHub يأخذ اتجاه كل فقرة من أول حرف فيها.
@@ -76,6 +79,10 @@ Fields like the About text and titles take no HTML entities: the real characters
 - Inline code that starts or ends with a symbol (`&rlm;`, `<div dir="rtl">`) inside an Arabic line: the symbol jumps to
   the other side. Put `&lrm;` before and after the code. Code that mixes Arabic and Latin letters: put `&#x2066;`
   before it and `&#x2069;` after it (a left-to-right isolate). The checker's rule `code-edge-rtl` finds both.
+- The same happens to a Latin term that is not in code: `C++` shows as `++C`, `Python 3.10+` as `+Python 3.10`, `.NET` as
+  `NET.` and `--help` as `help--`. Put `&lrm;` on the symbol's side: `C++&lrm;`, `Python 3.10+&lrm;`, `&lrm;.NET`. When
+  more Latin text follows the symbol (`C++17`, `C++ API`), it stays in place. A number with its own sign (`30+`, `50%`)
+  is fine as it is. The checker's rule `term-edge-rtl` finds these terms. ([T52](../../tests/lab.md#t52))
 - Numbers in groups (a phone number `050 123 4567`, a time range `10:30 - 11:00`) inside an Arabic line show their
   groups in reverse order. Put `&#x2066;` before and `&#x2069;` after them. A single number (`2026`, `1.2.0`) is fine.
   A date or number with hyphens (`2026-01-05`) also reverses when the last letter before it is Arabic: it shows as
@@ -86,11 +93,13 @@ Fields like the About text and titles take no HTML entities: the real characters
   ([T3](../../tests/lab.md#t3), [T11](../../tests/lab.md#t11))
 - Bullet and numbered lists put their markers on the right by themselves. ([T4](../../tests/lab.md#t4),
   [T5](../../tests/lab.md#t5))
-- Keep Arabic lists **tight**: no blank lines between items. With blank lines GitHub wraps each item in its own
-  paragraph, and the list turns left to right: bullets on the left, text on the right. ([T34](../../tests/lab.md#t34))
+- Keep Arabic lists **tight**: no blank lines between items or inside an item. With a blank line GitHub wraps each item
+  in its own paragraph, and the list turns left to right: bullets on the left, text on the right. If an item needs a
+  second paragraph, start it with `<br>`. ([T34](../../tests/lab.md#t34), [T53](../../tests/lab.md#t53))
 - A list takes its direction from its **first item** (GitHub sets `dir="auto"` on the whole list): if that item
-  starts with a Latin word or a link, every item runs left to right. Start it with Arabic or with `&rlm;`, and never reverse the
-  words by hand to work around it. ([T49](../../tests/lab.md#t49))
+  starts with a Latin word (also as the text of a link) or a bare address, every item runs left to right. Start it with
+  Arabic or with `&rlm;`, and never reverse the words by hand to work around it. The items after it may start with a
+  Latin word. ([T49](../../tests/lab.md#t49))
 - In discussions and pull requests (bodies and comments) GitHub indents list items on the left only, so Arabic
   bullets hang at the right edge of the box. Wrap the list in `<dd>` … `</dd>`, with a blank line after the
   opening and before the closing tag. Keep it inside the `<div dir="rtl">`: without that div, `<dd>` indents the
@@ -104,11 +113,12 @@ Fields like the About text and titles take no HTML entities: the real characters
 
 To translate a whole page, follow the [translation steps](translation.md).
 
-These don't change how GitHub draws the page; they make the Arabic read well (adapted from the bilingual-copy skill of
+The points below don't change how GitHub draws the page. They make the Arabic read well (adapted from the bilingual-copy skill of
 [Dualkit](https://github.com/dualkit/dualkit), MIT License, Copyright (c) Sam Santos).
 - Arabic punctuation: `،` `؛` `؟`. The full stop is the same in both languages.
 - Modern Standard Arabic for docs and interface text.
-- Headings, links and buttons as verbal nouns, which address no one by gender: «التثبيت», not «ثبّت».
+- Headings, links and buttons as verbal nouns, which address no one by gender: «التثبيت», not «ثبّت». A set phrase such as
+  «ابدأ من هنا» may stay.
 - One digit system per page: Western (`2026`) or Arabic-Indic (`٢٠٢٦`), not both. The heritage style keeps
   Arabic-Indic for verse numbers, footnote marks and the Hijri date only.
 - Names of products and tools stay in Latin letters (GitHub, React, npm); translate common words (ملف, مجلد, تثبيت).
@@ -118,12 +128,14 @@ These don't change how GitHub draws the page; they make the Arabic read well (ad
 From [Microsoft's Arabic style guide](https://download.microsoft.com/download/5/6/d/56d1774f-ac3f-4ad9-80af-a6dfd5df419d/ara-sau-StyleGuide.pdf),
 [Arabic Wikipedia's style guide](https://ar.wikipedia.org/wiki/ويكيبيديا:دليل_الأسلوب/اللغة) and the
 [Aosus guide to translating open-source projects](https://discourse.aosus.org/t/topic/2912):
-- Zero, one and two as words, not digits: «لا توجد مشكلات», «مشكلة واحدة», «مشكلتان». Digits from three up.
+- Zero, one and two as words, not digits: «لا توجد مشكلات», «مشكلة واحدة», «مشكلتان». Digits from three up. (In
+  running text this guide also writes small numbers as words: «ثلاثة مواضع».)
 - A punctuation mark sticks to the word before it and has a space after it: «في العادة، يكون», not «في العادة ،يكون».
   An opening bracket has a space before it and none after; a closing one the other way round.
 - No space in a percentage: `50%`, not `% 50`.
 - An English word in a possessive goes after the Arabic: «الجداول البيانية لبرنامج Excel», not «جداول Excel البيانية».
-- Don't share one possessed noun between two verbs: «إنشاء التقارير وإرسالها», not «إنشاء وإرسال التقارير».
+- Don't hang two verbal nouns on one shared noun. Give the first its noun and the second a pronoun: «إنشاء التقارير
+  وإرسالها», not «إنشاء وإرسال التقارير».
 - Write the verb itself rather than قام with a verbal noun: «فتحتُ الملف», not «قمتُ بفتح الملف».
 - The passive rather than تم + verbal noun, unless it means "was completed": «فُتح الملف», not «تم فتح الملف».
 - Possessive pronouns only where needed: «ملفاتي», not «الملفات الخاصة بي»; not every "your" is translated.
@@ -160,12 +172,12 @@ Arabic section anyway, because:
 
 But **close it** around:
 
-- **Code blocks without a language** (plain ``` or ```text): inside the div they show right to left.
+- **Code blocks without a language** (or with the language `text`): inside the div they show right to left.
   ([T31](../../tests/lab.md#t31))
 - **GitHub alerts** (`> [!NOTE]`): inside the div they are not drawn at all; the raw `[!NOTE]` text shows.
   ([T29](../../tests/lab.md#t29))
 
-A code block **with** a language name (```powershell, ```markdown...) ignores the div: GitHub takes its
+A code block **with** a language name (such as `powershell` or `markdown`) ignores the div: GitHub takes its
 direction from its first letter. If that letter is Arabic the block shows right to left, so start it with a Latin
 line, such as an English comment. ([T31](../../tests/lab.md#t31), [T10](../../tests/lab.md#t10)) That is the website
 only: the phone app has no dir="auto", so there a code block inside the div shows right to left even with a
@@ -197,6 +209,29 @@ blank line, so a heading, list, alert or code block right under either tag shows
 </div>
 ```
 
+**Numbered steps with a command under them** follow the same rule. A code block indented under its item stays inside the div,
+and the blank line before it turns the whole list left to right. So close the div, write the code and open the div again,
+all at the start of the line, then go on with the next number. GitHub keeps the number that you type.
+([T53](../../tests/lab.md#t53))
+
+````markdown
+<div dir="rtl">
+
+1. استنسخ المستودع:
+
+</div>
+
+```bash
+git clone https://github.com/USER/REPO.git
+```
+
+<div dir="rtl">
+
+2. افتح المجلد.
+
+</div>
+````
+
 ## 5. Elements: what works and what to avoid
 
 | Element | On github.com | Note |
@@ -211,7 +246,7 @@ blank line, so a heading, list, alert or code block right under either tag shows
 | CSV files | ⚠ drawn as a left-to-right table (first column on the left); use a Markdown table in the RTL div | [T39](../../tests/lab.md#t39) |
 | Jupyter notebooks | ✘ Markdown cells left to right, `dir="rtl"` ignored; keep Arabic notes in `.md` files | [T39](../../tests/lab.md#t39) |
 | Math `$...$` | ✔ `\text{عربي}` works; ✘ phone app | [T14](../../tests/lab.md#t14) |
-| Emoji at the start of a line | ✔ | [T18](../../tests/lab.md#t18) |
+| Emoji at the start of a line | ✔ most of them; ✘ country flags and emoji made of letters (🆕, ℹ️): start the line with `&rlm;` | [T18](../../tests/lab.md#t18), [T54](../../tests/lab.md#t54) |
 | `<kbd>` | ✔ | [T11](../../tests/lab.md#t11) |
 | Vowel marks (tashkeel), kashida (ـ) | ✔ | [T15](../../tests/lab.md#t15), [T27](../../tests/lab.md#t27) |
 
@@ -453,7 +488,15 @@ of a page for a while: pull down to refresh before judging a change.
 1. Run the checker on your Markdown files:
 
    ```powershell
-   python code/check_arabic_md.py README.md docs
+   python code/check_arabic_md.py PATH/TO/README.md
+   ```
+
+   It prints the line, the rule and the remedy for each problem, then the number of errors and warnings. With `--fix` it
+   repairs most of them in the file itself, then prints what is left for you, such as quotes, italic and task lists. This
+   option changes the file, so commit your work first, then read the changes with `git diff`:
+
+   ```powershell
+   python code/check_arabic_md.py --fix PATH/TO/README.md
    ```
 
    Put a deliberate mistake (a "before" example) between `<!-- check-arabic: off -->` and
@@ -464,11 +507,17 @@ of a page for a while: pull down to refresh before judging a change.
    To run it on every pull request in your repo, use the [GitHub Action](../../README.md#check-every-pull-request).
 
 2. Render with GitHub's API before pushing (catches alerts that did not render):
-   `gh api -X POST markdown -f mode=gfm -F text=@README.md`.
+
+   ```powershell
+   gh api -X POST markdown -f mode=gfm -F text=@README.md
+   ```
+
 3. After pushing, open the page on github.com, paste [`code/page_audit.js`](../../code/page_audit.js) into the browser
-   console (F12) and run `auditArabic("web")`, then `auditArabic("phone")`. It lists every Arabic block that runs left
-   to right, every list with its bullets on the left, picture rows and hyphenated dates in reverse order, and every
-   picture, math, diagram or alert that won't show; the phone mode copies the GitHub Android app (it matched real phone screenshots).
+   console (F12) and run `auditArabic("web")`, then `auditArabic("phone")`. If Chrome or Edge refuses the paste, type
+   `allow pasting`, press Enter, then paste again. It lists every Arabic block that runs left to right, every list with its
+   bullets on the left, picture rows and hyphenated dates in reverse order, every symbol on the wrong side of its Latin
+   word, and every picture, math, diagram or alert that won't show. The phone mode copies the GitHub Android app (it
+   matched real phone screenshots).
 4. Look at it in the GitHub phone app once by eye (pull down to refresh first).
 
 ---

@@ -9,7 +9,7 @@ simulation. Tests about looks (fonts, styles) are judged by eye in the
 guide. Open this page on github.com and in the GitHub phone app and compare (the app keeps an old copy for a
 while: pull down to refresh).
 
-[T1](#t1) · [T2](#t2) · [T3](#t3) · [T4](#t4) · [T5](#t5) · [T6](#t6) · [T7](#t7) · [T8](#t8) · [T9](#t9) · [T10](#t10) · [T11](#t11) · [T12](#t12) · [T13](#t13) · [T14](#t14) · [T15](#t15) · [T16](#t16) · [T17](#t17) · [T18](#t18) · [T19](#t19) · [T20](#t20) · [T21](#t21) · [T22](#t22) · [T23](#t23) · [T24](#t24) · [T25](#t25) · [T26](#t26) · [T27](#t27) · [T28](#t28) · [T29](#t29) · [T30](#t30) · [T31](#t31) · [T32](#t32) · [T33](#t33) · [T34](#t34) · [T35](#t35) · [T36](#t36) · [T37](#t37) · [T38](#t38) · [T39](#t39) · [T40](#t40) · [T41](#t41) · [T42](#t42) · [T43](#t43) · [T44](#t44) · [T45](#t45) · [T46](#t46) · [T47](#t47) · [T48](#t48) · [T49](#t49) · [T50](#t50) · [T51](#t51)
+[T1](#t1) · [T2](#t2) · [T3](#t3) · [T4](#t4) · [T5](#t5) · [T6](#t6) · [T7](#t7) · [T8](#t8) · [T9](#t9) · [T10](#t10) · [T11](#t11) · [T12](#t12) · [T13](#t13) · [T14](#t14) · [T15](#t15) · [T16](#t16) · [T17](#t17) · [T18](#t18) · [T19](#t19) · [T20](#t20) · [T21](#t21) · [T22](#t22) · [T23](#t23) · [T24](#t24) · [T25](#t25) · [T26](#t26) · [T27](#t27) · [T28](#t28) · [T29](#t29) · [T30](#t30) · [T31](#t31) · [T32](#t32) · [T33](#t33) · [T34](#t34) · [T35](#t35) · [T36](#t36) · [T37](#t37) · [T38](#t38) · [T39](#t39) · [T40](#t40) · [T41](#t41) · [T42](#t42) · [T43](#t43) · [T44](#t44) · [T45](#t45) · [T46](#t46) · [T47](#t47) · [T48](#t48) · [T49](#t49) · [T50](#t50) · [T51](#t51) · [T52](#t52) · [T53](#t53) · [T54](#t54)
 
 ---
 
@@ -69,8 +69,8 @@ GitHub هو موقع هذا الدليل.
 
 Bullet list. A: no div. B: inside `<div dir="rtl">`.
 
-A ↓ — **website ✔ except the third item (it starts with a Latin word, so it runs left to right) · phone ✘ bullets on
-the left, left to right**
+A ↓ — **website ✔ (the third item too: the first letter of the list decides for all its items, [T49](#t49)) · phone ✘
+bullets on the left, left to right**
 
 - البند الأول
 - البند الثاني فيه كلمة English في وسطه
@@ -375,7 +375,7 @@ B ↓ — **website ✔ · phone ✔**
 
 ### T18
 
-Emoji at the start of an Arabic line, inside the RTL div.
+Emoji at the start of an Arabic line, inside the RTL div. Country flags and emoji made of letters are different: [T54](#t54).
 
 <div dir="rtl">
 
@@ -1040,7 +1040,7 @@ Navigation and repo extras (2026-12-01), measured on github.com with a script in
 | Social preview picture with Arabic (1280×640 PNG, uploaded in Settings) | ✔ shown in Settings; the Arabic is drawn into the picture |
 | Pinned discussion «ابدأ من هنا · Start here» (title in RLI…PDI) | ✔ the pin card shows the Arabic on the right, read first |
 
-Phone app: see the note below once checked on the emulator.
+Phone app not checked.
 
 ---
 
@@ -1104,7 +1104,7 @@ Results on github.com (2026-12-02, measured in the page; phone = `page_audit.js`
 | C, `<div dir="rtl">` with text on the same line | ✘ Markdown inside is not read: `**كلمة عريضة**` and `[رابط](#t49)` show as raw text (the div's direction works) | ✘ the same |
 | C, `<div>` inside a heading | ⚠ the heading itself is left to right (`dir="auto"` skips a child with its own `dir`), the div inside puts the words on the right; the anchor works (`#عنوان-داخل-وسم-div`) | ⚠ the same |
 
-So: an Arabic list must not start with a Latin word or a link. Start its first item with Arabic, or with `&rlm;`
+So: an Arabic list must not start with a Latin word (also as the text of a link) or a bare address. Start its first item with Arabic, or with `&rlm;`
 (measured 2026-12-23 on this page: a copy of list A with its `&rlm;` item first runs right to left, with its Latin item
 first it runs left to right; an item that is only a number does not decide). Never reverse words
 by hand. Keep a blank line after `<div dir="rtl">`. A heading needs no div:
@@ -1236,3 +1236,157 @@ I ↓ pictures in a row: `<p align="center">` with no `dir`, then Markdown after
 | Captions in a table in the RTL div | ✔ | ✔ |
 | `<figure dir="rtl">` | ✘ `<figure>` removed, left to right | ✘ full stop on the wrong side |
 | Arabic file name, and `%20` for a space | ✔ | ✔ |
+
+---
+
+### T52
+
+Latin terms with a symbol at one edge, typed as plain text in an Arabic line. A: as is. B: `&lrm;` on the symbol's side.
+C: cases that need nothing.
+
+<!-- check-arabic: off -->
+<div dir="rtl">
+
+A ↓ — **website ✘ the symbols are on the other side · phone ✘ the same**
+
+مكتوب بلغة C++ وليس C# هنا، ويحتاج Python 3.10+ أو Node.js 18+.
+
+مبني على .NET 8، والخيار --help يعرض المساعدة، والملف .env لا يُرفع.
+
+| اللغة | النسخة |
+|---|---|
+| C++ | Python 3.10+ |
+
+B ↓ — **website ✔ · phone ✔**
+
+مكتوب بلغة C++&lrm; وليس C#&lrm; هنا، ويحتاج Python 3.10+&lrm; أو Node.js 18+&lrm;.
+
+مبني على &lrm;.NET 8، والخيار &lrm;--help يعرض المساعدة، والملف &lrm;.env لا يُرفع.
+
+| اللغة | النسخة |
+|---|---|
+| C++&lrm; | Python 3.10+&lrm; |
+
+C ↓ — **website ✔ · phone ✔**
+
+مكتوب بلغة C++17 مع مكتبة C++ API، وفيه 30+ أداة، واكتمل منه 50% الآن.
+
+</div>
+<!-- check-arabic: on -->
+
+Results (2026-12-24, the place of each letter measured in Edge on GitHub's HTML of these lines; phone = `page_audit.js`
+phone mode):
+
+| Typed | On screen, from left to right | Typed with the mark |
+|---|---|---|
+| `C++` | `++C` | `C++&lrm;` ✔ |
+| `C#` | `#C` | `C#&lrm;` ✔ |
+| `Python 3.10+` | `+Python 3.10` | `Python 3.10+&lrm;` ✔ |
+| `.NET 8` | `NET 8.` | `&lrm;.NET 8` ✔ |
+| `--help` | `help--` | `&lrm;--help` ✔ |
+| `.env` | `env.` | `&lrm;.env` ✔ |
+
+So: a symbol at the edge of a Latin term belongs to no language, and in Arabic text it follows the Arabic. Put `&lrm;` on the
+symbol's side. It stays in place by itself when more Latin text comes next to it (`C++17`, `C++ API`). A number with its
+own sign (`30+`, `50%`) reads right from the right, so leave it. The same happens in table cells, headings and lists.
+
+---
+
+### T53
+
+Blank lines inside a list item, and numbered steps with a command under them.
+
+<!-- check-arabic: off -->
+<div dir="rtl">
+
+A ↓ — a blank line, then the code indented under the item: **website ✘ the numbers are on the left · phone ✘ the code runs right
+to left**
+
+1. استنسخ المستودع:
+
+   ```sh
+   git clone https://github.com/USER/REPO
+   ```
+
+2. افتح المجلد.
+
+B ↓ — the same with no blank lines: **website ✔ · phone ✘ the code runs right to left**
+
+1. استنسخ المستودع:
+   ```sh
+   git clone https://github.com/USER/REPO
+   ```
+2. افتح المجلد.
+
+C ↓ — the div closed, the code and a new div at the start of the line, then `2.`: **website ✔ · phone ✔**
+
+1. استنسخ المستودع:
+
+</div>
+
+```sh
+git clone https://github.com/USER/REPO
+```
+
+<div dir="rtl">
+
+2. افتح المجلد.
+
+D ↓ — a second paragraph after a blank line: **website ✘ the numbers are on the left · phone ✔**
+
+1. افتح المجلد.
+
+   وفيه ملفات المشروع.
+2. شغّل الأداة.
+
+E ↓ — the second paragraph after `<br>`: **website ✔ · phone ✔**
+
+1. افتح المجلد.<br>
+   وفيه ملفات المشروع.
+2. شغّل الأداة.
+
+</div>
+<!-- check-arabic: on -->
+
+Results (2026-12-24, measured in Edge on GitHub's HTML of these lists; phone = `page_audit.js` phone mode). Closing and
+opening the div **inside** the item (indented) breaks the list in both: the steps after it lose their numbers.
+
+So: no blank line inside an item of an Arabic list either ([T34](#t34) has the blank lines between items). For a command under
+a step use C. GitHub keeps the number that you type.
+
+---
+
+### T54
+
+Country flags and emoji made of letters at the start of an Arabic line. A: as is. B: `&rlm;` before them. Other emoji: [T18](#t18).
+
+<!-- check-arabic: off -->
+<div dir="rtl">
+
+A ↓ — **website ✘ left to right · phone ✔**
+
+🇵🇸 صُنع في فلسطين.
+
+🆕 الجديد في هذه النسخة.
+
+ℹ️ معلومات عن المشروع.
+
+B ↓ — **website ✔ · phone ✔**
+
+&rlm;🇵🇸 صُنع في فلسطين.
+
+&rlm;🆕 الجديد في هذه النسخة.
+
+&rlm;ℹ️ معلومات عن المشروع.
+
+</div>
+<!-- check-arabic: on -->
+
+Results (2026-12-24, 34 emoji measured in Edge on GitHub's HTML, 7 of them also typed as `:name:`):
+
+| Emoji | At the start of an Arabic line |
+|---|---|
+| Country flags (🇵🇸 🇸🇦), 🆕 🆘 🆗 🆒 🆓 🆙 🆚, 🅰️ 🅱️ 🅾️ 🅿️ Ⓜ️, ℹ️ | ✘ left to right: Unicode counts them as Latin letters |
+| 🚀 ✅ ❗ ⚠️ ▶️ 📌 ➡️ ✔️ 1️⃣ 🔟 ©️ ®️ ™️ 🏳️ 🏴‍☠️ | ✔ they do not count |
+
+So: start the line with `&rlm;` when it begins with a flag or an emoji made of letters.

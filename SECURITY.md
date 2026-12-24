@@ -13,11 +13,12 @@
 - &rlm;`code/arabic_cards.py`&lrm;: ينزّل خطه من Google Fonts ويرسل إليها حروف نص الصورة، إلا إن أعطيته &lrm;`--font ''`&lrm;. ولرسم بطاقة الإحصاءات ورسم النشاط يقرأ رمز GitHub من المتغير &lrm;`GITHUB_TOKEN`&lrm; أو من الأمر &lrm;`gh auth token`&lrm;، ويرسله إلى &lrm;`api.github.com`&lrm; وحده. لا يحفظه ولا يطبعه.
 - &rlm;`code/typing_svg.py`&lrm;: ينزّل الخط الذي تختاره من Google Fonts، ويرسل إلى Google Fonts حروف النص الذي تكتبه في الصورة.
 - &rlm;`code/ornaments.py`&lrm;: مع الخيار &lrm;`--title`&lrm; ينزّل الخط Amiri من Google Fonts، ويرسل إليها حروف العنوان.
+- &rlm;`code/check_arabic_md.py`&lrm;: يقرأ الملفات والمجلدات التي تحددها ولا يغيّرها. ومع الخيار &lrm;`--fix`&lrm; يصلح ملفات Markdown منها في مكانها، ولا يكتب في غيرها. ولا يتصل بالشبكة.
 - &rlm;`code/page_audit.js`&lrm;: في وضع &lrm;`web`&lrm; يقرأ الصفحة المفتوحة ولا يغيّرها. وفي وضع &lrm;`phone`&lrm; يغيّر الصفحة المفتوحة في متصفحك ليحاكي تطبيق الهاتف، حتى تعيد تحميلها، ولا يحفظ شيئًا. وفي الوضعين لا يرسل من الصفحة شيئًا إلى أي مكان.
 - &rlm;`action.yml`&lrm;: يشغّل أداة الفحص في مستودعك على أجهزة GitHub. يقرأ الملفات التي تحددها ويكتب ملاحظاته في سجل التشغيل، ولا يغيّر ملفًا ولا يحتاج رمزًا، ويكفيه إذن القراءة &lrm;`contents: read`&lrm;. ومع &lrm;`@main`&lrm; تأخذ آخر نسخة دائمًا، فإن أردت نسخة لا تتغير فاكتب معرّف الإيداع (SHA) كاملًا مكان &lrm;`main`&lrm;.
 - بقية الأدوات لا تتصل بالشبكة.
 
-## ما نعدّه ثغرة أمنية
+## تعريف الثغرة الأمنية
 
 - أداة ترسل بياناتك أو رمزك إلى غير المكان المذكور أعلاه، أو تحفظه أو تطبعه.
 - أداة تكتب ملفًا أو تحذفه في غير المكان الذي طلبته، أو تشغّل أمرًا من نص تقرؤه.
@@ -30,9 +31,9 @@
 
 نذكر اسمك في ملاحظات الإصدار الذي فيه الإصلاح، إلا إن طلبت غير ذلك.
 
-## قبل أن تلصق برنامجًا نصيًّا في المتصفح
+## قبل لصق برنامج نصي في المتصفح
 
-خذ &lrm;`page_audit.js`&lrm; من هذا المستودع وحده، واقرأه قبل لصقه. لا تلصق في وحدة التحكم في المتصفح برنامجًا نصيًّا أرسله إليك أحد باسم هذا الدليل، فما يُلصق هناك يعمل بحسابك الذي سجّلت به الدخول في تلك الصفحة.
+خذ &lrm;`page_audit.js`&lrm; من هذا المستودع وحده، واقرأه قبل لصقه. لا تلصق في وحدة التحكم في المتصفح برنامجًا نصيًا أرسله إليك أحد باسم هذا الدليل، فما يُلصق هناك يعمل بحسابك الذي سجّلت به الدخول في تلك الصفحة.
 
 </div>
 
@@ -57,6 +58,8 @@ Only the latest version on the default branch, `main`, is fixed, so always take 
   in the picture.
 - `code/ornaments.py`: with `--title`, downloads the Amiri font from Google Fonts and sends it the letters of the
   title.
+- `code/check_arabic_md.py`: reads the files and folders you name and does not change them. With `--fix` it repairs the
+  Markdown files among them in place, and writes to no others. It does not use the network.
 - `code/page_audit.js`: in `web` mode it reads the open page and does not change it. In `phone` mode it changes the
   open page in your browser to copy the phone app, until you reload it, and saves nothing. In both modes it sends
   nothing from the page anywhere.

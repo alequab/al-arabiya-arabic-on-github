@@ -52,7 +52,7 @@
 
 <div dir="rtl">
 
-### ✔ نص يُكتب أمامك
+### ✔ النص المتحرك
 
 تصنع الأداة typing_svg.py في هذا الدليل الصورة في مستودعك: تكتب العربية من اليمين، وتضمّن خط Google في الصورة فيراه كل قارئ. وبالخيار &lrm;`--still`&lrm; تكون الصورة ثابتة بلا حركة. أما خدمة readme-typing-svg ⚠ فتكتب العربية من اليسار، فيظهر آخر الجملة أولًا. (الاختبار S3)
 
@@ -134,7 +134,7 @@ python code/arabic_cards.py badge --label "الترخيص" --value MIT --out doc
 
 ### ✔ بطاقة الإحصاءات بالعربية
 
-تقرأ الأداة arabic_cards.py أرقامك من GitHub وتصنع البطاقة: العنوان والأسماء على اليمين والأرقام على اليسار. وهي صورة ثابتة، فأعد صنعها لتتجدد الأرقام، بيدك أو بمهمة مجدولة في GitHub Actions كالتي تحتها. أما خدمة GitHub Stats Extended ⚠ مع locale=ar فبطاقتها من اليسار إلى اليمين، والنقطتان في الجهة الخطأ، وقد يلتصق الرقم بالاسم الطويل. (الاختبار S5)
+تقرأ الأداة arabic_cards.py أرقامك من GitHub وتصنع البطاقة: العنوان والأسماء على اليمين والأرقام على اليسار. وهي صورة ثابتة، فأعد صنعها لتتجدد الأرقام، بيدك أو بسير عمل مجدول في GitHub Actions كالذي أدناه، وهو يصنعها كل يوم ومعها رسم النشاط. أما خدمة GitHub Stats Extended ⚠ مع locale=ar فبطاقتها من اليسار إلى اليمين، والنقطتان في الجهة الخطأ، وقد يلتصق الرقم بالاسم الطويل. (الاختبار S5)
 
 <div align="center">
 
@@ -160,14 +160,16 @@ jobs:
   stats:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: python code/arabic_cards.py stats --user YOUR-NAME --out docs/stats.svg
+      - uses: actions/checkout@v7
+      - run: |
+          python code/arabic_cards.py stats --user YOUR-NAME --out docs/stats.svg
+          python code/arabic_cards.py activity --user YOUR-NAME --out docs/activity.svg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git add docs/stats.svg
+          git add docs/stats.svg docs/activity.svg
           git diff --cached --quiet || git commit -m "$(printf '\u2067تحديث الإحصاءات\u2069') · Update stats"
           git push
 ```
@@ -177,7 +179,7 @@ jobs:
 
 ### ✔ رسم النشاط بالعربية
 
-تقرأ الأداة arabic_cards.py مساهماتك في آخر 31 يومًا من GitHub وترسمها من اليمين: العنوان ومحور الأعداد وكلمة «المساهمات» على اليمين، والأيام تسير من اليمين إلى اليسار وتحتها «الأيام». وهي صورة ثابتة كبطاقة الإحصاءات، فأعد صنعها بالمهمة المجدولة نفسها. أما خدمة github-readme-activity-graph ⚠ فمعاملها custom_title يقبل العربية، لكن المحاور تبقى إنجليزية، والأيام تسير من اليسار إلى اليمين. (الاختبار S6)
+تقرأ الأداة arabic_cards.py مساهماتك في آخر 31 يومًا من GitHub وترسمها من اليمين: العنوان ومحور الأعداد وكلمة «المساهمات» على اليمين، والأيام تسير من اليمين إلى اليسار وتحتها «الأيام». وهي صورة ثابتة كبطاقة الإحصاءات، وسير العمل المجدول أعلاه يصنعها معها. أما خدمة github-readme-activity-graph ⚠ فمعاملها custom_title يقبل العربية، لكن المحاور تبقى إنجليزية، والأيام تسير من اليسار إلى اليمين. (الاختبار S6)
 
 <div align="center">
 
@@ -205,7 +207,7 @@ python code/arabic_cards.py activity --user YOUR-NAME --out docs/activity.svg
 
 ### ✔ بطاقة اقتباس عربي
 
-تصنع الأداة arabic_cards.py بطاقة الاقتباس من اليمين: النص بين علامتي «»، واسم القائل تحته بعد شرطة. أما خدمة github-readme-quotes فتضع النص على اليسار، والشرطة قبل اسم القائل على يساره. (الاختبار S7)
+تصنع الأداة arabic_cards.py بطاقة الاقتباس من اليمين: النص بين علامتي «»، واسم القائل تحته بعد شرطة. أما خدمة github-readme-quotes ⚠ فتضع النص على اليسار، وتضع الشرطة على يسار اسم القائل لا على يمينه. (الاختبار S7)
 
 <div align="center">
 
